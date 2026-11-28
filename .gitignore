@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+cftoken.md
+.DS_Store
+source/*.png
+.prod.vars
+backups/
+.admin-password
+__pycache__/
+*.pyc
+demo.sql
+
+source/*.xlsx

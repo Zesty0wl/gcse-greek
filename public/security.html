@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security and data protection for schools | GCSE Greek</title>
+  <meta name="description" content="How GCSE Greek protects students’ and teachers’ data: what we store, where, how it’s encrypted, who can see it and how long we keep it. For schools, data protection officers and IT teams.">
+  <link rel="canonical" href="https://gcsegreek.co.uk/security">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/landing.css">
+  <script defer data-site="gcsegreek.co.uk" data-api="/p/event" data-manual data-no-outbound data-no-downloads src="/p/script.js"></script>
+  <script src="/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/" aria-label="GCSE Greek home"><span class="mark" lang="grc" aria-hidden="true">λ</span><span>GCSE Greek</span></a>
+      <nav class="links" aria-label="Site">
+        <a href="/vocabulary">Vocabulary lists</a>
+        <a href="/#students">Students</a>
+        <a href="/#teachers">Teachers</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <div class="top-cta"><a class="btn ghost" href="/app#/login">Sign in</a></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap narrow privacy">
+    <p class="eyebrow">For schools</p>
+    <h1>Security, privacy and encryption</h1>
+    <p class="lead">How GCSE Greek looks after students’ and teachers’ data, written for schools, data protection officers and IT
+      teams deciding whether to use it. For what we store about each person in plain English, see our <a href="/privacy">privacy notice</a>.</p>
+    <p class="updated">Last updated 28 November 2026</p>
+
+    <div class="summary">
+      <ul>
+        <li><b>Personal data is encrypted on disk wherever we store it</b>: it lives in one database, run by Cloudflare and encrypted at rest
+          (AES-256). We keep no copies on our own computers, and our logs contain no personal data.</li>
+        <li><b>Encrypted in transit</b>: HTTPS only, TLS 1.2 or newer.</li>
+        <li><b>We collect very little</b>: a name (first names or initials are fine), a username, practice results and, only if you
+          choose, an email address. No dates of birth, addresses, photos or school names.</li>
+        <li><b>Teachers see only their own students</b>, checked on every request and by automated tests on every change.</li>
+        <li><b>No Google account needed.</b> Teachers can give students a username and password; signing in with Google or Apple is optional.</li>
+        <li><b>No adverts, no tracking cookies, no selling or sharing data</b>, and no profiling of children.</li>
+      </ul>
+    </div>
+
+    <h2>Who we are</h2>
+    <p>GCSE Greek (gcsegreek.co.uk) is a free vocabulary practice site for OCR GCSE Classical Greek (J292), run by Neil Johnson in the UK.
+      For anything on this page, email <a href="mailto:neil@bzwrd.co.uk">neil@bzwrd.co.uk</a>.</p>
+    <p>When a teacher creates student accounts for their class, the school decides how GCSE Greek is used and we look after the data on
+      the school’s behalf (the school is the controller and we are its processor). For accounts people make for themselves, we are the controller.</p>
+
+    <h2>What personal data we hold</h2>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">Who</th><th scope="col">What</th></tr></thead>
+      <tbody>
+        <tr><td><b>Students</b></td><td>Name (as the teacher or student typed it), username, password (hashed — see below) if they have one,
+          email address only if added, class, word list, practice rounds and answers, which days they used the site.
+          Students making their own account confirm they are 13 or over; we don’t ask for a date of birth.</td></tr>
+        <tr><td><b>Teachers</b></td><td>Name, username, email, password (hashed) if they have one, their classes and the students they set up,
+          and any changes they make to their word list.</td></tr>
+        <tr><td><b>Google or Apple sign-in</b> (optional)</td><td>The account ID Google or Apple gives us and its email address. Nothing else:
+          no access to Google Classroom, Drive, contacts or anything in the person’s Google or Apple account.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Where it’s stored, and how it’s encrypted</h2>
+    <p>Every place personal data exists, and how it is protected:</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">Where</th><th scope="col">What’s there</th><th scope="col">Encryption</th></tr></thead>
+      <tbody>
+        <tr><td><b>The database</b> (Cloudflare D1, primary copy in Western Europe)</td><td>All the data above, plus its point-in-time
+          history (kept for 30 days so mistakes can be undone)</td><td>Encrypted at rest by Cloudflare with AES-256 (GCM), including
+          metadata and inactive databases. Connections to it use TLS.</td></tr>
+        <tr><td><b>Emails we send</b> (Cloudflare Email Service)</td><td>A person’s name and a one-time code or link, to the address they
+          gave</td><td>Sent from Cloudflare over TLS where the receiving mail server supports it; then held by the recipient’s email provider.</td></tr>
+        <tr><td><b>Error logs</b> (Cloudflare Workers Logs, kept up to 7 days)</td><td>No personal data. Our code removes email addresses and
+          tokens before logging, and Cloudflare’s per-request logs (which would include IP addresses) are switched off.</td><td>Not applicable</td></tr>
+        <tr><td><b>Rate-limit counters</b> (Cloudflare)</td><td>A count per username or IP address, to slow down password guessing</td><td>Short-lived
+          (one minute) and kept apart from the database; not part of anyone’s account.</td></tr>
+        <tr><td><b>Our own computers</b></td><td>No copies of the live database. Development and automated tests use made-up data.</td><td>Not applicable</td></tr>
+        <tr><td><b>Source code</b> (GitHub)</td><td>Code only, no personal data</td><td>Not applicable</td></tr>
+      </tbody>
+    </table></div>
+    <p>The database runs in Cloudflare’s Western Europe region. Like any website on Cloudflare, requests pass through Cloudflare’s worldwide
+      network on their way to it. Cloudflare processes data for us under its standard Data Processing Addendum.</p>
+
+    <h2>Encryption in transit</h2>
+    <ul>
+      <li>The whole site is HTTPS only. Plain HTTP is redirected, and browsers are told to use HTTPS every time (HSTS).</li>
+      <li>TLS 1.2 is the minimum; TLS 1.0 and 1.1 are refused. TLS 1.3 is used where the browser supports it.</li>
+      <li>Emails are sent from our own domain with SPF and a strict DMARC policy, so other people can’t send email pretending to be us.</li>
+    </ul>
+
+    <h2>Passwords and signing in</h2>
+    <ul>
+      <li><b>Passwords are never stored.</b> We keep a one-way hash (PBKDF2-SHA256, 100,000 rounds, a random salt for each person), so
+        nobody — including us — can read a password. Teachers can set a new password for students they created; they can’t see old ones.</li>
+      <li><b>Teachers choose how their students sign in.</b> A username and password works for every student and never requires Google, Apple
+        or an email address. Teachers can instead add a student’s school email, so the student can use “Continue with Google” or a code
+        emailed to them.</li>
+      <li><b>Emailed sign-in codes and links</b> work once, expire after 15 minutes and are stored only as hashes. After five wrong codes,
+        the code stops working.</li>
+      <li><b>Google and Apple sign-in</b> use the standard OAuth/OpenID Connect flow with checks that stop a sign-in started in one browser
+        being finished in another. We don’t store any Google or Apple access tokens.</li>
+      <li><b>Sessions</b> are a signed cookie that scripts on the page can’t read and that is only sent over HTTPS. Changing a password signs
+        out every other device.</li>
+      <li>An email address only signs in to an account once its owner has confirmed it (or the teacher added it for their student), so
+        nobody can claim someone else’s address.</li>
+    </ul>
+
+    <h2>Who can see the data</h2>
+    <ul>
+      <li><b>Students</b> see only their own practice.</li>
+      <li><b>Teachers</b> see only the students in their own classes. Every request is checked on the server, and automated tests try to
+        reach another teacher’s classes, students and rounds on every change. Students who made their own account only appear to a teacher
+        after entering that teacher’s class code, and can leave at any time.</li>
+      <li><b>GCSE Greek’s administrators</b> (Neil Johnson) can see accounts to run the service and help people who are locked out. Admin
+        accounts are separate from teacher accounts.</li>
+      <li><b>Cloudflare</b> hosts the service and stores the data for us, and may not use it for anything else.</li>
+      <li><b>Nobody else.</b> We don’t sell or share data, and there are no adverts.</li>
+    </ul>
+
+    <h2>Protecting the service</h2>
+    <ul>
+      <li>Limits on sign-in attempts per username and per network (set high enough for a whole class signing in from one school), on new
+        accounts and on emails sent.</li>
+      <li>Cloudflare Turnstile on the sign-up forms to keep out bots, without puzzles or tracking cookies.</li>
+      <li>Security headers on every page: the site can’t be framed by other sites (clickjacking), browsers won’t guess file types, and a
+        content security policy that we are tightening step by step reports any script from somewhere unexpected.</li>
+      <li>Every change to the code is tested automatically (including the privacy checks above) before it goes live.</li>
+    </ul>
+
+    <h2>How long we keep data</h2>
+    <ul>
+      <li><b>Accounts</b> are kept until they are deleted. Teachers can delete a student, with all their history, from the student’s page at
+        any time; please remove students who leave. Students with their own account can delete it themselves.</li>
+      <li><b>Deleting a teacher</b> deletes the student accounts they created. Students who made their own account keep it.</li>
+      <li><b>One-time codes, links and sign-in handovers</b> are deleted automatically within a day or so of expiring (confirmation and
+        password-reset links after a week).</li>
+      <li><b>Database history</b>: deleted data disappears from the 30-day point-in-time history as it ages out.</li>
+      <li>A school can ask us to delete all of its teachers’ and students’ data at any time.</li>
+    </ul>
+
+    <h2>Services we use</h2>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">Service</th><th scope="col">What for</th><th scope="col">Personal data</th></tr></thead>
+      <tbody>
+        <tr><td><b>Cloudflare</b></td><td>Hosting, database, sending email, bot protection (Turnstile), security</td><td>Everything above, as our processor</td></tr>
+        <tr><td><b>Google</b></td><td>“Continue with Google”, only if a person chooses it</td><td>Google confirms who the person is</td></tr>
+        <tr><td><b>Apple</b></td><td>“Continue with Apple”, only if a person chooses it</td><td>Apple confirms who the person is</td></tr>
+        <tr><td><b>Quick Web Analytics</b> (our own, on Cloudflare)</td><td>Counting visits</td><td>None: no cookies, no names or usernames, and IP addresses are never stored</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Children’s data</h2>
+    <ul>
+      <li>Students under 13 can only use GCSE Greek through a teacher who adds them.</li>
+      <li>No adverts, no profiling, no sharing, and no tracking cookies. The only cookie keeps a person signed in.</li>
+      <li>We ask teachers to use first names or initials where they can.</li>
+    </ul>
+
+    <h2>If something goes wrong</h2>
+    <p>If personal data were ever lost or accessed by someone who shouldn’t have it, we would tell the affected schools and users promptly,
+      say what happened and what we’re doing about it, and report it to the Information Commissioner’s Office where the law requires.</p>
+
+    <h2>Questions, data processing agreements and DPIAs</h2>
+    <p>If your school needs more detail, a data processing agreement, or help completing a data protection impact assessment, email
+      <a href="mailto:neil@bzwrd.co.uk">neil@bzwrd.co.uk</a>. Please also tell us about anything that looks like a security problem.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span><b>GCSE Greek</b> — free vocabulary practice for OCR GCSE Classical Greek (J292).</span>
+      <span><a href="/vocabulary">Vocabulary lists</a> · <a href="/privacy">Privacy</a> · <a href="/security">Security</a> · Not affiliated with or endorsed by OCR.</span>
+    </div>
+    <div class="wrap"><div class="credit"><a class="gh-badge" href="https://github.com/Zesty0wl/gcse-greek" rel="noopener"><svg class="gh-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.06-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Open source on GitHub</span></a><a class="built-by" href="https://bzwrd.co.uk" rel="noopener">Built by <b>bzwrd</b></a></div></div>
+  </footer>
+  <script src="/security-page.js"></script>
+</body>
+</html>

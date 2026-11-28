@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem (privately)
+    url: https://github.com/Zesty0wl/gcse-greek/security/advisories/new
+    about: Please don't report security problems in a public issue. See SECURITY.md.
+  - name: How GCSE Greek protects data
+    url: https://gcsegreek.co.uk/security
+    about: Security, privacy and encryption, for schools and IT staff.

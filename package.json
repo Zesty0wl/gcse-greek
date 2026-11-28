@@ -1,0 +1,27 @@
+{
+  "name": "greek-to-english-gcse-vocab",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zesty0wl/gcse-greek.git"
+  },
+  "homepage": "https://gcsegreek.co.uk",
+  "type": "module",
+  "scripts": {
+    "build:vocab": "python3 scripts/build_vocab.py",
+    "db:migrate:local": "wrangler d1 migrations apply greek-vocab --local",
+    "dev": "wrangler dev",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler d1 migrations apply greek-vocab --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260922.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.136.3"
+  },
+  "dependencies": {
+    "jose": "6.2.17"
+  }
+}

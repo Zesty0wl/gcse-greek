@@ -1,0 +1,4096 @@
+{
+ "list": "Defined Vocabulary List: For Assessment between 2018 and 2027",
+ "source": "gcse_class_greek_dvl_rvl_v1.5.xlsx",
+ "words": [
+  {
+   "id": 1,
+   "greek": "ἀγαθός, ἀγαθή, ἀγαθόν",
+   "headword": "ἀγαθός",
+   "english": "good",
+   "pos": "adjective",
+   "sort_key": "αγαθοσ",
+   "letter": "α",
+   "source_row": 8
+  },
+  {
+   "id": 2,
+   "greek": "ἀγγέλλω, ἀγγελῶ, ἤγγειλα, ἠγγέλθην",
+   "headword": "ἀγγέλλω",
+   "english": "I announce",
+   "pos": "verb",
+   "sort_key": "αγγελλω",
+   "letter": "α",
+   "source_row": 9
+  },
+  {
+   "id": 3,
+   "greek": "ἄγγελος, ἀγγέλου, ὁ",
+   "headword": "ἄγγελος",
+   "english": "messenger",
+   "pos": "noun",
+   "sort_key": "αγγελοσ",
+   "letter": "α",
+   "source_row": 10
+  },
+  {
+   "id": 4,
+   "greek": "ἀγορά, ἀγορᾶς, ἡ",
+   "headword": "ἀγορά",
+   "english": "market-place",
+   "pos": "noun",
+   "sort_key": "αγορα",
+   "letter": "α",
+   "source_row": 11
+  },
+  {
+   "id": 5,
+   "greek": "ἀγρός, ἀγροῦ, ὁ",
+   "headword": "ἀγρός",
+   "english": "field, countryside",
+   "pos": "noun",
+   "sort_key": "αγροσ",
+   "letter": "α",
+   "source_row": 12
+  },
+  {
+   "id": 6,
+   "greek": "ἄγω, ἄξω, ἤγαγον, ἤχθην",
+   "headword": "ἄγω",
+   "english": "I lead, bring",
+   "pos": "verb",
+   "sort_key": "αγω",
+   "letter": "α",
+   "source_row": 13
+  },
+  {
+   "id": 7,
+   "greek": "ἀγών, ἀγῶνος, ὁ",
+   "headword": "ἀγών",
+   "english": "contest, trial",
+   "pos": "noun",
+   "sort_key": "αγων",
+   "letter": "α",
+   "source_row": 14
+  },
+  {
+   "id": 8,
+   "greek": "ἀδικέω",
+   "headword": "ἀδικέω",
+   "english": "I do wrong, injure",
+   "pos": "verb",
+   "sort_key": "αδικεω",
+   "letter": "α",
+   "source_row": 15
+  },
+  {
+   "id": 9,
+   "greek": "ἄδικος, ἄδικος, ἄδικον",
+   "headword": "ἄδικος",
+   "english": "unjust, wrong",
+   "pos": "adjective",
+   "sort_key": "αδικοσ",
+   "letter": "α",
+   "source_row": 16
+  },
+  {
+   "id": 10,
+   "greek": "ἀεί",
+   "headword": "ἀεί",
+   "english": "always",
+   "pos": "other",
+   "sort_key": "αει",
+   "letter": "α",
+   "source_row": 17
+  },
+  {
+   "id": 11,
+   "greek": "Ἀθῆναι, Ἀθηνῶν, αἱ",
+   "headword": "Ἀθῆναι",
+   "english": "Athens",
+   "pos": "noun",
+   "sort_key": "αθηναι",
+   "letter": "α",
+   "source_row": 18
+  },
+  {
+   "id": 12,
+   "greek": "Ἀθηναῖοι, Ἀθηναίων, οἱ",
+   "headword": "Ἀθηναῖοι",
+   "english": "the Athenians",
+   "pos": "noun",
+   "sort_key": "αθηναιοι",
+   "letter": "α",
+   "source_row": 19
+  },
+  {
+   "id": 13,
+   "greek": "Ἀθηναῖος, Ἀθηναῖα, Ἀθηναῖον",
+   "headword": "Ἀθηναῖος",
+   "english": "Athenian",
+   "pos": "adjective",
+   "sort_key": "αθηναιοσ",
+   "letter": "α",
+   "source_row": 20
+  },
+  {
+   "id": 14,
+   "greek": "ἆθλον, ἄθλου, τό",
+   "headword": "ἆθλον",
+   "english": "prize, reward",
+   "pos": "noun",
+   "sort_key": "αθλον",
+   "letter": "α",
+   "source_row": 21
+  },
+  {
+   "id": 15,
+   "greek": "αἱρέω, αἱρήσω, εἷλον, ᾑρέθην",
+   "headword": "αἱρέω",
+   "english": "I take",
+   "pos": "verb",
+   "sort_key": "αιρεω",
+   "letter": "α",
+   "source_row": 22
+  },
+  {
+   "id": 16,
+   "greek": "αἰσθάνομαι, αἰσθήσομαι, ᾐσθόμην",
+   "headword": "αἰσθάνομαι",
+   "english": "I notice, perceive",
+   "pos": "verb",
+   "sort_key": "αισθανομαι",
+   "letter": "α",
+   "source_row": 23
+  },
+  {
+   "id": 17,
+   "greek": "αἰσχρός, αἰσχρά, αἰσχρόν",
+   "headword": "αἰσχρός",
+   "english": "shameful, ugly, disgraceful",
+   "pos": "adjective",
+   "sort_key": "αισχροσ",
+   "letter": "α",
+   "source_row": 24
+  },
+  {
+   "id": 18,
+   "greek": "αἰτέω",
+   "headword": "αἰτέω",
+   "english": "I ask, ask for",
+   "pos": "verb",
+   "sort_key": "αιτεω",
+   "letter": "α",
+   "source_row": 25
+  },
+  {
+   "id": 19,
+   "greek": "αἴτιος, αἰτία, αἴτιον + gen",
+   "headword": "αἴτιος",
+   "english": "responsible for, guilty of",
+   "pos": "adjective",
+   "sort_key": "αιτιοσ",
+   "letter": "α",
+   "source_row": 26
+  },
+  {
+   "id": 20,
+   "greek": "αἰχμάλωτος, αἰχμαλώτου, ὁ",
+   "headword": "αἰχμάλωτος",
+   "english": "prisoner (of war)",
+   "pos": "noun",
+   "sort_key": "αιχμαλωτοσ",
+   "letter": "α",
+   "source_row": 27
+  },
+  {
+   "id": 21,
+   "greek": "ἀκούω, ἀκούσομαι, ἤκουσα, ἠκούσθην",
+   "headword": "ἀκούω",
+   "english": "I hear, listen",
+   "pos": "verb",
+   "sort_key": "ακουω",
+   "letter": "α",
+   "source_row": 28
+  },
+  {
+   "id": 22,
+   "greek": "ἀληθής, ἀληθής, ἀληθές",
+   "headword": "ἀληθής",
+   "english": "true",
+   "pos": "adjective",
+   "sort_key": "αληθησ",
+   "letter": "α",
+   "source_row": 29
+  },
+  {
+   "id": 23,
+   "greek": "ἀλλά",
+   "headword": "ἀλλά",
+   "english": "but",
+   "pos": "other",
+   "sort_key": "αλλα",
+   "letter": "α",
+   "source_row": 30
+  },
+  {
+   "id": 24,
+   "greek": "ἄλλος, ἄλλη, ἄλλο",
+   "headword": "ἄλλος",
+   "english": "other, another",
+   "pos": "adjective",
+   "sort_key": "αλλοσ",
+   "letter": "α",
+   "source_row": 31
+  },
+  {
+   "id": 25,
+   "greek": "ἄν",
+   "headword": "ἄν",
+   "english": "[in conditional sentence, makes aorist verb mean ‘would have …’]",
+   "pos": "other",
+   "sort_key": "αν",
+   "letter": "α",
+   "source_row": 32
+  },
+  {
+   "id": 26,
+   "greek": "ἀνά + acc",
+   "headword": "ἀνά",
+   "english": "up",
+   "pos": "preposition",
+   "sort_key": "ανα",
+   "letter": "α",
+   "source_row": 33
+  },
+  {
+   "id": 27,
+   "greek": "ἀναγκάζω, ἀναγκάσω, ἠνάγκασα, ἠναγκάσθην",
+   "headword": "ἀναγκάζω",
+   "english": "I force, compel",
+   "pos": "verb",
+   "sort_key": "αναγκαζω",
+   "letter": "α",
+   "source_row": 34
+  },
+  {
+   "id": 28,
+   "greek": "ἀναχωρέω",
+   "headword": "ἀναχωρέω",
+   "english": "I retreat, withdraw",
+   "pos": "verb",
+   "sort_key": "αναχωρεω",
+   "letter": "α",
+   "source_row": 35
+  },
+  {
+   "id": 29,
+   "greek": "ἀνδρεῖος, ἀνδρεία, ἀνδρεῖον",
+   "headword": "ἀνδρεῖος",
+   "english": "brave, manly",
+   "pos": "adjective",
+   "sort_key": "ανδρειοσ",
+   "letter": "α",
+   "source_row": 36
+  },
+  {
+   "id": 30,
+   "greek": "ἄνεμος, ἀνέμου, ὁ",
+   "headword": "ἄνεμος",
+   "english": "wind",
+   "pos": "noun",
+   "sort_key": "ανεμοσ",
+   "letter": "α",
+   "source_row": 37
+  },
+  {
+   "id": 31,
+   "greek": "ἄνευ + gen",
+   "headword": "ἄνευ",
+   "english": "without",
+   "pos": "preposition",
+   "sort_key": "ανευ",
+   "letter": "α",
+   "source_row": 38
+  },
+  {
+   "id": 32,
+   "greek": "ἀνήρ, ἀνδρός, ὁ",
+   "headword": "ἀνήρ",
+   "english": "man, husband",
+   "pos": "noun",
+   "sort_key": "ανηρ",
+   "letter": "α",
+   "source_row": 39
+  },
+  {
+   "id": 33,
+   "greek": "ἄνθρωπος, ἀνθρώπου, ὁ",
+   "headword": "ἄνθρωπος",
+   "english": "man, person",
+   "pos": "noun",
+   "sort_key": "ανθρωποσ",
+   "letter": "α",
+   "source_row": 40
+  },
+  {
+   "id": 34,
+   "greek": "ἄξιος, ἀξία, ἄξιον + gen",
+   "headword": "ἄξιος",
+   "english": "worthy of, deserving",
+   "pos": "adjective",
+   "sort_key": "αξιοσ",
+   "letter": "α",
+   "source_row": 41
+  },
+  {
+   "id": 35,
+   "greek": "ἀπό + gen",
+   "headword": "ἀπό",
+   "english": "from, away from",
+   "pos": "preposition",
+   "sort_key": "απο",
+   "letter": "α",
+   "source_row": 42
+  },
+  {
+   "id": 36,
+   "greek": "ἀποθνῄσκω, ἀποθανοῦμαι, ἀπέθανον",
+   "headword": "ἀποθνῄσκω",
+   "english": "I die, am killed",
+   "pos": "verb",
+   "sort_key": "αποθνησκω",
+   "letter": "α",
+   "source_row": 43
+  },
+  {
+   "id": 37,
+   "greek": "ἀποκρίνομαι, ἀποκρινοῦμαι, ἀπεκρινάμην",
+   "headword": "ἀποκρίνομαι",
+   "english": "I reply, answer",
+   "pos": "verb",
+   "sort_key": "αποκρινομαι",
+   "letter": "α",
+   "source_row": 44
+  },
+  {
+   "id": 38,
+   "greek": "ἀποκτείνω, ἀποκτενῶ, ἀπέκτεινα",
+   "headword": "ἀποκτείνω",
+   "english": "I kill",
+   "pos": "verb",
+   "sort_key": "αποκτεινω",
+   "letter": "α",
+   "source_row": 45
+  },
+  {
+   "id": 39,
+   "greek": "ἆρα;",
+   "headword": "ἆρα;",
+   "english": "[introduces a question]",
+   "pos": "other",
+   "sort_key": "αρα",
+   "letter": "α",
+   "source_row": 46
+  },
+  {
+   "id": 40,
+   "greek": "ἀρχή, ἀρχῆς, ἡ",
+   "headword": "ἀρχή",
+   "english": "beginning, rule, power, empire",
+   "pos": "noun",
+   "sort_key": "αρχη",
+   "letter": "α",
+   "source_row": 47
+  },
+  {
+   "id": 41,
+   "greek": "ἄρχω + gen",
+   "headword": "ἄρχω",
+   "english": "I rule",
+   "pos": "verb",
+   "sort_key": "αρχω",
+   "letter": "α",
+   "source_row": 48
+  },
+  {
+   "id": 42,
+   "greek": "ἄρχομαι + gen",
+   "headword": "ἄρχομαι",
+   "english": "I begin",
+   "pos": "verb",
+   "sort_key": "αρχομαι",
+   "letter": "α",
+   "source_row": 49
+  },
+  {
+   "id": 43,
+   "greek": "ἄρχων, ἄρχοντος, ὁ",
+   "headword": "ἄρχων",
+   "english": "ruler, magistrate",
+   "pos": "noun",
+   "sort_key": "αρχων",
+   "letter": "α",
+   "source_row": 50
+  },
+  {
+   "id": 44,
+   "greek": "ἀσθενής, ἀσθενής, ἀσθενές",
+   "headword": "ἀσθενής",
+   "english": "weak",
+   "pos": "adjective",
+   "sort_key": "ασθενησ",
+   "letter": "α",
+   "source_row": 51
+  },
+  {
+   "id": 45,
+   "greek": "ἀσπίς, ἀσπίδος, ἡ",
+   "headword": "ἀσπίς",
+   "english": "shield",
+   "pos": "noun",
+   "sort_key": "ασπισ",
+   "letter": "α",
+   "source_row": 52
+  },
+  {
+   "id": 46,
+   "greek": "ἀσφαλής, ἀσφαλής, ἀσφαλές",
+   "headword": "ἀσφαλής",
+   "english": "safe",
+   "pos": "adjective",
+   "sort_key": "ασφαλησ",
+   "letter": "α",
+   "source_row": 53
+  },
+  {
+   "id": 47,
+   "greek": "αὖθις",
+   "headword": "αὖθις",
+   "english": "again, in turn",
+   "pos": "other",
+   "sort_key": "αυθισ",
+   "letter": "α",
+   "source_row": 54
+  },
+  {
+   "id": 48,
+   "greek": "αὐτός, αὐτή, αὐτό",
+   "headword": "αὐτός",
+   "english": "self, himself, herself, itself (emphatic)",
+   "pos": "pronoun",
+   "sort_key": "αυτοσ",
+   "letter": "α",
+   "source_row": 55
+  },
+  {
+   "id": 49,
+   "greek": "ὁ αὐτός, ἡ αὐτή, τὸ αὐτό",
+   "headword": "ὁ αὐτός",
+   "english": "the same",
+   "pos": "pronoun",
+   "sort_key": "αυτοσ",
+   "letter": "α",
+   "source_row": 56
+  },
+  {
+   "id": 50,
+   "greek": "αὐτόν, αὐτήν, αὐτό (acc/gen/dat only – also plural)",
+   "headword": "αὐτόν",
+   "english": "him, her, it, them",
+   "pos": "pronoun",
+   "sort_key": "αυτον",
+   "letter": "α",
+   "source_row": 57
+  },
+  {
+   "id": 51,
+   "greek": "ἀφικνέομαι, ἀφίξομαι, ἀφικόμην",
+   "headword": "ἀφικνέομαι",
+   "english": "I arrive",
+   "pos": "verb",
+   "sort_key": "αφικνεομαι",
+   "letter": "α",
+   "source_row": 58
+  },
+  {
+   "id": 52,
+   "greek": "βαίνω, βήσομαι, ἔβην",
+   "headword": "βαίνω",
+   "english": "I go",
+   "pos": "verb",
+   "sort_key": "βαινω",
+   "letter": "β",
+   "source_row": 59
+  },
+  {
+   "id": 53,
+   "greek": "βάλλω, βαλῶ, ἔβαλον, ἐβλήθην",
+   "headword": "βάλλω",
+   "english": "I throw, fire at, hit (with missile)",
+   "pos": "verb",
+   "sort_key": "βαλλω",
+   "letter": "β",
+   "source_row": 60
+  },
+  {
+   "id": 54,
+   "greek": "βάρβαροι, βαρβάρων, οἱ",
+   "headword": "βάρβαροι",
+   "english": "foreigners, barbarians, non-Greek",
+   "pos": "noun",
+   "sort_key": "βαρβαροι",
+   "letter": "β",
+   "source_row": 61
+  },
+  {
+   "id": 55,
+   "greek": "βασιλεύς, βασιλέως, ὁ",
+   "headword": "βασιλεύς",
+   "english": "king",
+   "pos": "noun",
+   "sort_key": "βασιλευσ",
+   "letter": "β",
+   "source_row": 62
+  },
+  {
+   "id": 56,
+   "greek": "βία, βίας, ἡ",
+   "headword": "βία",
+   "english": "force, strength",
+   "pos": "noun",
+   "sort_key": "βια",
+   "letter": "β",
+   "source_row": 63
+  },
+  {
+   "id": 57,
+   "greek": "βίβλος, βίβλου, ἡ",
+   "headword": "βίβλος",
+   "english": "book",
+   "pos": "noun",
+   "sort_key": "βιβλοσ",
+   "letter": "β",
+   "source_row": 64
+  },
+  {
+   "id": 58,
+   "greek": "βίος, βίου, ὁ",
+   "headword": "βίος",
+   "english": "life",
+   "pos": "noun",
+   "sort_key": "βιοσ",
+   "letter": "β",
+   "source_row": 65
+  },
+  {
+   "id": 59,
+   "greek": "βλάπτω",
+   "headword": "βλάπτω",
+   "english": "I harm, damage",
+   "pos": "verb",
+   "sort_key": "βλαπτω",
+   "letter": "β",
+   "source_row": 66
+  },
+  {
+   "id": 60,
+   "greek": "βοάω",
+   "headword": "βοάω",
+   "english": "I shout",
+   "pos": "verb",
+   "sort_key": "βοαω",
+   "letter": "β",
+   "source_row": 67
+  },
+  {
+   "id": 61,
+   "greek": "βοή, βοῆς, ἡ",
+   "headword": "βοή",
+   "english": "shout",
+   "pos": "noun",
+   "sort_key": "βοη",
+   "letter": "β",
+   "source_row": 68
+  },
+  {
+   "id": 62,
+   "greek": "βοηθέω + dat",
+   "headword": "βοηθέω",
+   "english": "I help, come to help",
+   "pos": "verb",
+   "sort_key": "βοηθεω",
+   "letter": "β",
+   "source_row": 69
+  },
+  {
+   "id": 63,
+   "greek": "βουλή, βουλῆς, ἡ",
+   "headword": "βουλή",
+   "english": "plan, a council",
+   "pos": "noun",
+   "sort_key": "βουλη",
+   "letter": "β",
+   "source_row": 70
+  },
+  {
+   "id": 64,
+   "greek": "βούλομαι, βουλήσομαι, ἐβουλήθην",
+   "headword": "βούλομαι",
+   "english": "I wish",
+   "pos": "verb",
+   "sort_key": "βουλομαι",
+   "letter": "β",
+   "source_row": 71
+  },
+  {
+   "id": 65,
+   "greek": "βραδύς, βραδεῖα, βραδύ",
+   "headword": "βραδύς",
+   "english": "slow",
+   "pos": "adjective",
+   "sort_key": "βραδυσ",
+   "letter": "β",
+   "source_row": 72
+  },
+  {
+   "id": 66,
+   "greek": "γάρ",
+   "headword": "γάρ",
+   "english": "for",
+   "pos": "other",
+   "sort_key": "γαρ",
+   "letter": "γ",
+   "source_row": 73
+  },
+  {
+   "id": 67,
+   "greek": "γε",
+   "headword": "γε",
+   "english": "at any rate, even, at least",
+   "pos": "other",
+   "sort_key": "γε",
+   "letter": "γ",
+   "source_row": 74
+  },
+  {
+   "id": 68,
+   "greek": "γελάω, γελάσομαι, ἐγέλασα",
+   "headword": "γελάω",
+   "english": "I laugh",
+   "pos": "verb",
+   "sort_key": "γελαω",
+   "letter": "γ",
+   "source_row": 75
+  },
+  {
+   "id": 69,
+   "greek": "γέρων, γέροντος, ὁ",
+   "headword": "γέρων",
+   "english": "old man",
+   "pos": "noun",
+   "sort_key": "γερων",
+   "letter": "γ",
+   "source_row": 76
+  },
+  {
+   "id": 70,
+   "greek": "γῆ, γῆς, ἡ",
+   "headword": "γῆ",
+   "english": "land, earth",
+   "pos": "noun",
+   "sort_key": "γη",
+   "letter": "γ",
+   "source_row": 77
+  },
+  {
+   "id": 71,
+   "greek": "γίγνομαι, γενήσομαι, ἐγενόμην",
+   "headword": "γίγνομαι",
+   "english": "I become, happen, occur",
+   "pos": "verb",
+   "sort_key": "γιγνομαι",
+   "letter": "γ",
+   "source_row": 78
+  },
+  {
+   "id": 72,
+   "greek": "γιγνώσκω, γνώσομαι, ἔγνων, ἐγνώσθην",
+   "headword": "γιγνώσκω",
+   "english": "I know, realise, understand",
+   "pos": "verb",
+   "sort_key": "γιγνωσκω",
+   "letter": "γ",
+   "source_row": 79
+  },
+  {
+   "id": 73,
+   "greek": "γλῶσσα, γλώσσης, ἡ",
+   "headword": "γλῶσσα",
+   "english": "tongue, language",
+   "pos": "noun",
+   "sort_key": "γλωσσα",
+   "letter": "γ",
+   "source_row": 80
+  },
+  {
+   "id": 74,
+   "greek": "γράφω",
+   "headword": "γράφω",
+   "english": "I write, draw",
+   "pos": "verb",
+   "sort_key": "γραφω",
+   "letter": "γ",
+   "source_row": 81
+  },
+  {
+   "id": 75,
+   "greek": "γυνή, γυναικός, ἡ",
+   "headword": "γυνή",
+   "english": "woman, wife",
+   "pos": "noun",
+   "sort_key": "γυνη",
+   "letter": "γ",
+   "source_row": 82
+  },
+  {
+   "id": 76,
+   "greek": "δακρύω",
+   "headword": "δακρύω",
+   "english": "I cry, weep",
+   "pos": "verb",
+   "sort_key": "δακρυω",
+   "letter": "δ",
+   "source_row": 83
+  },
+  {
+   "id": 77,
+   "greek": "δέ",
+   "headword": "δέ",
+   "english": "but, and",
+   "pos": "other",
+   "sort_key": "δε",
+   "letter": "δ",
+   "source_row": 84
+  },
+  {
+   "id": 78,
+   "greek": "δεῖ, δεήσει, ἐδέησε (with acc + infin)",
+   "headword": "δεῖ",
+   "english": "it is necessary",
+   "pos": "verb",
+   "sort_key": "δει",
+   "letter": "δ",
+   "source_row": 85
+  },
+  {
+   "id": 79,
+   "greek": "δεινός, δεινή, δεινόν",
+   "headword": "δεινός",
+   "english": "terrible, strange, clever",
+   "pos": "adjective",
+   "sort_key": "δεινοσ",
+   "letter": "δ",
+   "source_row": 86
+  },
+  {
+   "id": 80,
+   "greek": "δεῖπνον, δείπνου, τό",
+   "headword": "δεῖπνον",
+   "english": "dinner, meal",
+   "pos": "noun",
+   "sort_key": "δειπνον",
+   "letter": "δ",
+   "source_row": 87
+  },
+  {
+   "id": 81,
+   "greek": "δέκα",
+   "headword": "δέκα",
+   "english": "ten",
+   "pos": "other",
+   "sort_key": "δεκα",
+   "letter": "δ",
+   "source_row": 88
+  },
+  {
+   "id": 82,
+   "greek": "δένδρον, δένδρου, τό",
+   "headword": "δένδρον",
+   "english": "tree",
+   "pos": "noun",
+   "sort_key": "δενδρον",
+   "letter": "δ",
+   "source_row": 89
+  },
+  {
+   "id": 83,
+   "greek": "δεσπότης, δεσπότου, ὁ",
+   "headword": "δεσπότης",
+   "english": "master",
+   "pos": "noun",
+   "sort_key": "δεσποτησ",
+   "letter": "δ",
+   "source_row": 90
+  },
+  {
+   "id": 84,
+   "greek": "δεύτερος, δευτέρα, δεύτερον",
+   "headword": "δεύτερος",
+   "english": "second",
+   "pos": "adjective",
+   "sort_key": "δευτεροσ",
+   "letter": "δ",
+   "source_row": 91
+  },
+  {
+   "id": 85,
+   "greek": "δέχομαι, δέξομαι, ἐδεξάμην",
+   "headword": "δέχομαι",
+   "english": "I receive, welcome",
+   "pos": "verb",
+   "sort_key": "δεχομαι",
+   "letter": "δ",
+   "source_row": 92
+  },
+  {
+   "id": 86,
+   "greek": "δή",
+   "headword": "δή",
+   "english": "indeed",
+   "pos": "other",
+   "sort_key": "δη",
+   "letter": "δ",
+   "source_row": 93
+  },
+  {
+   "id": 87,
+   "greek": "δῆμος, δήμου, ὁ",
+   "headword": "δῆμος",
+   "english": "people, community",
+   "pos": "noun",
+   "sort_key": "δημοσ",
+   "letter": "δ",
+   "source_row": 94
+  },
+  {
+   "id": 88,
+   "greek": "διά + acc",
+   "headword": "διά",
+   "english": "because of, on account of",
+   "pos": "preposition",
+   "sort_key": "δια",
+   "letter": "δ",
+   "source_row": 95
+  },
+  {
+   "id": 89,
+   "greek": "διὰ τί;",
+   "headword": "διὰ τί;",
+   "english": "why?",
+   "pos": "other",
+   "sort_key": "δια",
+   "letter": "δ",
+   "source_row": 96
+  },
+  {
+   "id": 90,
+   "greek": "διά + gen",
+   "headword": "διά",
+   "english": "through",
+   "pos": "preposition",
+   "sort_key": "δια",
+   "letter": "δ",
+   "source_row": 97
+  },
+  {
+   "id": 91,
+   "greek": "δι’ ὀλίγου",
+   "headword": "δι’ ὀλίγου",
+   "english": "soon",
+   "pos": "other",
+   "sort_key": "δι",
+   "letter": "δ",
+   "source_row": 98
+  },
+  {
+   "id": 92,
+   "greek": "διαφθείρω, διαφθερῶ, διέφθειρα, διεφθάρην",
+   "headword": "διαφθείρω",
+   "english": "I destroy, corrupt",
+   "pos": "verb",
+   "sort_key": "διαφθειρω",
+   "letter": "δ",
+   "source_row": 99
+  },
+  {
+   "id": 93,
+   "greek": "(δίδωμι), δώσω, ἔδωκα",
+   "headword": "δίδωμι",
+   "english": "I give (future and aorist indicative active and infinitives only)",
+   "pos": "verb",
+   "sort_key": "διδωμι",
+   "letter": "δ",
+   "source_row": 100
+  },
+  {
+   "id": 94,
+   "greek": "δίκαιος, δικαία, δίκαιον",
+   "headword": "δίκαιος",
+   "english": "just, fair, upright",
+   "pos": "adjective",
+   "sort_key": "δικαιοσ",
+   "letter": "δ",
+   "source_row": 101
+  },
+  {
+   "id": 95,
+   "greek": "διδάσκω, διδάξω, ἐδίδαξα, ἐδιδάχθην",
+   "headword": "διδάσκω",
+   "english": "I teach, tell",
+   "pos": "verb",
+   "sort_key": "διδασκω",
+   "letter": "δ",
+   "source_row": 102
+  },
+  {
+   "id": 96,
+   "greek": "διότι",
+   "headword": "διότι",
+   "english": "because",
+   "pos": "other",
+   "sort_key": "διοτι",
+   "letter": "δ",
+   "source_row": 103
+  },
+  {
+   "id": 97,
+   "greek": "διώκω",
+   "headword": "διώκω",
+   "english": "I chase, pursue, prosecute",
+   "pos": "verb",
+   "sort_key": "διωκω",
+   "letter": "δ",
+   "source_row": 104
+  },
+  {
+   "id": 98,
+   "greek": "δοκεῖ (μοι), δόξει, ἔδοξε",
+   "headword": "δοκεῖ (μοι)",
+   "english": "(I) decide (= it seems good (to me))",
+   "pos": "verb",
+   "sort_key": "δοκει",
+   "letter": "δ",
+   "source_row": 105
+  },
+  {
+   "id": 99,
+   "greek": "δοῦλος, δούλου, ὁ",
+   "headword": "δοῦλος",
+   "english": "slave",
+   "pos": "noun",
+   "sort_key": "δουλοσ",
+   "letter": "δ",
+   "source_row": 106
+  },
+  {
+   "id": 100,
+   "greek": "δοῦναι (cf. δίδωμι)",
+   "headword": "δοῦναι",
+   "english": "to give, to have given (aor infin)",
+   "pos": "verb",
+   "sort_key": "δουναι",
+   "letter": "δ",
+   "source_row": 107
+  },
+  {
+   "id": 101,
+   "greek": "δύο, δύο, δύο",
+   "headword": "δύο",
+   "english": "two",
+   "pos": "adjective",
+   "sort_key": "δυο",
+   "letter": "δ",
+   "source_row": 108
+  },
+  {
+   "id": 102,
+   "greek": "δυστυχής, δυστυχής, δυστυχές",
+   "headword": "δυστυχής",
+   "english": "unlucky",
+   "pos": "adjective",
+   "sort_key": "δυστυχησ",
+   "letter": "δ",
+   "source_row": 109
+  },
+  {
+   "id": 103,
+   "greek": "δῶρον, δώρου, τό",
+   "headword": "δῶρον",
+   "english": "present, gift",
+   "pos": "noun",
+   "sort_key": "δωρον",
+   "letter": "δ",
+   "source_row": 110
+  },
+  {
+   "id": 104,
+   "greek": "ἐάν",
+   "headword": "ἐάν",
+   "english": "if",
+   "pos": "other",
+   "sort_key": "εαν",
+   "letter": "ε",
+   "source_row": 111
+  },
+  {
+   "id": 105,
+   "greek": "ἑαυτόν, ἑαυτήν, ἑαυτό",
+   "headword": "ἑαυτόν",
+   "english": "himself, herself, itself, plural themselves (reflexive)",
+   "pos": "pronoun",
+   "sort_key": "εαυτον",
+   "letter": "ε",
+   "source_row": 112
+  },
+  {
+   "id": 106,
+   "greek": "ἐγώ, ἐμοῦ",
+   "headword": "ἐγώ",
+   "english": "I, (acc etc) me",
+   "pos": "pronoun",
+   "sort_key": "εγω",
+   "letter": "ε",
+   "source_row": 113
+  },
+  {
+   "id": 107,
+   "greek": "ἐμός, ἐμή, ἐμόν",
+   "headword": "ἐμός",
+   "english": "my",
+   "pos": "adjective",
+   "sort_key": "εμοσ",
+   "letter": "ε",
+   "source_row": 114
+  },
+  {
+   "id": 108,
+   "greek": "ἐθέλω, ἐθελήσω, ἠθέλησα",
+   "headword": "ἐθέλω",
+   "english": "I wish, am willing",
+   "pos": "verb",
+   "sort_key": "εθελω",
+   "letter": "ε",
+   "source_row": 115
+  },
+  {
+   "id": 109,
+   "greek": "εἰ",
+   "headword": "εἰ",
+   "english": "if",
+   "pos": "other",
+   "sort_key": "ει",
+   "letter": "ε",
+   "source_row": 116
+  },
+  {
+   "id": 110,
+   "greek": "εἰδέναι (cf. οἶδα)",
+   "headword": "εἰδέναι",
+   "english": "to know",
+   "pos": "verb",
+   "sort_key": "ειδεναι",
+   "letter": "ε",
+   "source_row": 117
+  },
+  {
+   "id": 111,
+   "greek": "εἰδώς, εἰδυῖα, εἰδός (cf. οἶδα)",
+   "headword": "εἰδώς",
+   "english": "knowing",
+   "pos": "verb",
+   "sort_key": "ειδωσ",
+   "letter": "ε",
+   "source_row": 118
+  },
+  {
+   "id": 112,
+   "greek": "εἰμί, ἔσομαι, ἦν (imperfect)",
+   "headword": "εἰμί",
+   "english": "I am",
+   "pos": "verb",
+   "sort_key": "ειμι",
+   "letter": "ε",
+   "source_row": 119
+  },
+  {
+   "id": 113,
+   "greek": "εἶμι (cf. ἔρχομαι)",
+   "headword": "εἶμι",
+   "english": "I shall go",
+   "pos": "verb",
+   "sort_key": "ειμι",
+   "letter": "ε",
+   "source_row": 120
+  },
+  {
+   "id": 114,
+   "greek": "εἰρήνη, εἰρήνης, ἡ",
+   "headword": "εἰρήνη",
+   "english": "peace",
+   "pos": "noun",
+   "sort_key": "ειρηνη",
+   "letter": "ε",
+   "source_row": 121
+  },
+  {
+   "id": 115,
+   "greek": "εἰς + acc",
+   "headword": "εἰς",
+   "english": "to, into",
+   "pos": "preposition",
+   "sort_key": "εισ",
+   "letter": "ε",
+   "source_row": 122
+  },
+  {
+   "id": 116,
+   "greek": "εἰς τοσοῦτον",
+   "headword": "εἰς τοσοῦτον",
+   "english": "to such an extent",
+   "pos": "other",
+   "sort_key": "εισ",
+   "letter": "ε",
+   "source_row": 123
+  },
+  {
+   "id": 117,
+   "greek": "εἷς, μία, ἕν",
+   "headword": "εἷς",
+   "english": "one",
+   "pos": "adjective",
+   "sort_key": "εισ",
+   "letter": "ε",
+   "source_row": 124
+  },
+  {
+   "id": 118,
+   "greek": "εἰσβάλλω",
+   "headword": "εἰσβάλλω",
+   "english": "I throw into, invade",
+   "pos": "verb",
+   "sort_key": "εισβαλλω",
+   "letter": "ε",
+   "source_row": 125
+  },
+  {
+   "id": 119,
+   "greek": "ἐκ or ἐξ + gen",
+   "headword": "ἐκ or ἐξ",
+   "english": "out of, from",
+   "pos": "preposition",
+   "sort_key": "εκ",
+   "letter": "ε",
+   "source_row": 126
+  },
+  {
+   "id": 120,
+   "greek": "ἕκαστος, ἑκάστη, ἕκαστον",
+   "headword": "ἕκαστος",
+   "english": "each",
+   "pos": "adjective",
+   "sort_key": "εκαστοσ",
+   "letter": "ε",
+   "source_row": 127
+  },
+  {
+   "id": 121,
+   "greek": "ἐκεῖ",
+   "headword": "ἐκεῖ",
+   "english": "there",
+   "pos": "other",
+   "sort_key": "εκει",
+   "letter": "ε",
+   "source_row": 128
+  },
+  {
+   "id": 122,
+   "greek": "ἐκεῖνος, ἐκείνη, ἐκεῖνο",
+   "headword": "ἐκεῖνος",
+   "english": "that, plural those",
+   "pos": "pronoun",
+   "sort_key": "εκεινοσ",
+   "letter": "ε",
+   "source_row": 129
+  },
+  {
+   "id": 123,
+   "greek": "ἐκκλησία, ἐκκλησίας, ἡ",
+   "headword": "ἐκκλησία",
+   "english": "assembly, meeting",
+   "pos": "noun",
+   "sort_key": "εκκλησια",
+   "letter": "ε",
+   "source_row": 130
+  },
+  {
+   "id": 124,
+   "greek": "ἐκφεύγω",
+   "headword": "ἐκφεύγω",
+   "english": "I escape",
+   "pos": "verb",
+   "sort_key": "εκφευγω",
+   "letter": "ε",
+   "source_row": 131
+  },
+  {
+   "id": 125,
+   "greek": "ἐλεύθερος, ἐλευθέρα, ἐλεύθερον",
+   "headword": "ἐλεύθερος",
+   "english": "free",
+   "pos": "adjective",
+   "sort_key": "ελευθεροσ",
+   "letter": "ε",
+   "source_row": 132
+  },
+  {
+   "id": 126,
+   "greek": "Ἑλλάς, Ἑλλάδος, ἡ",
+   "headword": "Ἑλλάς",
+   "english": "Greece",
+   "pos": "noun",
+   "sort_key": "ελλασ",
+   "letter": "ε",
+   "source_row": 133
+  },
+  {
+   "id": 127,
+   "greek": "Ἕλλην, Ἕλληνος, ὁ",
+   "headword": "Ἕλλην",
+   "english": "a Greek, Greek man",
+   "pos": "noun",
+   "sort_key": "ελλην",
+   "letter": "ε",
+   "source_row": 134
+  },
+  {
+   "id": 128,
+   "greek": "ἐλπίζω, ἐλπιῶ, ἤλπισα",
+   "headword": "ἐλπίζω",
+   "english": "I hope, expect",
+   "pos": "verb",
+   "sort_key": "ελπιζω",
+   "letter": "ε",
+   "source_row": 135
+  },
+  {
+   "id": 129,
+   "greek": "ἐν + dat",
+   "headword": "ἐν",
+   "english": "in, among",
+   "pos": "preposition",
+   "sort_key": "εν",
+   "letter": "ε",
+   "source_row": 136
+  },
+  {
+   "id": 130,
+   "greek": "ἐνθάδε",
+   "headword": "ἐνθάδε",
+   "english": "here, there",
+   "pos": "other",
+   "sort_key": "ενθαδε",
+   "letter": "ε",
+   "source_row": 137
+  },
+  {
+   "id": 131,
+   "greek": "ἐννέα",
+   "headword": "ἐννέα",
+   "english": "nine",
+   "pos": "other",
+   "sort_key": "εννεα",
+   "letter": "ε",
+   "source_row": 138
+  },
+  {
+   "id": 132,
+   "greek": "ἔνοικος, ἐνοίκου, ὁ",
+   "headword": "ἔνοικος",
+   "english": "inhabitant",
+   "pos": "noun",
+   "sort_key": "ενοικοσ",
+   "letter": "ε",
+   "source_row": 139
+  },
+  {
+   "id": 133,
+   "greek": "ἕξ",
+   "headword": "ἕξ",
+   "english": "six",
+   "pos": "other",
+   "sort_key": "εξ",
+   "letter": "ε",
+   "source_row": 140
+  },
+  {
+   "id": 134,
+   "greek": "ἔξεστι(ν) (μοι)",
+   "headword": "ἔξεστι(ν) (μοι)",
+   "english": "I am allowed, I can (= it is permitted to me/possible for me)",
+   "pos": "verb",
+   "sort_key": "εξεστι",
+   "letter": "ε",
+   "source_row": 141
+  },
+  {
+   "id": 135,
+   "greek": "ἐπεί",
+   "headword": "ἐπεί",
+   "english": "when, since",
+   "pos": "other",
+   "sort_key": "επει",
+   "letter": "ε",
+   "source_row": 142
+  },
+  {
+   "id": 136,
+   "greek": "ἔπειτα",
+   "headword": "ἔπειτα",
+   "english": "then, afterwards",
+   "pos": "other",
+   "sort_key": "επειτα",
+   "letter": "ε",
+   "source_row": 143
+  },
+  {
+   "id": 137,
+   "greek": "ἐπί + acc",
+   "headword": "ἐπί",
+   "english": "against, onto, on, at",
+   "pos": "preposition",
+   "sort_key": "επι",
+   "letter": "ε",
+   "source_row": 144
+  },
+  {
+   "id": 138,
+   "greek": "ἐπιστολή, ἐπιστολῆς, ἡ",
+   "headword": "ἐπιστολή",
+   "english": "letter",
+   "pos": "noun",
+   "sort_key": "επιστολη",
+   "letter": "ε",
+   "source_row": 145
+  },
+  {
+   "id": 139,
+   "greek": "ἕπομαι, ἕψομαι, ἑσπόμην + dat",
+   "headword": "ἕπομαι",
+   "english": "I follow",
+   "pos": "verb",
+   "sort_key": "επομαι",
+   "letter": "ε",
+   "source_row": 146
+  },
+  {
+   "id": 140,
+   "greek": "ἑπτά",
+   "headword": "ἑπτά",
+   "english": "seven",
+   "pos": "other",
+   "sort_key": "επτα",
+   "letter": "ε",
+   "source_row": 147
+  },
+  {
+   "id": 141,
+   "greek": "ἔργον, ἔργου, τό",
+   "headword": "ἔργον",
+   "english": "work, task, deed, action",
+   "pos": "noun",
+   "sort_key": "εργον",
+   "letter": "ε",
+   "source_row": 148
+  },
+  {
+   "id": 142,
+   "greek": "ἔρχομαι, εἶμι, ἦλθον",
+   "headword": "ἔρχομαι",
+   "english": "I go, come",
+   "pos": "verb",
+   "sort_key": "ερχομαι",
+   "letter": "ε",
+   "source_row": 149
+  },
+  {
+   "id": 143,
+   "greek": "ἐρωτάω, ἐρωτήσω, ἠρόμην (or ἠρώτησα)",
+   "headword": "ἐρωτάω",
+   "english": "I ask (a question)",
+   "pos": "verb",
+   "sort_key": "ερωταω",
+   "letter": "ε",
+   "source_row": 150
+  },
+  {
+   "id": 144,
+   "greek": "ἐσθίω, (ἔδομαι), ἔφαγον",
+   "headword": "ἐσθίω",
+   "english": "I eat",
+   "pos": "verb",
+   "sort_key": "εσθιω",
+   "letter": "ε",
+   "source_row": 151
+  },
+  {
+   "id": 145,
+   "greek": "ἑσπέρα, ἑσπέρας, ἡ",
+   "headword": "ἑσπέρα",
+   "english": "evening",
+   "pos": "noun",
+   "sort_key": "εσπερα",
+   "letter": "ε",
+   "source_row": 152
+  },
+  {
+   "id": 146,
+   "greek": "ἔτι",
+   "headword": "ἔτι",
+   "english": "still, yet",
+   "pos": "other",
+   "sort_key": "ετι",
+   "letter": "ε",
+   "source_row": 153
+  },
+  {
+   "id": 147,
+   "greek": "ἑτοῖμος, ἑτοίμη, ἑτοῖμον",
+   "headword": "ἑτοῖμος",
+   "english": "ready",
+   "pos": "adjective",
+   "sort_key": "ετοιμοσ",
+   "letter": "ε",
+   "source_row": 154
+  },
+  {
+   "id": 148,
+   "greek": "ἔτος, ἔτους, τό",
+   "headword": "ἔτος",
+   "english": "year",
+   "pos": "noun",
+   "sort_key": "ετοσ",
+   "letter": "ε",
+   "source_row": 155
+  },
+  {
+   "id": 149,
+   "greek": "εὖ",
+   "headword": "εὖ",
+   "english": "well",
+   "pos": "other",
+   "sort_key": "ευ",
+   "letter": "ε",
+   "source_row": 156
+  },
+  {
+   "id": 150,
+   "greek": "εὐθύς",
+   "headword": "εὐθύς",
+   "english": "immediately, at once",
+   "pos": "other",
+   "sort_key": "ευθυσ",
+   "letter": "ε",
+   "source_row": 157
+  },
+  {
+   "id": 151,
+   "greek": "εὑρίσκω, εὑρήσω, ηὗρον, ηὑρέθην",
+   "headword": "εὑρίσκω",
+   "english": "I find",
+   "pos": "verb",
+   "sort_key": "ευρισκω",
+   "letter": "ε",
+   "source_row": 158
+  },
+  {
+   "id": 152,
+   "greek": "εὐρύς, εὐρεῖα, εὐρύ",
+   "headword": "εὐρύς",
+   "english": "wide, broad",
+   "pos": "adjective",
+   "sort_key": "ευρυσ",
+   "letter": "ε",
+   "source_row": 159
+  },
+  {
+   "id": 153,
+   "greek": "εὐτυχής, εὐτυχής, εὐτυχές",
+   "headword": "εὐτυχής",
+   "english": "lucky, fortunate",
+   "pos": "adjective",
+   "sort_key": "ευτυχησ",
+   "letter": "ε",
+   "source_row": 160
+  },
+  {
+   "id": 154,
+   "greek": "ἔφη (cf. φημί)",
+   "headword": "ἔφη",
+   "english": "he/she said (with direct speech)",
+   "pos": "verb",
+   "sort_key": "εφη",
+   "letter": "ε",
+   "source_row": 161
+  },
+  {
+   "id": 155,
+   "greek": "ἐχθρός, ἐχθρά, ἐχθρόν",
+   "headword": "ἐχθρός",
+   "english": "hostile",
+   "pos": "adjective",
+   "sort_key": "εχθροσ",
+   "letter": "ε",
+   "source_row": 162
+  },
+  {
+   "id": 156,
+   "greek": "ἐχθρός, ἐχθροῦ, ὁ",
+   "headword": "ἐχθρός",
+   "english": "(personal) enemy",
+   "pos": "noun",
+   "sort_key": "εχθροσ",
+   "letter": "ε",
+   "source_row": 163
+  },
+  {
+   "id": 157,
+   "greek": "ἔχω (imperfect εἶχον), ἕξω, ἔσχον",
+   "headword": "ἔχω",
+   "english": "I have",
+   "pos": "verb",
+   "sort_key": "εχω",
+   "letter": "ε",
+   "source_row": 164
+  },
+  {
+   "id": 158,
+   "greek": "ἕως",
+   "headword": "ἕως",
+   "english": "while, until",
+   "pos": "other",
+   "sort_key": "εωσ",
+   "letter": "ε",
+   "source_row": 165
+  },
+  {
+   "id": 159,
+   "greek": "Ζεύς, Διός, ὁ",
+   "headword": "Ζεύς",
+   "english": "Zeus",
+   "pos": "noun",
+   "sort_key": "ζευσ",
+   "letter": "ζ",
+   "source_row": 166
+  },
+  {
+   "id": 160,
+   "greek": "ζητέω",
+   "headword": "ζητέω",
+   "english": "I seek",
+   "pos": "verb",
+   "sort_key": "ζητεω",
+   "letter": "ζ",
+   "source_row": 167
+  },
+  {
+   "id": 161,
+   "greek": "ἤ",
+   "headword": "ἤ",
+   "english": "or, than",
+   "pos": "other",
+   "sort_key": "η",
+   "letter": "η",
+   "source_row": 168
+  },
+  {
+   "id": 162,
+   "greek": "ἤ … ἤ",
+   "headword": "ἤ … ἤ",
+   "english": "either … or …",
+   "pos": "other",
+   "sort_key": "η",
+   "letter": "η",
+   "source_row": 169
+  },
+  {
+   "id": 163,
+   "greek": "ἡγεμών, ἡγεμόνος, ὁ",
+   "headword": "ἡγεμών",
+   "english": "guide, leader",
+   "pos": "noun",
+   "sort_key": "ηγεμων",
+   "letter": "η",
+   "source_row": 170
+  },
+  {
+   "id": 164,
+   "greek": "ἤδη",
+   "headword": "ἤδη",
+   "english": "already, by now",
+   "pos": "other",
+   "sort_key": "ηδη",
+   "letter": "η",
+   "source_row": 171
+  },
+  {
+   "id": 165,
+   "greek": "ἡδύς, ἡδεῖα, ἡδύ",
+   "headword": "ἡδύς",
+   "english": "pleasant, sweet",
+   "pos": "adjective",
+   "sort_key": "ηδυσ",
+   "letter": "η",
+   "source_row": 172
+  },
+  {
+   "id": 166,
+   "greek": "ἡμεῖς, ἡμῶν",
+   "headword": "ἡμεῖς",
+   "english": "we, (acc etc) us",
+   "pos": "pronoun",
+   "sort_key": "ημεισ",
+   "letter": "η",
+   "source_row": 173
+  },
+  {
+   "id": 167,
+   "greek": "ἡμέτερος, ἡμετέρα, ἡμέτερον",
+   "headword": "ἡμέτερος",
+   "english": "our",
+   "pos": "adjective",
+   "sort_key": "ημετεροσ",
+   "letter": "η",
+   "source_row": 174
+  },
+  {
+   "id": 168,
+   "greek": "ἡμέρα, ἡμέρας, ἡ",
+   "headword": "ἡμέρα",
+   "english": "day",
+   "pos": "noun",
+   "sort_key": "ημερα",
+   "letter": "η",
+   "source_row": 175
+  },
+  {
+   "id": 169,
+   "greek": "θάλασσα, θαλάσσης, ἡ",
+   "headword": "θάλασσα",
+   "english": "sea",
+   "pos": "noun",
+   "sort_key": "θαλασσα",
+   "letter": "θ",
+   "source_row": 176
+  },
+  {
+   "id": 170,
+   "greek": "θάνατος, θανάτου, ὁ",
+   "headword": "θάνατος",
+   "english": "death",
+   "pos": "noun",
+   "sort_key": "θανατοσ",
+   "letter": "θ",
+   "source_row": 177
+  },
+  {
+   "id": 171,
+   "greek": "θάπτω, θάψω, ἔθαψα",
+   "headword": "θάπτω",
+   "english": "I bury",
+   "pos": "verb",
+   "sort_key": "θαπτω",
+   "letter": "θ",
+   "source_row": 178
+  },
+  {
+   "id": 172,
+   "greek": "θαυμάζω",
+   "headword": "θαυμάζω",
+   "english": "I am amazed at, admire",
+   "pos": "verb",
+   "sort_key": "θαυμαζω",
+   "letter": "θ",
+   "source_row": 179
+  },
+  {
+   "id": 173,
+   "greek": "θεά, θεᾶς, ἡ",
+   "headword": "θεά",
+   "english": "goddess",
+   "pos": "noun",
+   "sort_key": "θεα",
+   "letter": "θ",
+   "source_row": 180
+  },
+  {
+   "id": 174,
+   "greek": "θεός, θεοῦ, ὁ",
+   "headword": "θεός",
+   "english": "god",
+   "pos": "noun",
+   "sort_key": "θεοσ",
+   "letter": "θ",
+   "source_row": 181
+  },
+  {
+   "id": 175,
+   "greek": "θυγάτηρ, θυγατρός, ἡ",
+   "headword": "θυγάτηρ",
+   "english": "daughter",
+   "pos": "noun",
+   "sort_key": "θυγατηρ",
+   "letter": "θ",
+   "source_row": 182
+  },
+  {
+   "id": 176,
+   "greek": "θύρα, θύρας, ἡ",
+   "headword": "θύρα",
+   "english": "door",
+   "pos": "noun",
+   "sort_key": "θυρα",
+   "letter": "θ",
+   "source_row": 183
+  },
+  {
+   "id": 177,
+   "greek": "θύω",
+   "headword": "θύω",
+   "english": "I sacrifice",
+   "pos": "verb",
+   "sort_key": "θυω",
+   "letter": "θ",
+   "source_row": 184
+  },
+  {
+   "id": 178,
+   "greek": "ἰατρός, ἰατροῦ, ὁ",
+   "headword": "ἰατρός",
+   "english": "doctor",
+   "pos": "noun",
+   "sort_key": "ιατροσ",
+   "letter": "ι",
+   "source_row": 185
+  },
+  {
+   "id": 179,
+   "greek": "ἰέναι (cf. εἶμι)",
+   "headword": "ἰέναι",
+   "english": "to go",
+   "pos": "verb",
+   "sort_key": "ιεναι",
+   "letter": "ι",
+   "source_row": 186
+  },
+  {
+   "id": 180,
+   "greek": "ἱερόν, ἱεροῦ, τό",
+   "headword": "ἱερόν",
+   "english": "temple",
+   "pos": "noun",
+   "sort_key": "ιερον",
+   "letter": "ι",
+   "source_row": 187
+  },
+  {
+   "id": 181,
+   "greek": "ἱερός, ἱερά, ἱερόν",
+   "headword": "ἱερός",
+   "english": "sacred, holy",
+   "pos": "adjective",
+   "sort_key": "ιεροσ",
+   "letter": "ι",
+   "source_row": 188
+  },
+  {
+   "id": 182,
+   "greek": "ἵνα + subj or opt",
+   "headword": "ἵνα",
+   "english": "in order that, in order to",
+   "pos": "other",
+   "sort_key": "ινα",
+   "letter": "ι",
+   "source_row": 189
+  },
+  {
+   "id": 183,
+   "greek": "ἱππεύς, ἱππέως, ὁ",
+   "headword": "ἱππεύς",
+   "english": "cavalryman, in plural (the) cavalry",
+   "pos": "noun",
+   "sort_key": "ιππευσ",
+   "letter": "ι",
+   "source_row": 190
+  },
+  {
+   "id": 184,
+   "greek": "ἵππος, ἵππου, ὁ",
+   "headword": "ἵππος",
+   "english": "horse",
+   "pos": "noun",
+   "sort_key": "ιπποσ",
+   "letter": "ι",
+   "source_row": 191
+  },
+  {
+   "id": 185,
+   "greek": "ἰσχυρός, ἰσχυρά, ἰσχυρόν",
+   "headword": "ἰσχυρός",
+   "english": "strong",
+   "pos": "adjective",
+   "sort_key": "ισχυροσ",
+   "letter": "ι",
+   "source_row": 192
+  },
+  {
+   "id": 186,
+   "greek": "ἰών, ἰοῦσα, ἰόν (cf. εἶμι)",
+   "headword": "ἰών",
+   "english": "going",
+   "pos": "verb",
+   "sort_key": "ιων",
+   "letter": "ι",
+   "source_row": 193
+  },
+  {
+   "id": 187,
+   "greek": "καθεύδω",
+   "headword": "καθεύδω",
+   "english": "I sleep",
+   "pos": "verb",
+   "sort_key": "καθευδω",
+   "letter": "κ",
+   "source_row": 194
+  },
+  {
+   "id": 188,
+   "greek": "καθίζω, καθιῶ, ἐκάθισα",
+   "headword": "καθίζω",
+   "english": "I (make to) sit down",
+   "pos": "verb",
+   "sort_key": "καθιζω",
+   "letter": "κ",
+   "source_row": 195
+  },
+  {
+   "id": 189,
+   "greek": "καί",
+   "headword": "καί",
+   "english": "and, also, even, too",
+   "pos": "other",
+   "sort_key": "και",
+   "letter": "κ",
+   "source_row": 196
+  },
+  {
+   "id": 190,
+   "greek": "καίπερ + participle",
+   "headword": "καίπερ",
+   "english": "although",
+   "pos": "other",
+   "sort_key": "καιπερ",
+   "letter": "κ",
+   "source_row": 197
+  },
+  {
+   "id": 191,
+   "greek": "καίω, καύσω, ἔκαυσα, ἐκαύθην",
+   "headword": "καίω",
+   "english": "I burn, set on fire",
+   "pos": "verb",
+   "sort_key": "καιω",
+   "letter": "κ",
+   "source_row": 198
+  },
+  {
+   "id": 192,
+   "greek": "κακός, κακή, κακόν",
+   "headword": "κακός",
+   "english": "bad, wicked, cowardly",
+   "pos": "adjective",
+   "sort_key": "κακοσ",
+   "letter": "κ",
+   "source_row": 199
+  },
+  {
+   "id": 193,
+   "greek": "καλέω, καλῶ, ἐκάλεσα, ἐκλήθην",
+   "headword": "καλέω",
+   "english": "I call, summon",
+   "pos": "verb",
+   "sort_key": "καλεω",
+   "letter": "κ",
+   "source_row": 200
+  },
+  {
+   "id": 194,
+   "greek": "καλός, καλή, καλόν",
+   "headword": "καλός",
+   "english": "beautiful, handsome, fine",
+   "pos": "adjective",
+   "sort_key": "καλοσ",
+   "letter": "κ",
+   "source_row": 201
+  },
+  {
+   "id": 195,
+   "greek": "κατά + acc",
+   "headword": "κατά",
+   "english": "according to, by, down, along",
+   "pos": "preposition",
+   "sort_key": "κατα",
+   "letter": "κ",
+   "source_row": 202
+  },
+  {
+   "id": 196,
+   "greek": "κατὰ γῆν",
+   "headword": "κατὰ γῆν",
+   "english": "by land",
+   "pos": "other",
+   "sort_key": "κατα",
+   "letter": "κ",
+   "source_row": 203
+  },
+  {
+   "id": 197,
+   "greek": "κατὰ θάλασσαν",
+   "headword": "κατὰ θάλασσαν",
+   "english": "by sea",
+   "pos": "other",
+   "sort_key": "κατα",
+   "letter": "κ",
+   "source_row": 204
+  },
+  {
+   "id": 198,
+   "greek": "κατά + gen",
+   "headword": "κατά",
+   "english": "down, down from",
+   "pos": "preposition",
+   "sort_key": "κατα",
+   "letter": "κ",
+   "source_row": 205
+  },
+  {
+   "id": 199,
+   "greek": "κελεύω",
+   "headword": "κελεύω",
+   "english": "I order",
+   "pos": "verb",
+   "sort_key": "κελευω",
+   "letter": "κ",
+   "source_row": 206
+  },
+  {
+   "id": 200,
+   "greek": "κεφαλή, κεφαλῆς, ἡ",
+   "headword": "κεφαλή",
+   "english": "head",
+   "pos": "noun",
+   "sort_key": "κεφαλη",
+   "letter": "κ",
+   "source_row": 207
+  },
+  {
+   "id": 201,
+   "greek": "κίνδυνος, κινδύνου, ὁ",
+   "headword": "κίνδυνος",
+   "english": "danger",
+   "pos": "noun",
+   "sort_key": "κινδυνοσ",
+   "letter": "κ",
+   "source_row": 208
+  },
+  {
+   "id": 202,
+   "greek": "κλέπτω, κλέψω, ἔκλεψα, ἐκλάπην",
+   "headword": "κλέπτω",
+   "english": "I steal",
+   "pos": "verb",
+   "sort_key": "κλεπτω",
+   "letter": "κ",
+   "source_row": 209
+  },
+  {
+   "id": 203,
+   "greek": "κολάζω",
+   "headword": "κολάζω",
+   "english": "I punish",
+   "pos": "verb",
+   "sort_key": "κολαζω",
+   "letter": "κ",
+   "source_row": 210
+  },
+  {
+   "id": 204,
+   "greek": "κόπτω, κόψω, ἔκοψα",
+   "headword": "κόπτω",
+   "english": "I cut (down)",
+   "pos": "verb",
+   "sort_key": "κοπτω",
+   "letter": "κ",
+   "source_row": 211
+  },
+  {
+   "id": 205,
+   "greek": "κρύπτω",
+   "headword": "κρύπτω",
+   "english": "I hide (something)",
+   "pos": "verb",
+   "sort_key": "κρυπτω",
+   "letter": "κ",
+   "source_row": 212
+  },
+  {
+   "id": 206,
+   "greek": "κρύπτομαι",
+   "headword": "κρύπτομαι",
+   "english": "I hide (myself)",
+   "pos": "verb",
+   "sort_key": "κρυπτομαι",
+   "letter": "κ",
+   "source_row": 213
+  },
+  {
+   "id": 207,
+   "greek": "κτάομαι, κτήσομαι, ἐκτησάμην",
+   "headword": "κτάομαι",
+   "english": "I obtain, get",
+   "pos": "verb",
+   "sort_key": "κταομαι",
+   "letter": "κ",
+   "source_row": 214
+  },
+  {
+   "id": 208,
+   "greek": "κωλύω + infin",
+   "headword": "κωλύω",
+   "english": "I hinder, prevent (someone from doing)",
+   "pos": "verb",
+   "sort_key": "κωλυω",
+   "letter": "κ",
+   "source_row": 215
+  },
+  {
+   "id": 209,
+   "greek": "λάθρᾳ",
+   "headword": "λάθρᾳ",
+   "english": "in secret, secretly",
+   "pos": "other",
+   "sort_key": "λαθρα",
+   "letter": "λ",
+   "source_row": 216
+  },
+  {
+   "id": 210,
+   "greek": "Λακεδαιμόνιοι, Λακεδαιμονίων, οἱ",
+   "headword": "Λακεδαιμόνιοι",
+   "english": "the Spartans",
+   "pos": "noun",
+   "sort_key": "λακεδαιμονιοι",
+   "letter": "λ",
+   "source_row": 217
+  },
+  {
+   "id": 211,
+   "greek": "λαμβάνω, λήψομαι, ἔλαβον, ἐλήφθην",
+   "headword": "λαμβάνω",
+   "english": "I take, capture",
+   "pos": "verb",
+   "sort_key": "λαμβανω",
+   "letter": "λ",
+   "source_row": 218
+  },
+  {
+   "id": 212,
+   "greek": "λέγω, ἐρῶ, εἶπον, ἐρρήθην",
+   "headword": "λέγω",
+   "english": "I say, speak, tell",
+   "pos": "verb",
+   "sort_key": "λεγω",
+   "letter": "λ",
+   "source_row": 219
+  },
+  {
+   "id": 213,
+   "greek": "λείπω, λείψω, ἔλιπον, ἐλείφθην",
+   "headword": "λείπω",
+   "english": "I leave (behind)",
+   "pos": "verb",
+   "sort_key": "λειπω",
+   "letter": "λ",
+   "source_row": 220
+  },
+  {
+   "id": 214,
+   "greek": "λίθος, λίθου, ὁ",
+   "headword": "λίθος",
+   "english": "stone",
+   "pos": "noun",
+   "sort_key": "λιθοσ",
+   "letter": "λ",
+   "source_row": 221
+  },
+  {
+   "id": 215,
+   "greek": "λιμήν, λιμένος, ὁ",
+   "headword": "λιμήν",
+   "english": "harbour",
+   "pos": "noun",
+   "sort_key": "λιμην",
+   "letter": "λ",
+   "source_row": 222
+  },
+  {
+   "id": 216,
+   "greek": "λόγος, λόγου, ὁ",
+   "headword": "λόγος",
+   "english": "word, speech, argument, story, account, reason",
+   "pos": "noun",
+   "sort_key": "λογοσ",
+   "letter": "λ",
+   "source_row": 223
+  },
+  {
+   "id": 217,
+   "greek": "λύω",
+   "headword": "λύω",
+   "english": "I loose, untie, set free",
+   "pos": "verb",
+   "sort_key": "λυω",
+   "letter": "λ",
+   "source_row": 224
+  },
+  {
+   "id": 218,
+   "greek": "μάλιστα",
+   "headword": "μάλιστα",
+   "english": "most, very much, especially",
+   "pos": "other",
+   "sort_key": "μαλιστα",
+   "letter": "μ",
+   "source_row": 225
+  },
+  {
+   "id": 219,
+   "greek": "μᾶλλον",
+   "headword": "μᾶλλον",
+   "english": "more",
+   "pos": "other",
+   "sort_key": "μαλλον",
+   "letter": "μ",
+   "source_row": 226
+  },
+  {
+   "id": 220,
+   "greek": "μανθάνω, μαθήσομαι, ἔμαθον",
+   "headword": "μανθάνω",
+   "english": "I learn, understand",
+   "pos": "verb",
+   "sort_key": "μανθανω",
+   "letter": "μ",
+   "source_row": 227
+  },
+  {
+   "id": 221,
+   "greek": "μάχη, μάχης, ἡ",
+   "headword": "μάχη",
+   "english": "battle, fight",
+   "pos": "noun",
+   "sort_key": "μαχη",
+   "letter": "μ",
+   "source_row": 228
+  },
+  {
+   "id": 222,
+   "greek": "μάχομαι, μαχοῦμαι, ἐμαχεσάμην",
+   "headword": "μάχομαι",
+   "english": "I fight",
+   "pos": "verb",
+   "sort_key": "μαχομαι",
+   "letter": "μ",
+   "source_row": 229
+  },
+  {
+   "id": 223,
+   "greek": "μέγας, μεγάλη, μέγα",
+   "headword": "μέγας",
+   "english": "big, great",
+   "pos": "adjective",
+   "sort_key": "μεγασ",
+   "letter": "μ",
+   "source_row": 230
+  },
+  {
+   "id": 224,
+   "greek": "μέλλω, μελλήσω, ἐμέλλησα + fut infin",
+   "headword": "μέλλω",
+   "english": "I intend, am going to, hesitate",
+   "pos": "verb",
+   "sort_key": "μελλω",
+   "letter": "μ",
+   "source_row": 231
+  },
+  {
+   "id": 225,
+   "greek": "… μέν … δέ",
+   "headword": "… μέν … δέ",
+   "english": "[marks a contrast]",
+   "pos": "other",
+   "sort_key": "μεν",
+   "letter": "μ",
+   "source_row": 232
+  },
+  {
+   "id": 226,
+   "greek": "μέντοι",
+   "headword": "μέντοι",
+   "english": "however",
+   "pos": "other",
+   "sort_key": "μεντοι",
+   "letter": "μ",
+   "source_row": 233
+  },
+  {
+   "id": 227,
+   "greek": "μένω, μενῶ, ἔμεινα",
+   "headword": "μένω",
+   "english": "I wait, remain",
+   "pos": "verb",
+   "sort_key": "μενω",
+   "letter": "μ",
+   "source_row": 234
+  },
+  {
+   "id": 228,
+   "greek": "μετά + acc",
+   "headword": "μετά",
+   "english": "after",
+   "pos": "preposition",
+   "sort_key": "μετα",
+   "letter": "μ",
+   "source_row": 235
+  },
+  {
+   "id": 229,
+   "greek": "μετά + gen",
+   "headword": "μετά",
+   "english": "with",
+   "pos": "preposition",
+   "sort_key": "μετα",
+   "letter": "μ",
+   "source_row": 236
+  },
+  {
+   "id": 230,
+   "greek": "μή",
+   "headword": "μή",
+   "english": "not",
+   "pos": "other",
+   "sort_key": "μη",
+   "letter": "μ",
+   "source_row": 237
+  },
+  {
+   "id": 231,
+   "greek": "μηδείς, μηδεμία, μηδέν",
+   "headword": "μηδείς",
+   "english": "no-one, nothing, no",
+   "pos": "pronoun",
+   "sort_key": "μηδεισ",
+   "letter": "μ",
+   "source_row": 238
+  },
+  {
+   "id": 232,
+   "greek": "μηδέποτε",
+   "headword": "μηδέποτε",
+   "english": "never",
+   "pos": "other",
+   "sort_key": "μηδεποτε",
+   "letter": "μ",
+   "source_row": 239
+  },
+  {
+   "id": 233,
+   "greek": "μήτε … μήτε …",
+   "headword": "μήτε … μήτε …",
+   "english": "neither … nor …",
+   "pos": "other",
+   "sort_key": "μητε",
+   "letter": "μ",
+   "source_row": 240
+  },
+  {
+   "id": 234,
+   "greek": "μήτηρ, μητρός, ἡ",
+   "headword": "μήτηρ",
+   "english": "mother",
+   "pos": "noun",
+   "sort_key": "μητηρ",
+   "letter": "μ",
+   "source_row": 241
+  },
+  {
+   "id": 235,
+   "greek": "μικρός, μικρά, μικρόν",
+   "headword": "μικρός",
+   "english": "little, small",
+   "pos": "adjective",
+   "sort_key": "μικροσ",
+   "letter": "μ",
+   "source_row": 242
+  },
+  {
+   "id": 236,
+   "greek": "μισέω",
+   "headword": "μισέω",
+   "english": "I hate",
+   "pos": "verb",
+   "sort_key": "μισεω",
+   "letter": "μ",
+   "source_row": 243
+  },
+  {
+   "id": 237,
+   "greek": "μόνος, μόνη, μόνον",
+   "headword": "μόνος",
+   "english": "alone, only",
+   "pos": "adjective",
+   "sort_key": "μονοσ",
+   "letter": "μ",
+   "source_row": 244
+  },
+  {
+   "id": 238,
+   "greek": "μόνον",
+   "headword": "μόνον",
+   "english": "only",
+   "pos": "other",
+   "sort_key": "μονον",
+   "letter": "μ",
+   "source_row": 245
+  },
+  {
+   "id": 239,
+   "greek": "μῦθος, μύθου, ὁ",
+   "headword": "μῦθος",
+   "english": "story",
+   "pos": "noun",
+   "sort_key": "μυθοσ",
+   "letter": "μ",
+   "source_row": 246
+  },
+  {
+   "id": 240,
+   "greek": "μῶρος, μώρα, μῶρον",
+   "headword": "μῶρος",
+   "english": "foolish, stupid",
+   "pos": "adjective",
+   "sort_key": "μωροσ",
+   "letter": "μ",
+   "source_row": 247
+  },
+  {
+   "id": 241,
+   "greek": "ναῦς, νεώς, ἡ",
+   "headword": "ναῦς",
+   "english": "ship, warship",
+   "pos": "noun",
+   "sort_key": "ναυσ",
+   "letter": "ν",
+   "source_row": 248
+  },
+  {
+   "id": 242,
+   "greek": "ναύτης, ναύτου, ὁ",
+   "headword": "ναύτης",
+   "english": "sailor",
+   "pos": "noun",
+   "sort_key": "ναυτησ",
+   "letter": "ν",
+   "source_row": 249
+  },
+  {
+   "id": 243,
+   "greek": "ναυτικόν, ναυτικοῦ, τό",
+   "headword": "ναυτικόν",
+   "english": "fleet",
+   "pos": "noun",
+   "sort_key": "ναυτικον",
+   "letter": "ν",
+   "source_row": 250
+  },
+  {
+   "id": 244,
+   "greek": "νεανίας, νεανίου, ὁ",
+   "headword": "νεανίας",
+   "english": "young man",
+   "pos": "noun",
+   "sort_key": "νεανιασ",
+   "letter": "ν",
+   "source_row": 251
+  },
+  {
+   "id": 245,
+   "greek": "νεκρός, νεκροῦ, ὁ",
+   "headword": "νεκρός",
+   "english": "corpse",
+   "pos": "noun",
+   "sort_key": "νεκροσ",
+   "letter": "ν",
+   "source_row": 252
+  },
+  {
+   "id": 246,
+   "greek": "νέος, νέα, νέον",
+   "headword": "νέος",
+   "english": "new, young, recent",
+   "pos": "adjective",
+   "sort_key": "νεοσ",
+   "letter": "ν",
+   "source_row": 253
+  },
+  {
+   "id": 247,
+   "greek": "νῆσος, νήσου, ἡ",
+   "headword": "νῆσος",
+   "english": "island",
+   "pos": "noun",
+   "sort_key": "νησοσ",
+   "letter": "ν",
+   "source_row": 254
+  },
+  {
+   "id": 248,
+   "greek": "νικάω",
+   "headword": "νικάω",
+   "english": "I win, conquer",
+   "pos": "verb",
+   "sort_key": "νικαω",
+   "letter": "ν",
+   "source_row": 255
+  },
+  {
+   "id": 249,
+   "greek": "νίκη, νίκης, ἡ",
+   "headword": "νίκη",
+   "english": "victory",
+   "pos": "noun",
+   "sort_key": "νικη",
+   "letter": "ν",
+   "source_row": 256
+  },
+  {
+   "id": 250,
+   "greek": "νομίζω, νομιῶ, ἐνόμισα",
+   "headword": "νομίζω",
+   "english": "I think, consider, believe",
+   "pos": "verb",
+   "sort_key": "νομιζω",
+   "letter": "ν",
+   "source_row": 257
+  },
+  {
+   "id": 251,
+   "greek": "νόμος, νόμου, ὁ",
+   "headword": "νόμος",
+   "english": "law, custom",
+   "pos": "noun",
+   "sort_key": "νομοσ",
+   "letter": "ν",
+   "source_row": 258
+  },
+  {
+   "id": 252,
+   "greek": "νόσος, νόσου, ἡ",
+   "headword": "νόσος",
+   "english": "disease, illness",
+   "pos": "noun",
+   "sort_key": "νοσοσ",
+   "letter": "ν",
+   "source_row": 259
+  },
+  {
+   "id": 253,
+   "greek": "νῦν",
+   "headword": "νῦν",
+   "english": "now",
+   "pos": "other",
+   "sort_key": "νυν",
+   "letter": "ν",
+   "source_row": 260
+  },
+  {
+   "id": 254,
+   "greek": "νύξ, νυκτός, ἡ",
+   "headword": "νύξ",
+   "english": "night",
+   "pos": "noun",
+   "sort_key": "νυξ",
+   "letter": "ν",
+   "source_row": 261
+  },
+  {
+   "id": 255,
+   "greek": "ξένος, ξένου, ὁ",
+   "headword": "ξένος",
+   "english": "stranger, foreigner, host, guest, friend",
+   "pos": "noun",
+   "sort_key": "ξενοσ",
+   "letter": "ξ",
+   "source_row": 262
+  },
+  {
+   "id": 256,
+   "greek": "ξίφος, ξίφους, τό",
+   "headword": "ξίφος",
+   "english": "sword",
+   "pos": "noun",
+   "sort_key": "ξιφοσ",
+   "letter": "ξ",
+   "source_row": 263
+  },
+  {
+   "id": 257,
+   "greek": "ὁ, ἡ, τό",
+   "headword": "ὁ",
+   "english": "the",
+   "pos": "pronoun",
+   "sort_key": "ο",
+   "letter": "ο",
+   "source_row": 264
+  },
+  {
+   "id": 258,
+   "greek": "ὅδε, ἥδε, τόδε",
+   "headword": "ὅδε",
+   "english": "this",
+   "pos": "pronoun",
+   "sort_key": "οδε",
+   "letter": "ο",
+   "source_row": 265
+  },
+  {
+   "id": 259,
+   "greek": "ὁδός, ὁδοῦ, ἡ",
+   "headword": "ὁδός",
+   "english": "road, path, way, journey",
+   "pos": "noun",
+   "sort_key": "οδοσ",
+   "letter": "ο",
+   "source_row": 266
+  },
+  {
+   "id": 260,
+   "greek": "οἶδα",
+   "headword": "οἶδα",
+   "english": "I know (present, participle and infinitive only)",
+   "pos": "verb",
+   "sort_key": "οιδα",
+   "letter": "ο",
+   "source_row": 267
+  },
+  {
+   "id": 261,
+   "greek": "οἰκέω",
+   "headword": "οἰκέω",
+   "english": "I live (in), inhabit, dwell",
+   "pos": "verb",
+   "sort_key": "οικεω",
+   "letter": "ο",
+   "source_row": 268
+  },
+  {
+   "id": 262,
+   "greek": "οἰκία, οἰκίας, ἡ",
+   "headword": "οἰκία",
+   "english": "house, home",
+   "pos": "noun",
+   "sort_key": "οικια",
+   "letter": "ο",
+   "source_row": 269
+  },
+  {
+   "id": 263,
+   "greek": "οἶνος, οἴνου, ὁ",
+   "headword": "οἶνος",
+   "english": "wine",
+   "pos": "noun",
+   "sort_key": "οινοσ",
+   "letter": "ο",
+   "source_row": 270
+  },
+  {
+   "id": 264,
+   "greek": "οἷος τ’ εἰμί",
+   "headword": "οἷος τ’ εἰμί",
+   "english": "I am able, can",
+   "pos": "verb",
+   "sort_key": "οιοσ",
+   "letter": "ο",
+   "source_row": 271
+  },
+  {
+   "id": 265,
+   "greek": "ὀκτώ",
+   "headword": "ὀκτώ",
+   "english": "eight",
+   "pos": "other",
+   "sort_key": "οκτω",
+   "letter": "ο",
+   "source_row": 272
+  },
+  {
+   "id": 266,
+   "greek": "ὀλίγος, ὀλίγη, ὀλίγον",
+   "headword": "ὀλίγος",
+   "english": "little",
+   "pos": "adjective",
+   "sort_key": "ολιγοσ",
+   "letter": "ο",
+   "source_row": 273
+  },
+  {
+   "id": 267,
+   "greek": "ὀλίγοι, ὀλίγαι, ὀλίγα",
+   "headword": "ὀλίγοι",
+   "english": "few",
+   "pos": "adjective",
+   "sort_key": "ολιγοι",
+   "letter": "ο",
+   "source_row": 274
+  },
+  {
+   "id": 268,
+   "greek": "ὄνομα, ὀνόματος, τό",
+   "headword": "ὄνομα",
+   "english": "name",
+   "pos": "noun",
+   "sort_key": "ονομα",
+   "letter": "ο",
+   "source_row": 275
+  },
+  {
+   "id": 269,
+   "greek": "ὅπλα, ὅπλων, τά",
+   "headword": "ὅπλα",
+   "english": "weapons, arms, armour",
+   "pos": "noun",
+   "sort_key": "οπλα",
+   "letter": "ο",
+   "source_row": 276
+  },
+  {
+   "id": 270,
+   "greek": "ὁράω, ὄψομαι, εἶδον, ὤφθην",
+   "headword": "ὁράω",
+   "english": "I see",
+   "pos": "verb",
+   "sort_key": "οραω",
+   "letter": "ο",
+   "source_row": 277
+  },
+  {
+   "id": 271,
+   "greek": "ὀργίζομαι, ὀργιοῦμαι, ὠργίσθην + dat",
+   "headword": "ὀργίζομαι",
+   "english": "I grow angry (with)",
+   "pos": "verb",
+   "sort_key": "οργιζομαι",
+   "letter": "ο",
+   "source_row": 278
+  },
+  {
+   "id": 272,
+   "greek": "ὄρος, ὄρους, τό",
+   "headword": "ὄρος",
+   "english": "mountain, hill",
+   "pos": "noun",
+   "sort_key": "οροσ",
+   "letter": "ο",
+   "source_row": 279
+  },
+  {
+   "id": 273,
+   "greek": "ὅς, ἥ, ὅ",
+   "headword": "ὅς",
+   "english": "who, which",
+   "pos": "pronoun",
+   "sort_key": "οσ",
+   "letter": "ο",
+   "source_row": 280
+  },
+  {
+   "id": 274,
+   "greek": "ὅτι",
+   "headword": "ὅτι",
+   "english": "that",
+   "pos": "other",
+   "sort_key": "οτι",
+   "letter": "ο",
+   "source_row": 281
+  },
+  {
+   "id": 275,
+   "greek": "οὐ, οὐκ, οὐχ",
+   "headword": "οὐ",
+   "english": "not",
+   "pos": "other",
+   "sort_key": "ου",
+   "letter": "ο",
+   "source_row": 282
+  },
+  {
+   "id": 276,
+   "greek": "οὐδείς, οὐδεμία, οὐδέν",
+   "headword": "οὐδείς",
+   "english": "no-one, nothing, no",
+   "pos": "pronoun",
+   "sort_key": "ουδεισ",
+   "letter": "ο",
+   "source_row": 283
+  },
+  {
+   "id": 277,
+   "greek": "οὐδέποτε",
+   "headword": "οὐδέποτε",
+   "english": "never",
+   "pos": "other",
+   "sort_key": "ουδεποτε",
+   "letter": "ο",
+   "source_row": 284
+  },
+  {
+   "id": 278,
+   "greek": "οὔτε … οὔτε",
+   "headword": "οὔτε … οὔτε",
+   "english": "neither … nor …",
+   "pos": "other",
+   "sort_key": "ουτε",
+   "letter": "ο",
+   "source_row": 285
+  },
+  {
+   "id": 279,
+   "greek": "οὖν",
+   "headword": "οὖν",
+   "english": "therefore, and so",
+   "pos": "other",
+   "sort_key": "ουν",
+   "letter": "ο",
+   "source_row": 286
+  },
+  {
+   "id": 280,
+   "greek": "οὐρανός, οὐρανοῦ, ὁ",
+   "headword": "οὐρανός",
+   "english": "sky, heaven",
+   "pos": "noun",
+   "sort_key": "ουρανοσ",
+   "letter": "ο",
+   "source_row": 287
+  },
+  {
+   "id": 281,
+   "greek": "οὗτος, αὕτη, τοῦτο",
+   "headword": "οὗτος",
+   "english": "this",
+   "pos": "pronoun",
+   "sort_key": "ουτοσ",
+   "letter": "ο",
+   "source_row": 288
+  },
+  {
+   "id": 282,
+   "greek": "οὕτω(ς)",
+   "headword": "οὕτω(ς)",
+   "english": "so, in this way",
+   "pos": "other",
+   "sort_key": "ουτω",
+   "letter": "ο",
+   "source_row": 289
+  },
+  {
+   "id": 283,
+   "greek": "παῖς, παιδός, ὁ and ἡ",
+   "headword": "παῖς",
+   "english": "child, son, daughter, boy, girl",
+   "pos": "noun",
+   "sort_key": "παισ",
+   "letter": "π",
+   "source_row": 290
+  },
+  {
+   "id": 284,
+   "greek": "πάλαι",
+   "headword": "πάλαι",
+   "english": "long ago, in the past, formerly",
+   "pos": "other",
+   "sort_key": "παλαι",
+   "letter": "π",
+   "source_row": 291
+  },
+  {
+   "id": 285,
+   "greek": "παρά + acc",
+   "headword": "παρά",
+   "english": "contrary to, along, to",
+   "pos": "preposition",
+   "sort_key": "παρα",
+   "letter": "π",
+   "source_row": 292
+  },
+  {
+   "id": 286,
+   "greek": "παρά + gen",
+   "headword": "παρά",
+   "english": "from (a person)",
+   "pos": "preposition",
+   "sort_key": "παρα",
+   "letter": "π",
+   "source_row": 293
+  },
+  {
+   "id": 287,
+   "greek": "παρασκευάζω",
+   "headword": "παρασκευάζω",
+   "english": "I prepare",
+   "pos": "verb",
+   "sort_key": "παρασκευαζω",
+   "letter": "π",
+   "source_row": 294
+  },
+  {
+   "id": 288,
+   "greek": "παρέχω",
+   "headword": "παρέχω",
+   "english": "I provide, cause, produce",
+   "pos": "verb",
+   "sort_key": "παρεχω",
+   "letter": "π",
+   "source_row": 295
+  },
+  {
+   "id": 289,
+   "greek": "πᾶς, πᾶσα, πᾶν",
+   "headword": "πᾶς",
+   "english": "all, every",
+   "pos": "adjective",
+   "sort_key": "πασ",
+   "letter": "π",
+   "source_row": 296
+  },
+  {
+   "id": 290,
+   "greek": "πάσχω, πείσομαι, ἔπαθον",
+   "headword": "πάσχω",
+   "english": "I suffer, experience",
+   "pos": "verb",
+   "sort_key": "πασχω",
+   "letter": "π",
+   "source_row": 297
+  },
+  {
+   "id": 291,
+   "greek": "πατήρ, πατρός, ὁ",
+   "headword": "πατήρ",
+   "english": "father",
+   "pos": "noun",
+   "sort_key": "πατηρ",
+   "letter": "π",
+   "source_row": 298
+  },
+  {
+   "id": 292,
+   "greek": "παύω",
+   "headword": "παύω",
+   "english": "I stop",
+   "pos": "verb",
+   "sort_key": "παυω",
+   "letter": "π",
+   "source_row": 299
+  },
+  {
+   "id": 293,
+   "greek": "παύομαι (middle)",
+   "headword": "παύομαι",
+   "english": "I stop, cease from (doing something)",
+   "pos": "verb",
+   "sort_key": "παυομαι",
+   "letter": "π",
+   "source_row": 300
+  },
+  {
+   "id": 294,
+   "greek": "πείθω",
+   "headword": "πείθω",
+   "english": "I persuade",
+   "pos": "verb",
+   "sort_key": "πειθω",
+   "letter": "π",
+   "source_row": 301
+  },
+  {
+   "id": 295,
+   "greek": "πείθομαι, πείσομαι, ἐπιθόμην + dat",
+   "headword": "πείθομαι",
+   "english": "I obey",
+   "pos": "verb",
+   "sort_key": "πειθομαι",
+   "letter": "π",
+   "source_row": 302
+  },
+  {
+   "id": 296,
+   "greek": "πειράομαι, πειράσομαι",
+   "headword": "πειράομαι",
+   "english": "I try",
+   "pos": "verb",
+   "sort_key": "πειραομαι",
+   "letter": "π",
+   "source_row": 303
+  },
+  {
+   "id": 297,
+   "greek": "πέμπτος, πέμπτη, πέμπτον",
+   "headword": "πέμπτος",
+   "english": "fifth",
+   "pos": "adjective",
+   "sort_key": "πεμπτοσ",
+   "letter": "π",
+   "source_row": 304
+  },
+  {
+   "id": 298,
+   "greek": "πέμπω",
+   "headword": "πέμπω",
+   "english": "I send, escort",
+   "pos": "verb",
+   "sort_key": "πεμπω",
+   "letter": "π",
+   "source_row": 305
+  },
+  {
+   "id": 299,
+   "greek": "πέντε",
+   "headword": "πέντε",
+   "english": "five",
+   "pos": "other",
+   "sort_key": "πεντε",
+   "letter": "π",
+   "source_row": 306
+  },
+  {
+   "id": 300,
+   "greek": "περί + acc",
+   "headword": "περί",
+   "english": "round",
+   "pos": "preposition",
+   "sort_key": "περι",
+   "letter": "π",
+   "source_row": 307
+  },
+  {
+   "id": 301,
+   "greek": "περί + gen",
+   "headword": "περί",
+   "english": "about, concerning",
+   "pos": "preposition",
+   "sort_key": "περι",
+   "letter": "π",
+   "source_row": 308
+  },
+  {
+   "id": 302,
+   "greek": "πίνω, πιοῦμαι, ἔπιον",
+   "headword": "πίνω",
+   "english": "I drink",
+   "pos": "verb",
+   "sort_key": "πινω",
+   "letter": "π",
+   "source_row": 309
+  },
+  {
+   "id": 303,
+   "greek": "πίπτω, πεσοῦμαι, ἔπεσον",
+   "headword": "πίπτω",
+   "english": "I fall",
+   "pos": "verb",
+   "sort_key": "πιπτω",
+   "letter": "π",
+   "source_row": 310
+  },
+  {
+   "id": 304,
+   "greek": "πιστεύω + dat",
+   "headword": "πιστεύω",
+   "english": "I trust, believe",
+   "pos": "verb",
+   "sort_key": "πιστευω",
+   "letter": "π",
+   "source_row": 311
+  },
+  {
+   "id": 305,
+   "greek": "πιστός, πιστή, πιστόν",
+   "headword": "πιστός",
+   "english": "faithful, reliable",
+   "pos": "adjective",
+   "sort_key": "πιστοσ",
+   "letter": "π",
+   "source_row": 312
+  },
+  {
+   "id": 306,
+   "greek": "πλέω, πλεύσομαι, ἔπλευσα",
+   "headword": "πλέω",
+   "english": "I sail",
+   "pos": "verb",
+   "sort_key": "πλεω",
+   "letter": "π",
+   "source_row": 313
+  },
+  {
+   "id": 307,
+   "greek": "πλήν",
+   "headword": "πλήν",
+   "english": "except",
+   "pos": "other",
+   "sort_key": "πλην",
+   "letter": "π",
+   "source_row": 314
+  },
+  {
+   "id": 308,
+   "greek": "πλοῖον, πλοίου, τό",
+   "headword": "πλοῖον",
+   "english": "boat, cargo ship",
+   "pos": "noun",
+   "sort_key": "πλοιον",
+   "letter": "π",
+   "source_row": 315
+  },
+  {
+   "id": 309,
+   "greek": "πλούσιος, πλουσία, πλούσιον",
+   "headword": "πλούσιος",
+   "english": "rich",
+   "pos": "adjective",
+   "sort_key": "πλουσιοσ",
+   "letter": "π",
+   "source_row": 316
+  },
+  {
+   "id": 310,
+   "greek": "ποιέω",
+   "headword": "ποιέω",
+   "english": "I do, make",
+   "pos": "verb",
+   "sort_key": "ποιεω",
+   "letter": "π",
+   "source_row": 317
+  },
+  {
+   "id": 311,
+   "greek": "ποῖος, ποία, ποῖον;",
+   "headword": "ποῖος",
+   "english": "what sort of?",
+   "pos": "adjective",
+   "sort_key": "ποιοσ",
+   "letter": "π",
+   "source_row": 318
+  },
+  {
+   "id": 312,
+   "greek": "πόλεμος, πολέμου, ὁ",
+   "headword": "πόλεμος",
+   "english": "war",
+   "pos": "noun",
+   "sort_key": "πολεμοσ",
+   "letter": "π",
+   "source_row": 319
+  },
+  {
+   "id": 313,
+   "greek": "πολέμιοι, πολεμίων, οἱ",
+   "headword": "πολέμιοι",
+   "english": "the enemy",
+   "pos": "noun",
+   "sort_key": "πολεμιοι",
+   "letter": "π",
+   "source_row": 320
+  },
+  {
+   "id": 314,
+   "greek": "πόλις, πόλεως, ἡ",
+   "headword": "πόλις",
+   "english": "city, state",
+   "pos": "noun",
+   "sort_key": "πολισ",
+   "letter": "π",
+   "source_row": 321
+  },
+  {
+   "id": 315,
+   "greek": "πολίτης, πολίτου, ὁ",
+   "headword": "πολίτης",
+   "english": "citizen",
+   "pos": "noun",
+   "sort_key": "πολιτησ",
+   "letter": "π",
+   "source_row": 322
+  },
+  {
+   "id": 316,
+   "greek": "πολλάκις",
+   "headword": "πολλάκις",
+   "english": "often",
+   "pos": "other",
+   "sort_key": "πολλακισ",
+   "letter": "π",
+   "source_row": 323
+  },
+  {
+   "id": 317,
+   "greek": "πολύς, πολλή, πολύ",
+   "headword": "πολύς",
+   "english": "much",
+   "pos": "adjective",
+   "sort_key": "πολυσ",
+   "letter": "π",
+   "source_row": 324
+  },
+  {
+   "id": 318,
+   "greek": "πολλοί, πολλαί, πολλά",
+   "headword": "πολλοί",
+   "english": "many",
+   "pos": "adjective",
+   "sort_key": "πολλοι",
+   "letter": "π",
+   "source_row": 325
+  },
+  {
+   "id": 319,
+   "greek": "πορεύομαι, πορεύσομαι, ἐπορεύθην",
+   "headword": "πορεύομαι",
+   "english": "I travel, march",
+   "pos": "verb",
+   "sort_key": "πορευομαι",
+   "letter": "π",
+   "source_row": 326
+  },
+  {
+   "id": 320,
+   "greek": "πόσος, πόση, πόσον;",
+   "headword": "πόσος",
+   "english": "how big? how much?",
+   "pos": "adjective",
+   "sort_key": "ποσοσ",
+   "letter": "π",
+   "source_row": 327
+  },
+  {
+   "id": 321,
+   "greek": "πόσοι, πόσαι, πόσα;",
+   "headword": "πόσοι",
+   "english": "how many?",
+   "pos": "adjective",
+   "sort_key": "ποσοι",
+   "letter": "π",
+   "source_row": 328
+  },
+  {
+   "id": 322,
+   "greek": "ποταμός, ποταμοῦ, ὁ",
+   "headword": "ποταμός",
+   "english": "river",
+   "pos": "noun",
+   "sort_key": "ποταμοσ",
+   "letter": "π",
+   "source_row": 329
+  },
+  {
+   "id": 323,
+   "greek": "πότε;",
+   "headword": "πότε;",
+   "english": "when?",
+   "pos": "other",
+   "sort_key": "ποτε",
+   "letter": "π",
+   "source_row": 330
+  },
+  {
+   "id": 324,
+   "greek": "ποῦ;",
+   "headword": "ποῦ;",
+   "english": "where?",
+   "pos": "other",
+   "sort_key": "που",
+   "letter": "π",
+   "source_row": 331
+  },
+  {
+   "id": 325,
+   "greek": "ποῖ;",
+   "headword": "ποῖ;",
+   "english": "to where?",
+   "pos": "other",
+   "sort_key": "ποι",
+   "letter": "π",
+   "source_row": 332
+  },
+  {
+   "id": 326,
+   "greek": "πόθεν;",
+   "headword": "πόθεν;",
+   "english": "from where?",
+   "pos": "other",
+   "sort_key": "ποθεν",
+   "letter": "π",
+   "source_row": 333
+  },
+  {
+   "id": 327,
+   "greek": "πούς, ποδός, ὁ",
+   "headword": "πούς",
+   "english": "foot",
+   "pos": "noun",
+   "sort_key": "πουσ",
+   "letter": "π",
+   "source_row": 334
+  },
+  {
+   "id": 328,
+   "greek": "πράσσω, πράξω, ἔπραξα, ἐπράχθην",
+   "headword": "πράσσω",
+   "english": "I do, fare, manage",
+   "pos": "verb",
+   "sort_key": "πρασσω",
+   "letter": "π",
+   "source_row": 335
+  },
+  {
+   "id": 329,
+   "greek": "πρό + gen",
+   "headword": "πρό",
+   "english": "before, in front of",
+   "pos": "preposition",
+   "sort_key": "προ",
+   "letter": "π",
+   "source_row": 336
+  },
+  {
+   "id": 330,
+   "greek": "πρός + acc",
+   "headword": "πρός",
+   "english": "to, towards, against",
+   "pos": "preposition",
+   "sort_key": "προσ",
+   "letter": "π",
+   "source_row": 337
+  },
+  {
+   "id": 331,
+   "greek": "προσβάλλω + dat",
+   "headword": "προσβάλλω",
+   "english": "I attack",
+   "pos": "verb",
+   "sort_key": "προσβαλλω",
+   "letter": "π",
+   "source_row": 338
+  },
+  {
+   "id": 332,
+   "greek": "πρότερον",
+   "headword": "πρότερον",
+   "english": "before, formerly",
+   "pos": "other",
+   "sort_key": "προτερον",
+   "letter": "π",
+   "source_row": 339
+  },
+  {
+   "id": 333,
+   "greek": "πρῶτος, πρώτη, πρῶτον",
+   "headword": "πρῶτος",
+   "english": "first",
+   "pos": "adjective",
+   "sort_key": "πρωτοσ",
+   "letter": "π",
+   "source_row": 340
+  },
+  {
+   "id": 334,
+   "greek": "πρῶτον",
+   "headword": "πρῶτον",
+   "english": "at first, first",
+   "pos": "other",
+   "sort_key": "πρωτον",
+   "letter": "π",
+   "source_row": 341
+  },
+  {
+   "id": 335,
+   "greek": "πύλη, πύλης, ἡ",
+   "headword": "πύλη",
+   "english": "gate",
+   "pos": "noun",
+   "sort_key": "πυλη",
+   "letter": "π",
+   "source_row": 342
+  },
+  {
+   "id": 336,
+   "greek": "πυνθάνομαι, πεύσομαι, ἐπυθόμην",
+   "headword": "πυνθάνομαι",
+   "english": "I learn, ascertain, ask",
+   "pos": "verb",
+   "sort_key": "πυνθανομαι",
+   "letter": "π",
+   "source_row": 343
+  },
+  {
+   "id": 337,
+   "greek": "πῦρ, πυρός, τό",
+   "headword": "πῦρ",
+   "english": "fire",
+   "pos": "noun",
+   "sort_key": "πυρ",
+   "letter": "π",
+   "source_row": 344
+  },
+  {
+   "id": 338,
+   "greek": "πῶς;",
+   "headword": "πῶς;",
+   "english": "how?",
+   "pos": "other",
+   "sort_key": "πωσ",
+   "letter": "π",
+   "source_row": 345
+  },
+  {
+   "id": 339,
+   "greek": "ῥᾴδιος, ῥᾳδία, ῥᾴδιον",
+   "headword": "ῥᾴδιος",
+   "english": "easy",
+   "pos": "adjective",
+   "sort_key": "ραδιοσ",
+   "letter": "ρ",
+   "source_row": 346
+  },
+  {
+   "id": 340,
+   "greek": "σιγή, σιγῆς, ἡ",
+   "headword": "σιγή",
+   "english": "silence",
+   "pos": "noun",
+   "sort_key": "σιγη",
+   "letter": "σ",
+   "source_row": 347
+  },
+  {
+   "id": 341,
+   "greek": "σῖτος, σίτου, ὁ",
+   "headword": "σῖτος",
+   "english": "food, corn, bread",
+   "pos": "noun",
+   "sort_key": "σιτοσ",
+   "letter": "σ",
+   "source_row": 348
+  },
+  {
+   "id": 342,
+   "greek": "σοφός, σοφή, σοφόν",
+   "headword": "σοφός",
+   "english": "wise, clever",
+   "pos": "adjective",
+   "sort_key": "σοφοσ",
+   "letter": "σ",
+   "source_row": 349
+  },
+  {
+   "id": 343,
+   "greek": "στρατηγός, στρατηγοῦ, ὁ",
+   "headword": "στρατηγός",
+   "english": "general, commander",
+   "pos": "noun",
+   "sort_key": "στρατηγοσ",
+   "letter": "σ",
+   "source_row": 350
+  },
+  {
+   "id": 344,
+   "greek": "στρατιά, στρατιᾶς, ἡ",
+   "headword": "στρατιά",
+   "english": "army",
+   "pos": "noun",
+   "sort_key": "στρατια",
+   "letter": "σ",
+   "source_row": 351
+  },
+  {
+   "id": 345,
+   "greek": "στρατιώτης, στρατιώτου, ὁ",
+   "headword": "στρατιώτης",
+   "english": "soldier",
+   "pos": "noun",
+   "sort_key": "στρατιωτησ",
+   "letter": "σ",
+   "source_row": 352
+  },
+  {
+   "id": 346,
+   "greek": "σύ",
+   "headword": "σύ",
+   "english": "you",
+   "pos": "pronoun",
+   "sort_key": "συ",
+   "letter": "σ",
+   "source_row": 353
+  },
+  {
+   "id": 347,
+   "greek": "σός, σή, σόν",
+   "headword": "σός",
+   "english": "your",
+   "pos": "adjective",
+   "sort_key": "σοσ",
+   "letter": "σ",
+   "source_row": 354
+  },
+  {
+   "id": 348,
+   "greek": "συλλέγω, συλλέξω, συνέλεξα",
+   "headword": "συλλέγω",
+   "english": "I collect, assemble",
+   "pos": "verb",
+   "sort_key": "συλλεγω",
+   "letter": "σ",
+   "source_row": 355
+  },
+  {
+   "id": 349,
+   "greek": "σύμμαχοι, συμμάχων, οἱ",
+   "headword": "σύμμαχοι",
+   "english": "allies",
+   "pos": "noun",
+   "sort_key": "συμμαχοι",
+   "letter": "σ",
+   "source_row": 356
+  },
+  {
+   "id": 350,
+   "greek": "συμφορά, συμφορᾶς, ἡ",
+   "headword": "συμφορά",
+   "english": "misfortune, disaster, event",
+   "pos": "noun",
+   "sort_key": "συμφορα",
+   "letter": "σ",
+   "source_row": 357
+  },
+  {
+   "id": 351,
+   "greek": "σῴζω, σώσω, ἔσωσα, ἐσώθην",
+   "headword": "σῴζω",
+   "english": "I save, keep, get away safely (passive)",
+   "pos": "verb",
+   "sort_key": "σωζω",
+   "letter": "σ",
+   "source_row": 358
+  },
+  {
+   "id": 352,
+   "greek": "σῶμα, σώματος, τό",
+   "headword": "σῶμα",
+   "english": "body",
+   "pos": "noun",
+   "sort_key": "σωμα",
+   "letter": "σ",
+   "source_row": 359
+  },
+  {
+   "id": 353,
+   "greek": "ταχύς, ταχεῖα, ταχύ",
+   "headword": "ταχύς",
+   "english": "fast, quick",
+   "pos": "adjective",
+   "sort_key": "ταχυσ",
+   "letter": "τ",
+   "source_row": 360
+  },
+  {
+   "id": 354,
+   "greek": "… τε … καί",
+   "headword": "… τε … καί",
+   "english": "both … and",
+   "pos": "other",
+   "sort_key": "τε",
+   "letter": "τ",
+   "source_row": 361
+  },
+  {
+   "id": 355,
+   "greek": "τεῖχος, τείχους, τό",
+   "headword": "τεῖχος",
+   "english": "wall",
+   "pos": "noun",
+   "sort_key": "τειχοσ",
+   "letter": "τ",
+   "source_row": 362
+  },
+  {
+   "id": 356,
+   "greek": "τέλος",
+   "headword": "τέλος",
+   "english": "end (adv. in the end), at last, finally",
+   "pos": "other",
+   "sort_key": "τελοσ",
+   "letter": "τ",
+   "source_row": 363
+  },
+  {
+   "id": 357,
+   "greek": "τέσσαρες, τέσσαρες, τέσσαρα",
+   "headword": "τέσσαρες",
+   "english": "four",
+   "pos": "adjective",
+   "sort_key": "τεσσαρεσ",
+   "letter": "τ",
+   "source_row": 364
+  },
+  {
+   "id": 358,
+   "greek": "τέταρτος, τετάρτη, τέταρτον",
+   "headword": "τέταρτος",
+   "english": "fourth",
+   "pos": "adjective",
+   "sort_key": "τεταρτοσ",
+   "letter": "τ",
+   "source_row": 365
+  },
+  {
+   "id": 359,
+   "greek": "τιμάω",
+   "headword": "τιμάω",
+   "english": "I honour, respect",
+   "pos": "verb",
+   "sort_key": "τιμαω",
+   "letter": "τ",
+   "source_row": 366
+  },
+  {
+   "id": 360,
+   "greek": "τιμή, τιμῆς, ἡ",
+   "headword": "τιμή",
+   "english": "honour",
+   "pos": "noun",
+   "sort_key": "τιμη",
+   "letter": "τ",
+   "source_row": 367
+  },
+  {
+   "id": 361,
+   "greek": "τις, τι",
+   "headword": "τις",
+   "english": "(a) certain, someone, something",
+   "pos": "pronoun",
+   "sort_key": "τισ",
+   "letter": "τ",
+   "source_row": 368
+  },
+  {
+   "id": 362,
+   "greek": "τίς; τί;",
+   "headword": "τίς; τί;",
+   "english": "who? what? which?",
+   "pos": "pronoun",
+   "sort_key": "τισ",
+   "letter": "τ",
+   "source_row": 369
+  },
+  {
+   "id": 363,
+   "greek": "τοιοῦτος, τοιαύτη, τοιοῦτο",
+   "headword": "τοιοῦτος",
+   "english": "such",
+   "pos": "adjective",
+   "sort_key": "τοιουτοσ",
+   "letter": "τ",
+   "source_row": 370
+  },
+  {
+   "id": 364,
+   "greek": "τόπος, τόπου, ὁ",
+   "headword": "τόπος",
+   "english": "place",
+   "pos": "noun",
+   "sort_key": "τοποσ",
+   "letter": "τ",
+   "source_row": 371
+  },
+  {
+   "id": 365,
+   "greek": "τοσοῦτος, τοσαύτη, τοσοῦτο",
+   "headword": "τοσοῦτος",
+   "english": "so great",
+   "pos": "adjective",
+   "sort_key": "τοσουτοσ",
+   "letter": "τ",
+   "source_row": 372
+  },
+  {
+   "id": 366,
+   "greek": "τοσοῦτοι, τοσαῦται, τοσαῦτα",
+   "headword": "τοσοῦτοι",
+   "english": "so many",
+   "pos": "adjective",
+   "sort_key": "τοσουτοι",
+   "letter": "τ",
+   "source_row": 373
+  },
+  {
+   "id": 367,
+   "greek": "τότε",
+   "headword": "τότε",
+   "english": "then, at that time",
+   "pos": "other",
+   "sort_key": "τοτε",
+   "letter": "τ",
+   "source_row": 374
+  },
+  {
+   "id": 368,
+   "greek": "τρεῖς, τρεῖς, τρία",
+   "headword": "τρεῖς",
+   "english": "three",
+   "pos": "adjective",
+   "sort_key": "τρεισ",
+   "letter": "τ",
+   "source_row": 375
+  },
+  {
+   "id": 369,
+   "greek": "τρέχω, δραμοῦμαι, ἔδραμον",
+   "headword": "τρέχω",
+   "english": "I run",
+   "pos": "verb",
+   "sort_key": "τρεχω",
+   "letter": "τ",
+   "source_row": 376
+  },
+  {
+   "id": 370,
+   "greek": "τρίτος, τρίτη, τρίτον",
+   "headword": "τρίτος",
+   "english": "third",
+   "pos": "adjective",
+   "sort_key": "τριτοσ",
+   "letter": "τ",
+   "source_row": 377
+  },
+  {
+   "id": 371,
+   "greek": "τύχη, τύχης, ἡ",
+   "headword": "τύχη",
+   "english": "chance, luck, fortune (good or bad)",
+   "pos": "noun",
+   "sort_key": "τυχη",
+   "letter": "τ",
+   "source_row": 378
+  },
+  {
+   "id": 372,
+   "greek": "ὕδωρ, ὕδατος, τό",
+   "headword": "ὕδωρ",
+   "english": "water",
+   "pos": "noun",
+   "sort_key": "υδωρ",
+   "letter": "υ",
+   "source_row": 379
+  },
+  {
+   "id": 373,
+   "greek": "υἱός, υἱοῦ, ὁ",
+   "headword": "υἱός",
+   "english": "son",
+   "pos": "noun",
+   "sort_key": "υιοσ",
+   "letter": "υ",
+   "source_row": 380
+  },
+  {
+   "id": 374,
+   "greek": "ὕλη, ὕλης, ἡ",
+   "headword": "ὕλη",
+   "english": "wood, forest",
+   "pos": "noun",
+   "sort_key": "υλη",
+   "letter": "υ",
+   "source_row": 381
+  },
+  {
+   "id": 375,
+   "greek": "ὑμεῖς, ὑμῶν",
+   "headword": "ὑμεῖς",
+   "english": "you (plural)",
+   "pos": "pronoun",
+   "sort_key": "υμεισ",
+   "letter": "υ",
+   "source_row": 382
+  },
+  {
+   "id": 376,
+   "greek": "ὑμέτερος, ὑμετέρα, ὑμέτερον",
+   "headword": "ὑμέτερος",
+   "english": "your",
+   "pos": "adjective",
+   "sort_key": "υμετεροσ",
+   "letter": "υ",
+   "source_row": 383
+  },
+  {
+   "id": 377,
+   "greek": "ὑπέρ + gen",
+   "headword": "ὑπέρ",
+   "english": "on behalf of",
+   "pos": "preposition",
+   "sort_key": "υπερ",
+   "letter": "υ",
+   "source_row": 384
+  },
+  {
+   "id": 378,
+   "greek": "ὑπισχνέομαι, ὑποσχήσομαι, ὑπεσχόμην",
+   "headword": "ὑπισχνέομαι",
+   "english": "I promise",
+   "pos": "verb",
+   "sort_key": "υπισχνεομαι",
+   "letter": "υ",
+   "source_row": 385
+  },
+  {
+   "id": 379,
+   "greek": "ὕπνος, ὕπνου, ὁ",
+   "headword": "ὕπνος",
+   "english": "sleep",
+   "pos": "noun",
+   "sort_key": "υπνοσ",
+   "letter": "υ",
+   "source_row": 386
+  },
+  {
+   "id": 380,
+   "greek": "ὑπό + gen",
+   "headword": "ὑπό",
+   "english": "by (with the agent of passive verbs)",
+   "pos": "preposition",
+   "sort_key": "υπο",
+   "letter": "υ",
+   "source_row": 387
+  },
+  {
+   "id": 381,
+   "greek": "ὕστερον",
+   "headword": "ὕστερον",
+   "english": "later",
+   "pos": "other",
+   "sort_key": "υστερον",
+   "letter": "υ",
+   "source_row": 388
+  },
+  {
+   "id": 382,
+   "greek": "ὑψηλός, ὑψηλή, ὑψηλόν",
+   "headword": "ὑψηλός",
+   "english": "high",
+   "pos": "adjective",
+   "sort_key": "υψηλοσ",
+   "letter": "υ",
+   "source_row": 389
+  },
+  {
+   "id": 383,
+   "greek": "φαίνομαι, φανοῦμαι, ἐφάνην",
+   "headword": "φαίνομαι",
+   "english": "I seem, appear",
+   "pos": "verb",
+   "sort_key": "φαινομαι",
+   "letter": "φ",
+   "source_row": 390
+  },
+  {
+   "id": 384,
+   "greek": "φέρω, οἴσω, ἤνεγκα, ἠνέχθην",
+   "headword": "φέρω",
+   "english": "I carry, bear, endure",
+   "pos": "verb",
+   "sort_key": "φερω",
+   "letter": "φ",
+   "source_row": 391
+  },
+  {
+   "id": 385,
+   "greek": "φεύγω, φεύξομαι, ἔφυγον",
+   "headword": "φεύγω",
+   "english": "I run away, flee, am accused, am banished",
+   "pos": "verb",
+   "sort_key": "φευγω",
+   "letter": "φ",
+   "source_row": 392
+  },
+  {
+   "id": 386,
+   "greek": "φημί, φήσω, ἔφην",
+   "headword": "φημί",
+   "english": "I say",
+   "pos": "verb",
+   "sort_key": "φημι",
+   "letter": "φ",
+   "source_row": 393
+  },
+  {
+   "id": 387,
+   "greek": "φιλέω",
+   "headword": "φιλέω",
+   "english": "I love, like, am accustomed",
+   "pos": "verb",
+   "sort_key": "φιλεω",
+   "letter": "φ",
+   "source_row": 394
+  },
+  {
+   "id": 388,
+   "greek": "φίλη, φίλης, ἡ",
+   "headword": "φίλη",
+   "english": "(female) friend",
+   "pos": "noun",
+   "sort_key": "φιλη",
+   "letter": "φ",
+   "source_row": 395
+  },
+  {
+   "id": 389,
+   "greek": "φίλος, φίλου, ὁ",
+   "headword": "φίλος",
+   "english": "(male) friend",
+   "pos": "noun",
+   "sort_key": "φιλοσ",
+   "letter": "φ",
+   "source_row": 396
+  },
+  {
+   "id": 390,
+   "greek": "φοβέομαι, φοβήσομαι, ἐφοβήθην",
+   "headword": "φοβέομαι",
+   "english": "I am afraid, fear",
+   "pos": "verb",
+   "sort_key": "φοβεομαι",
+   "letter": "φ",
+   "source_row": 397
+  },
+  {
+   "id": 391,
+   "greek": "φόβος, φόβου, ὁ",
+   "headword": "φόβος",
+   "english": "fear",
+   "pos": "noun",
+   "sort_key": "φοβοσ",
+   "letter": "φ",
+   "source_row": 398
+  },
+  {
+   "id": 392,
+   "greek": "φονεύω",
+   "headword": "φονεύω",
+   "english": "I murder, kill",
+   "pos": "verb",
+   "sort_key": "φονευω",
+   "letter": "φ",
+   "source_row": 399
+  },
+  {
+   "id": 393,
+   "greek": "φύλαξ, φύλακος, ὁ",
+   "headword": "φύλαξ",
+   "english": "guard",
+   "pos": "noun",
+   "sort_key": "φυλαξ",
+   "letter": "φ",
+   "source_row": 400
+  },
+  {
+   "id": 394,
+   "greek": "φυλάσσω",
+   "headword": "φυλάσσω",
+   "english": "I guard",
+   "pos": "verb",
+   "sort_key": "φυλασσω",
+   "letter": "φ",
+   "source_row": 401
+  },
+  {
+   "id": 395,
+   "greek": "φωνή, φωνῆς, ἡ",
+   "headword": "φωνή",
+   "english": "voice",
+   "pos": "noun",
+   "sort_key": "φωνη",
+   "letter": "φ",
+   "source_row": 402
+  },
+  {
+   "id": 396,
+   "greek": "χαλεπός, χαλεπή, χαλεπόν",
+   "headword": "χαλεπός",
+   "english": "difficult, dangerous, harsh",
+   "pos": "adjective",
+   "sort_key": "χαλεποσ",
+   "letter": "χ",
+   "source_row": 403
+  },
+  {
+   "id": 397,
+   "greek": "χειμών, χειμῶνος, ὁ",
+   "headword": "χειμών",
+   "english": "storm, winter",
+   "pos": "noun",
+   "sort_key": "χειμων",
+   "letter": "χ",
+   "source_row": 404
+  },
+  {
+   "id": 398,
+   "greek": "χείρ, χειρός, ἡ",
+   "headword": "χείρ",
+   "english": "hand",
+   "pos": "noun",
+   "sort_key": "χειρ",
+   "letter": "χ",
+   "source_row": 405
+  },
+  {
+   "id": 399,
+   "greek": "χράομαι, χρήσομαι, ἐχρησάμην + dat",
+   "headword": "χράομαι",
+   "english": "I use, treat",
+   "pos": "verb",
+   "sort_key": "χραομαι",
+   "letter": "χ",
+   "source_row": 406
+  },
+  {
+   "id": 400,
+   "greek": "χρή (with acc + infin)",
+   "headword": "χρή",
+   "english": "it is necessary",
+   "pos": "verb",
+   "sort_key": "χρη",
+   "letter": "χ",
+   "source_row": 407
+  },
+  {
+   "id": 401,
+   "greek": "χρήματα, χρημάτων, τά",
+   "headword": "χρήματα",
+   "english": "money, goods, property",
+   "pos": "noun",
+   "sort_key": "χρηματα",
+   "letter": "χ",
+   "source_row": 408
+  },
+  {
+   "id": 402,
+   "greek": "χρήσιμος, χρησίμη, χρήσιμον",
+   "headword": "χρήσιμος",
+   "english": "useful",
+   "pos": "adjective",
+   "sort_key": "χρησιμοσ",
+   "letter": "χ",
+   "source_row": 409
+  },
+  {
+   "id": 403,
+   "greek": "χρόνος, χρόνου, ὁ",
+   "headword": "χρόνος",
+   "english": "time",
+   "pos": "noun",
+   "sort_key": "χρονοσ",
+   "letter": "χ",
+   "source_row": 410
+  },
+  {
+   "id": 404,
+   "greek": "χρυσός, χρυσοῦ, ὁ",
+   "headword": "χρυσός",
+   "english": "gold",
+   "pos": "noun",
+   "sort_key": "χρυσοσ",
+   "letter": "χ",
+   "source_row": 411
+  },
+  {
+   "id": 405,
+   "greek": "χώρα, χώρας, ἡ",
+   "headword": "χώρα",
+   "english": "country, land",
+   "pos": "noun",
+   "sort_key": "χωρα",
+   "letter": "χ",
+   "source_row": 412
+  },
+  {
+   "id": 406,
+   "greek": "ὦ",
+   "headword": "ὦ",
+   "english": "o … (addressing someone)",
+   "pos": "other",
+   "sort_key": "ω",
+   "letter": "ω",
+   "source_row": 413
+  },
+  {
+   "id": 407,
+   "greek": "ὡς",
+   "headword": "ὡς",
+   "english": "when, as, because",
+   "pos": "other",
+   "sort_key": "ωσ",
+   "letter": "ω",
+   "source_row": 414
+  },
+  {
+   "id": 408,
+   "greek": "ὡς τάχιστα",
+   "headword": "ὡς τάχιστα",
+   "english": "as quickly (etc) as possible",
+   "pos": "other",
+   "sort_key": "ωσ",
+   "letter": "ω",
+   "source_row": 415
+  },
+  {
+   "id": 409,
+   "greek": "ὥστε",
+   "headword": "ὥστε",
+   "english": "that, so that, with the result that",
+   "pos": "other",
+   "sort_key": "ωστε",
+   "letter": "ω",
+   "source_row": 416
+  }
+ ]
+}

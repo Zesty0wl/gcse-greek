@@ -1,0 +1,54 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "greek-to-english",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-21",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // The app lives at /app (hash routes); anything else unknown is a real 404, not a soft one.
+    "not_found_handling": "404-page",
+    // Every request goes through the Worker: "/" sends signed-in users to the app, and old hosts redirect.
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "greek-vocab",
+      "database_id": "ca057822-d569-4431-b57b-56fbf0cebfc0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // gcsegreek.co.uk is the site; www and the old prototype address redirect to it (src/index.ts).
+  "routes": [
+    { "pattern": "gcsegreek.co.uk", "custom_domain": true },
+    { "pattern": "www.gcsegreek.co.uk", "custom_domain": true },
+    { "pattern": "greek-to-english.bzwrd.co.uk", "custom_domain": true }
+  ],
+  // Mondays 07:00 UTC: look on OCR's site for a new vocabulary list (shown on the admin dashboard).
+  // Daily 03:00 UTC: delete used and expired sign-in codes, links and handovers (src/signin.ts purgeExpired).
+  "triggers": { "crons": ["0 7 * * 1", "0 3 * * *"] },
+  // Cloudflare Email Service, for email confirmation and password resets (src/account.ts).
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    // Turnstile widget "GCSE Greek sign-up" (gcsegreek.co.uk, greek-to-english.bzwrd.co.uk). The site key is public;
+    // TURNSTILE_SECRET is a Worker secret. Turnstile is on only when both are set, so local dev and tests run without it.
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGW6Nb2GxUfAcc7I"
+  },
+  // Rate limits (src/security.ts). Counts are per Cloudflare location; the period is 10 or 60 seconds.
+  // Namespace ids are this Worker's own (another Worker on the account using the same id would share counts).
+  "ratelimits": [
+    // Sign-in attempts per username: stops password guessing on one account.
+    { "name": "RL_LOGIN_USER", "namespace_id": "47101", "simple": { "limit": 10, "period": 60 } },
+    // Sign-in attempts per IP address. A whole school class shares one address, so this stays high.
+    { "name": "RL_LOGIN_IP", "namespace_id": "47102", "simple": { "limit": 120, "period": 60 } },
+    // New accounts per IP address.
+    { "name": "RL_SIGNUP_IP", "namespace_id": "47103", "simple": { "limit": 20, "period": 60 } },
+    // Emails sent and one-time links checked, per IP address.
+    { "name": "RL_EMAIL", "namespace_id": "47104", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "workers_dev": false,
+  // Logs keep only what the code writes (src/log.ts: no personal data). Cloudflare's per-request "invocation logs"
+  // are off: they record request headers, which include visitors' IP addresses and the sign-in cookie.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}
