@@ -4,12 +4,14 @@
 //
 // Which accounts an email signs in to: those whose owner confirmed that address, and students made by their
 // teacher whose teacher gave them that address. An address someone typed but never confirmed never matches,
-// so nobody can sign up with another person's email and wait for them to sign in.
+// so nobody can sign up with another person's email and wait for them to sign in. A teacher-given address
+// isn't used to sign straight in the first time: the person sees whose class the account is in and chooses
+// it (or makes their own account), because anyone can sign up as a teacher and type any address.
 import { createRemoteJWKSet, importPKCS8, jwtVerify, SignJWT, type JWTPayload } from "jose";
-import { EMAIL_RE, SITE, emailEnabled, sendEmail, sha256 } from "./account";
+import { EMAIL_RE, SITE, emailEnabled, requireRecentSignIn, sendEmail, sha256, signedInRecently } from "./account";
 import { readCookie, sessionCookie, signToken } from "./auth";
-import { HttpError, USERNAME, isSecure, json, readJson, requireUser, type Env } from "./http";
-import { clientIp, limitEmail, limitLogin, limitSignup } from "./security";
+import { HttpError, USERNAME, isSecure, json, readBodyText, readJson, requireUser, type Env } from "./http";
+import { limitEmail, limitLogin, limitSignInIp, limitSignup } from "./security";
 import { logError } from "./log";
 
 export type Provider = "google" | "apple";
@@ -43,6 +45,20 @@ function sixDigits(): string {
 
 const normaliseEmail = (raw: unknown) => String(raw ?? "").trim();
 
+/**
+ * The inbox an address delivers to, for counting emails sent to it: lower case, without a +tag, and for
+ * Gmail without dots. (victim+1@gmail.com and v.ictim@gmail.com are the same inbox.)
+ */
+export function mailboxKey(email: string): string {
+  const at = email.lastIndexOf("@");
+  let local = email.slice(0, at).toLowerCase();
+  let domain = email.slice(at + 1).toLowerCase();
+  local = local.split("+")[0];
+  if (domain === "googlemail.com") domain = "gmail.com";
+  if (domain === "gmail.com") local = local.replace(/\./g, "");
+  return `${local}@${domain}`;
+}
+
 // ---------- Who an email or identity signs in to ----------
 
 interface Account {
@@ -51,9 +67,11 @@ interface Account {
   displayName: string;
   role: string;
   tokenVersion: number;
+  /** The email on this account hasn't been confirmed by its owner yet (only teacher-given addresses match then). */
+  unconfirmed: number;
 }
 
-const ACCOUNT_COLUMNS = "u.id, u.username, u.display_name AS displayName, u.role, u.token_version AS tokenVersion";
+const ACCOUNT_COLUMNS = "u.id, u.username, u.display_name AS displayName, u.role, u.token_version AS tokenVersion, (u.email_verified_at IS NULL) AS unconfirmed";
 
 async function accountsForEmail(env: Env, email: string): Promise<Account[]> {
   const { results } = await env.DB.prepare(
@@ -113,12 +131,12 @@ async function resolve(env: Env, email: string, profile: Profile | null): Promis
     if (linked) return { status: "signed_in", account: linked };
   }
   const accounts = await accountsForEmail(env, email);
-  if (accounts.length === 1) {
+  if (accounts.length === 1 && !accounts[0].unconfirmed) {
     const [account] = accounts;
     await env.DB.batch([confirmEmail(env, account.id, email), ...(profile ? [linkIdentity(env, account.id, profile)] : [])]);
     return { status: "signed_in", account };
   }
-  if (accounts.length > 1) return { status: "choose_account", token: await handoff(env, "choose", email, profile) };
+  if (accounts.length) return { status: "choose_account", token: await handoff(env, "choose", email, profile) };
   return { status: "needs_profile", token: await handoff(env, "signup", email, profile) };
 }
 
@@ -141,15 +159,17 @@ async function emailStart(request: Request, env: Env): Promise<Response> {
   if (!EMAIL_RE.test(email)) throw new HttpError(400, "That email address doesn’t look right");
   if (!emailEnabled(env)) throw new HttpError(503, "Email isn’t available yet");
   await limitEmail(request, env);
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM login_codes WHERE email = ? AND created_at > ?")
-    .bind(email, iso(-60 * MINUTE))
-    .first<{ n: number }>();
-  if ((recent?.n ?? 0) >= CODES_PER_HOUR) throw new HttpError(429, "We’ve sent several codes to that address already — please wait a while and try again");
   const code = sixDigits();
   const link = randomHex(24);
-  await env.DB.prepare("INSERT INTO login_codes (email, code_hash, link_hash, expires_at) VALUES (?, ?, ?, ?)")
-    .bind(email, await sha256(code), await sha256(link), iso(CODE_MINUTES * MINUTE))
-    .run();
+  // At most CODES_PER_HOUR codes an hour to one inbox, counted and added in one statement so a burst
+  // of requests can't all slip under the limit.
+  const added = await env.DB.prepare(
+    "INSERT INTO login_codes (email, mailbox, code_hash, link_hash, expires_at) SELECT ?1, ?2, ?3, ?4, ?5 " +
+      "WHERE (SELECT COUNT(*) FROM login_codes WHERE mailbox = ?2 AND created_at > ?6) < ?7 RETURNING id",
+  )
+    .bind(email, mailboxKey(email), await sha256(code), await sha256(link), iso(CODE_MINUTES * MINUTE), iso(-60 * MINUTE), CODES_PER_HOUR)
+    .first<{ id: number }>();
+  if (!added) throw new HttpError(429, "We’ve sent several codes to that address already — please wait a while and try again");
   // The same email for everyone, account or not: it signs in, or starts sign-up.
   await sendEmail(env, email, `${code} is your GCSE Greek sign-in code`, [
     `Your sign-in code is ${code.slice(0, 3)} ${code.slice(3)}`,
@@ -163,7 +183,8 @@ async function emailStart(request: Request, env: Env): Promise<Response> {
 
 async function emailVerify(request: Request, env: Env): Promise<Response> {
   const body = await readJson<{ email?: string; code?: string; token?: string }>(request);
-  await limitEmail(request, env);
+  // Checking sends nothing, so it uses the class-sized sign-in limit, not the email one.
+  await limitSignInIp(request, env);
   let email: string;
   if (body.token) {
     const hash = await sha256(String(body.token));
@@ -175,21 +196,17 @@ async function emailVerify(request: Request, env: Env): Promise<Response> {
   } else {
     email = normaliseEmail(body.email);
     const code = String(body.code ?? "").replace(/\D/g, "");
-    await limitLogin(request, env, `code:${email}`);
-    const row = await env.DB.prepare(
-      "SELECT id, code_hash AS codeHash, attempts FROM login_codes WHERE email = ? AND used_at IS NULL AND expires_at > ? ORDER BY id DESC LIMIT 1",
-    )
-      .bind(email, iso())
-      .first<{ id: number; codeHash: string; attempts: number }>();
+    await limitLogin(request, env, "code", email);
     const wrong = () => new HttpError(400, "That code isn’t right, or has expired — check the latest email, or ask for a new code");
-    if (!row || row.attempts >= CODE_TRIES || code.length !== 6) {
-      if (row) await env.DB.prepare("UPDATE login_codes SET attempts = attempts + 1 WHERE id = ?").bind(row.id).run();
-      throw wrong();
-    }
-    if (!equalHex(await sha256(code), row.codeHash)) {
-      await env.DB.prepare("UPDATE login_codes SET attempts = attempts + 1 WHERE id = ?").bind(row.id).run();
-      throw wrong();
-    }
+    // Use up one of the code's tries before comparing, in one statement, so parallel guesses can't
+    // get more than CODE_TRIES between them.
+    const row = await env.DB.prepare(
+      "UPDATE login_codes SET attempts = attempts + 1 WHERE id = (SELECT id FROM login_codes WHERE email = ?1 AND used_at IS NULL AND expires_at > ?2 ORDER BY id DESC LIMIT 1) " +
+        "AND attempts < ?3 RETURNING id, code_hash AS codeHash",
+    )
+      .bind(email, iso(), CODE_TRIES)
+      .first<{ id: number; codeHash: string }>();
+    if (!row || code.length !== 6 || !equalHex(await sha256(code), row.codeHash)) throw wrong();
     const used = await env.DB.prepare("UPDATE login_codes SET used_at = ? WHERE id = ? AND used_at IS NULL").bind(iso(), row.id).run();
     if (used.meta.changes !== 1) throw wrong();
   }
@@ -224,9 +241,18 @@ const profileOf = (h: Handoff): Profile | null =>
 async function handoffDetails(request: Request, env: Env): Promise<Response> {
   const { token } = await readJson<{ token?: string }>(request);
   const h = await loadHandoff(env, token);
-  const accounts = h.kind === "choose"
-    ? (await accountsForEmail(env, h.email)).map((a) => ({ id: a.id, username: a.username, displayName: a.displayName, role: a.role }))
-    : [];
+  const accounts = [];
+  if (h.kind === "choose") {
+    for (const a of await accountsForEmail(env, h.email)) {
+      // For a student their teacher made: whose class it's in, so they can tell it's theirs.
+      const cls = a.role === "student"
+        ? await env.DB.prepare("SELECT t.display_name AS teacherName, c.name AS className FROM users u JOIN users t ON t.id = u.teacher_id LEFT JOIN classes c ON c.id = u.class_id WHERE u.id = ? AND u.own_account = 0")
+            .bind(a.id)
+            .first<{ teacherName: string; className: string | null }>()
+        : null;
+      accounts.push({ id: a.id, username: a.username, displayName: a.displayName, role: a.role, teacherName: cls?.teacherName ?? null, className: cls?.className ?? null });
+    }
+  }
   const { results: lists } = await env.DB.prepare("SELECT id, name FROM word_lists WHERE status = 'published' ORDER BY published_at DESC, id DESC").all();
   return json({ kind: h.kind, email: h.email, provider: h.provider, suggestedName: h.suggestedName, accounts, lists, codeRequired: Boolean(env.TEACHER_CODE) });
 }
@@ -237,12 +263,29 @@ async function chooseAccount(request: Request, env: Env): Promise<Response> {
   const account = (await accountsForEmail(env, h.email)).find((a) => a.id === Number(userId));
   if (!account) throw new HttpError(400, "Choose one of the accounts shown");
   const profile = profileOf(h);
-  await env.DB.batch([
-    env.DB.prepare("UPDATE auth_handoffs SET used_at = ? WHERE token_hash = ?").bind(iso(), h.hash),
-    confirmEmail(env, account.id, h.email),
-    ...(profile ? [linkIdentity(env, account.id, profile)] : []),
-  ]);
+  const used = await env.DB.prepare("UPDATE auth_handoffs SET used_at = ? WHERE token_hash = ? AND used_at IS NULL").bind(iso(), h.hash).run();
+  if (used.meta.changes !== 1) throw new HttpError(400, "This sign-in has expired — please start again");
+  await env.DB.batch([confirmEmail(env, account.id, h.email), ...(profile ? [linkIdentity(env, account.id, profile)] : [])]);
   return signedIn(request, env, account);
+}
+
+/** "None of these": make a new account with this email instead. */
+async function chooseNew(request: Request, env: Env): Promise<Response> {
+  const { token } = await readJson<{ token?: string }>(request);
+  const h = await loadHandoff(env, token, "choose");
+  const used = await env.DB.prepare("UPDATE auth_handoffs SET used_at = ? WHERE token_hash = ? AND used_at IS NULL").bind(iso(), h.hash).run();
+  if (used.meta.changes !== 1) throw new HttpError(400, "This sign-in has expired — please start again");
+  return json({ status: "needs_profile", token: await handoff(env, "signup", h.email, profileOf(h)) });
+}
+
+/** Which address a sign-in link is for, shown before it's used (it doesn't use it). */
+async function emailLinkInfo(request: Request, env: Env): Promise<Response> {
+  const { token } = await readJson<{ token?: string }>(request);
+  await limitSignInIp(request, env);
+  const row = await env.DB.prepare("SELECT email FROM login_codes WHERE link_hash = ? AND used_at IS NULL AND expires_at > ?")
+    .bind(await sha256(String(token ?? "")), iso())
+    .first<{ email: string }>();
+  return json({ email: row?.email ?? null });
 }
 
 /** A username for a new account: teachers use their email (as before); students get their first name and digits. */
@@ -291,7 +334,7 @@ async function completeSignup(request: Request, env: Env): Promise<Response> {
   if (!row) throw new HttpError(500, "Couldn’t make your account just now — please try again");
   const profile = profileOf(h);
   if (profile) await linkIdentity(env, row.id, profile).run();
-  return signedIn(request, env, { id: row.id, username: row.username, displayName, role, tokenVersion: 0 }, { isNewUser: true });
+  return signedIn(request, env, { id: row.id, username: row.username, displayName, role, tokenVersion: 0, unconfirmed: 0 }, { isNewUser: true });
 }
 
 // ---------- Google and Apple ----------
@@ -407,10 +450,13 @@ async function oauthStart(request: Request, env: Env, provider: Provider): Promi
   const cfg = providerConfig(env, provider);
   if (!cfg) throw new HttpError(404, "Not found");
   const intent = new URL(request.url).searchParams.get("intent") === "link" ? "link" : "signin";
-  await limitLogin(request, env, `oauth:${clientIp(request)}`);
+  await limitSignInIp(request, env);
   // Linking adds the provider to the signed-in account.
-  const userId = intent === "link" ? (await requireUser(request, env).catch(() => null))?.id ?? null : null;
-  if (intent === "link" && !userId) return redirect("/app#/login");
+  const linker = intent === "link" ? await requireUser(request, env).catch(() => null) : null;
+  if (intent === "link" && !linker) return redirect("/app#/login");
+  // Adding a way to sign in needs a recent sign-in (see requireRecentSignIn).
+  if (linker && !signedInRecently(linker)) return redirect("/app#/account/link-error-reauth");
+  const userId = linker?.id ?? null;
   const state = randomHex(24);
   const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
   const nonce = randomHex(16);
@@ -437,7 +483,10 @@ async function oauthCallback(request: Request, env: Env, provider: Provider): Pr
   if (request.method === "POST") {
     // Apple posts the result from its own site. Turn it into a GET on this site so the cookies
     // (SameSite=Lax) come with it.
-    const form = await request.formData();
+    // Apple's answer is a short form; anything else, or anything big, isn't from Apple.
+    const type = (request.headers.get("Content-Type") ?? "").split(";")[0].trim().toLowerCase();
+    if (type !== "application/x-www-form-urlencoded") throw new HttpError(415, "Expected a form");
+    const form = new URLSearchParams(await readBodyText(request, 16 * 1024));
     const q = new URLSearchParams();
     for (const k of ["code", "state", "user", "error"]) {
       const v = form.get(k);
@@ -511,6 +560,7 @@ export async function purgeExpired(env: Env) {
     env.DB.prepare("DELETE FROM auth_handoffs WHERE expires_at < ?").bind(day),
     env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?").bind(day),
     env.DB.prepare("DELETE FROM email_tokens WHERE expires_at < ?").bind(week),
+    env.DB.prepare("DELETE FROM app_state WHERE key LIKE 'join-fails:%' AND updated_at < ?").bind(day),
   ]);
 }
 
@@ -526,6 +576,7 @@ export async function signInMethods(env: Env, userId: number) {
 
 async function unlink(request: Request, env: Env, provider: Provider): Promise<Response> {
   const user = await requireUser(request, env);
+  requireRecentSignIn(user);
   const row = await env.DB.prepare(
     "SELECT u.password_hash != '' AS hasPassword, (u.email IS NOT NULL AND (u.email_verified_at IS NOT NULL " +
       "OR (u.role = 'student' AND u.own_account = 0 AND u.teacher_id IS NOT NULL))) AS hasEmail, " +
@@ -549,6 +600,8 @@ export function signinRoute(request: Request, env: Env, path: string): Promise<R
   if (m === "POST" && path === "/api/auth/email/verify") return emailVerify(request, env);
   if (m === "POST" && path === "/api/auth/handoff") return handoffDetails(request, env);
   if (m === "POST" && path === "/api/auth/choose") return chooseAccount(request, env);
+  if (m === "POST" && path === "/api/auth/choose-new") return chooseNew(request, env);
+  if (m === "POST" && path === "/api/auth/email/link-info") return emailLinkInfo(request, env);
   if (m === "POST" && path === "/api/auth/complete-signup") return completeSignup(request, env);
   if (m === "DELETE" && (x = path.match(/^\/api\/account\/identities\/(google|apple)$/))) return unlink(request, env, x[1] as Provider);
   if (m === "GET" && (x = path.match(/^\/auth\/start\/(google|apple)$/))) return oauthStart(request, env, x[1] as Provider);

@@ -1,0 +1,3578 @@
+[
+  {
+    "coverage_id": ".github%2Fworkflows%2Fdeploy.yml%23deploy%20job::.github%2Fworkflows%2Fdeploy.yml%23environment%20production::.github%2Fworkflows::SUPPLY-CHAIN-AND-RELEASE.md%23Untrusted%20code%20in%20a%20privileged%20workflow",
+    "canonical_refs": {
+      "surface": ".github/workflows/deploy.yml#deploy job",
+      "boundary": ".github/workflows/deploy.yml#environment production",
+      "subsystem": ".github/workflows",
+      "attack_class": "SUPPLY-CHAIN-AND-RELEASE.md#Untrusted code in a privileged workflow"
+    },
+    "surface": "deploy job",
+    "boundary": "environment production",
+    "subsystem": ".github/workflows",
+    "attack_class": "Untrusted code in a privileged workflow",
+    "starting_paths": [
+      ".github/workflows/deploy.yml",
+      "package.json"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "SUPPLY-CHAIN-AND-RELEASE.md#Core discipline",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Untrusted code in a privileged workflow",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Automation identity overreach",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Universal moves",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-supply",
+    "reviewed_paths": [
+      ".github/workflows/deploy.yml",
+      "docs/DEVELOPMENT.md"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-supply",
+        "reviewed_paths": [
+          ".github/workflows/deploy.yml"
+        ],
+        "invariant": "Contributor-controlled code never runs in a job holding deploy secrets",
+        "method": "source",
+        "result": "Triggers push(main)/pull_request/workflow_dispatch; secrets only in deploy job env; deploy gated on main and not pull_request; permissions contents: read; no untrusted ref checkout.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-supply",
+        "reviewed_paths": [
+          ".github/workflows/deploy.yml"
+        ],
+        "invariant": "No cache/artifact/workspace crosses from PR runs into deploy",
+        "method": "source",
+        "result": "No artifacts; deploy re-checks out and npm ci on a fresh runner; PR-scoped npm caches not readable from main; npm ci verifies lockfile integrity.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-supply",
+        "reviewed_paths": [
+          ".github/workflows/deploy.yml",
+          "docs/DEVELOPMENT.md"
+        ],
+        "invariant": "Privileged actions reachable only by the trusted release path with no untrusted input selecting resources",
+        "method": "source",
+        "result": "No event-controlled inputs in deploy steps; targets fixed in source; repository-level secrets readable by write-access pushes only (maintainer) recorded as hardening.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-supply",
+    "_hardening": [
+      "deploy.yml: scope CLOUDFLARE_API_TOKEN/ACCOUNT_ID to the two wrangler steps, not job-level env.",
+      "Move Cloudflare secrets from repository secrets to the production environment restricted to main.",
+      "Pin actions/checkout and actions/setup-node to commit SHAs.",
+      "Open Dependabot PRs bump dev-only sharp and undici.",
+      ".gitignore lacks generic .env*, *.pem, *.key, *.p8 patterns.",
+      "Local cftoken.md is mode 0644 while other secret files are 0600."
+    ],
+    "_uncovered": []
+  },
+  {
+    "coverage_id": "package-lock.json%23resolved%20registry::package-lock.json%23integrity::package-lock.json::SUPPLY-CHAIN-AND-RELEASE.md%23Dependency%20source%20and%20namespace%20confusion",
+    "canonical_refs": {
+      "surface": "package-lock.json#resolved registry",
+      "boundary": "package-lock.json#integrity",
+      "subsystem": "package-lock.json",
+      "attack_class": "SUPPLY-CHAIN-AND-RELEASE.md#Dependency source and namespace confusion"
+    },
+    "surface": "resolved registry",
+    "boundary": "integrity",
+    "subsystem": "package-lock.json",
+    "attack_class": "Dependency source and namespace confusion",
+    "starting_paths": [
+      "package-lock.json",
+      "package.json"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "SUPPLY-CHAIN-AND-RELEASE.md#Core discipline",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Dependency source and namespace confusion",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Universal moves",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-supply",
+    "reviewed_paths": [
+      ".github/workflows/deploy.yml",
+      "package-lock.json",
+      "package.json"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-supply",
+        "reviewed_paths": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "invariant": "Every locked dependency resolves from registry.npmjs.org with a strong integrity pin",
+        "method": "source",
+        "result": "All 114 resolved URLs on ms-feed-25.pkgs.visualstudio.com; 103 of 114 SHA-1 only; no tracked .npmrc.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-supply",
+        "reviewed_paths": [
+          ".github/workflows/deploy.yml",
+          "package-lock.json"
+        ],
+        "invariant": "Deploy job installs only canonically sourced, verified artifacts before running install scripts with the token present",
+        "method": "source",
+        "result": "Deploy npm ci with job-level CLOUDFLARE_API_TOKEN; esbuild/workerd install scripts; wrangler bundles jose into production.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "package-lock.json:resolved:ms-feed-25.pkgs.visualstudio.com"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-supply",
+    "_hardening": [
+      "deploy.yml: scope CLOUDFLARE_API_TOKEN/ACCOUNT_ID to the two wrangler steps, not job-level env.",
+      "Move Cloudflare secrets from repository secrets to the production environment restricted to main.",
+      "Pin actions/checkout and actions/setup-node to commit SHAs.",
+      "Open Dependabot PRs bump dev-only sharp and undici.",
+      ".gitignore lacks generic .env*, *.pem, *.key, *.p8 patterns.",
+      "Local cftoken.md is mode 0644 while other secret files are 0600."
+    ],
+    "_uncovered": []
+  },
+  {
+    "coverage_id": "public%2Fapp.js%23fragment%20bearer%20routes%20email-link%2C%20choose-account%2C%20complete-signup::src%2Fsignin.ts%23loadHandoff%20and%20emailVerify%20token%20branch::src%2Fsignin.ts::WEB-PROTOCOL-AND-AUTH.md%23Ordinary%20CSRF",
+    "canonical_refs": {
+      "surface": "public/app.js#fragment bearer routes email-link, choose-account, complete-signup",
+      "boundary": "src/signin.ts#loadHandoff and emailVerify token branch",
+      "subsystem": "src/signin.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF"
+    },
+    "surface": "fragment bearer routes email-link, choose-account, complete-signup",
+    "boundary": "loadHandoff and emailVerify token branch",
+    "subsystem": "src/signin.ts",
+    "attack_class": "Ordinary CSRF",
+    "starting_paths": [
+      "src/signin.ts",
+      "public/app.js",
+      "src/security.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+      "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules",
+      "CLIENT-SIDE.md#Client-side navigation confusion"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter-w2-identity",
+    "reviewed_paths": [
+      "public/analytics.js",
+      "public/app.html",
+      "public/app.js",
+      "src/http.ts",
+      "src/index.ts",
+      "src/security.ts",
+      "src/signin.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/security.ts",
+          "src/http.ts",
+          "src/index.ts"
+        ],
+        "invariant": "Sign-in mutations reject cross-site requests",
+        "method": "source",
+        "result": "checkOrigin plus exact JSON plus SameSite=Lax block direct cross-site POSTs.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "public/app.js"
+        ],
+        "invariant": "Sign-in link/handoff tokens complete only in the starting browser or show the target identity",
+        "method": "source",
+        "result": "Not enforced: tokens are pure bearer values; email-link page names no account; attacker-issued token signs a victim into the attacker's account.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/signin.ts"
+        ],
+        "invariant": "Session identifiers rotate on sign-in; handoffs single-use",
+        "method": "source",
+        "result": "Fresh JWT on every sign-in; completeSignup atomic; chooseAccount lacks used_at guard (same-principal hardening).",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "public/app.js",
+          "public/analytics.js",
+          "public/app.html"
+        ],
+        "invariant": "Fragment tokens do not leak via navigation, Referer or analytics",
+        "method": "source",
+        "result": "Route templates only; data-manual; no executable navigation.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/signin.ts:handoff:fragment-bearer-not-browser-bound"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-w2-identity",
+    "_critic_reason": "post-wave critic wave 1",
+    "_hardening": [
+      "Login 409 reveals shared confirmed emails; missing row skips PBKDF2 (timing).",
+      "Logout does not bump token_version.",
+      "chooseAccount lacks used_at guard.",
+      "Email-link page should show the target email."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/teacher.ts#POST /api/teacher/usernames",
+        "boundary": "src/teacher.ts#username existence query",
+        "subsystem": "src/teacher.ts",
+        "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Enumeration and aggregate oracles",
+        "starting_paths": [
+          "src/teacher.ts",
+          "src/index.ts"
+        ],
+        "reason": "Any self-registered teacher can test 200 usernames (teacher usernames are emails) per call."
+      },
+      {
+        "surface": "src/index.ts#POST /api/logout",
+        "boundary": "src/http.ts#requireUser token_version",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+        "starting_paths": [
+          "src/index.ts",
+          "src/http.ts",
+          "src/auth.ts"
+        ],
+        "reason": "Logout does not revoke the copied session on shared computers."
+      }
+    ]
+  },
+  {
+    "coverage_id": "public%2Fapp.js%23innerHTML%20rendering::public%2Fapp.js%23esc::public::CLIENT-SIDE.md%23DOM-based%20XSS",
+    "canonical_refs": {
+      "surface": "public/app.js#innerHTML rendering",
+      "boundary": "public/app.js#esc",
+      "subsystem": "public",
+      "attack_class": "CLIENT-SIDE.md#DOM-based XSS"
+    },
+    "surface": "innerHTML rendering",
+    "boundary": "esc",
+    "subsystem": "public",
+    "attack_class": "DOM-based XSS",
+    "starting_paths": [
+      "public/app.js",
+      "public/app.html"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "CLIENT-SIDE.md#Core discipline",
+      "CLIENT-SIDE.md#DOM-based XSS",
+      "CLIENT-SIDE.md#Client-side navigation confusion",
+      "CLIENT-SIDE.md#Clickjacking",
+      "CLIENT-SIDE.md#Universal moves",
+      "CLIENT-SIDE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-client",
+    "reviewed_paths": [
+      "public/app.html",
+      "public/app.js",
+      "src/admin.ts",
+      "src/xlsx.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "public/app.js"
+        ],
+        "invariant": "Every attacker-influenced string reaching innerHTML is passed through esc().",
+        "method": "source",
+        "result": "Read all of public/app.js; every server/user string goes through esc() (line 53) or greek(); remaining raw interpolations are integers, counts, constant maps or client-computed values; tooltips use textContent; HTML-taking helper params receive only constants or esc()'d values; hash segments reach the DOM only via constant lookups.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "public/app.js",
+          "src/admin.ts"
+        ],
+        "invariant": "No attacker-controlled executable URL reaches an href/src/location sink and no attacker-chosen navigation.",
+        "method": "source",
+        "result": "All location.hash assignments use constant prefixes; location.href only '/'; the one data-derived href (admin list sourceUrl) is escaped and admin.ts download accepts only https:.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "public/app.js",
+          "src/xlsx.ts"
+        ],
+        "invariant": "Values interpolated unescaped are non-string or constant at source.",
+        "method": "source",
+        "result": "e.row is Number() in src/xlsx.ts; band counts are integers; ids are D1 integers.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "public/app.html"
+        ],
+        "invariant": "State-changing app UI cannot be framed.",
+        "method": "source",
+        "result": "X-Frame-Options DENY and enforced frame-ancestors 'none' on every response (src/security.ts).",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-client",
+    "_hardening": [
+      "public/app.js: HTML-taking helper params (authCard sub, formSheet body, showLoginDetails intro, mountHeatmap intro, account banner) make a future XSS regression easy; escape inside or rename *Html.",
+      "public/app.js:639 and 2096-2100: route-derived keys looked up on plain objects resolve prototype members (harmless text today); use Object.hasOwn or Map.",
+      "public/app.js:734: prefs.size from localStorage interpolated unescaped (self-only); coerce with Number().",
+      "src/pages.ts:52: decodeURIComponent on admin-supplied sourceUrl throws on malformed escapes, 500 on /vocabulary pages (admin-only input); wrap in try/catch.",
+      "public/privacy.html:14 loads /p/script.js with data-domain and without data-manual unlike other pages."
+    ],
+    "_uncovered": [
+      {
+        "surface": "public/app.js#fragment bearer-token routes (#/email-link/:token, #/complete-signup/:token, #/choose-account/:token)",
+        "boundary": "src/signin.ts#handoff and email-link tokens not bound to initiating browser",
+        "subsystem": "public",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "starting_paths": [
+          "public/app.js",
+          "src/signin.ts"
+        ],
+        "reason": "Login CSRF / session swapping via attacker-supplied bearer links; not owned by assigned units."
+      }
+    ]
+  },
+  {
+    "coverage_id": "repository%23all%20tracked%20files::.gitignore%23secret%20files::repository::ATTACK-CLASSES.md%23Obvious%20things",
+    "canonical_refs": {
+      "surface": "repository#all tracked files",
+      "boundary": ".gitignore#secret files",
+      "subsystem": "repository",
+      "attack_class": "ATTACK-CLASSES.md#Obvious things"
+    },
+    "surface": "all tracked files",
+    "boundary": "secret files",
+    "subsystem": "repository",
+    "attack_class": "Obvious things",
+    "starting_paths": [
+      ".gitignore",
+      "README.md",
+      "scripts",
+      "src",
+      "public"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Obvious things",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-supply",
+    "reviewed_paths": [
+      ".gitignore",
+      "README.md",
+      "docs/DEVELOPMENT.md",
+      "public/app.js",
+      "scripts/create_admin.mjs",
+      "scripts/fetch_ocr_lists.sh",
+      "scripts/seed_demo.mjs",
+      "src/account.ts",
+      "src/auth.ts",
+      "src/index.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "wrangler.jsonc"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-supply",
+        "reviewed_paths": [
+          ".gitignore",
+          "README.md",
+          "docs/DEVELOPMENT.md",
+          "src/index.ts",
+          "src/security.ts",
+          "src/auth.ts",
+          "src/account.ts",
+          "src/signin.ts",
+          "scripts/create_admin.mjs",
+          "scripts/fetch_ocr_lists.sh",
+          "wrangler.jsonc",
+          "public/app.js"
+        ],
+        "invariant": "Obvious-things checklist",
+        "method": "source",
+        "result": "No committed secrets in tracked files or full history; secret files ignored and never committed; no TODO/FIXME security notes; no eval/dynamic code; no CORS headers; cookie flags set; no open redirects; HTTPS + HSTS; generic 500s; no debug routes; create_admin random 0600 password; fetch_ocr_lists pins SHA-256; jose pinned.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-supply",
+        "reviewed_paths": [
+          "scripts/seed_demo.mjs",
+          "docs/DEVELOPMENT.md",
+          "src/index.ts",
+          "src/account.ts"
+        ],
+        "invariant": "No public seed credential works in production",
+        "method": "source",
+        "result": "seed_demo.mjs defaults demo.student password to public literal 'greek2027' and docs run it with --remote without DEMO_PASSWORD; production state not source-visible.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "scripts/seed_demo.mjs:DEMO_PASSWORD-default-greek2027"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-supply",
+    "_hardening": [
+      "deploy.yml: scope CLOUDFLARE_API_TOKEN/ACCOUNT_ID to the two wrangler steps, not job-level env.",
+      "Move Cloudflare secrets from repository secrets to the production environment restricted to main.",
+      "Pin actions/checkout and actions/setup-node to commit SHAs.",
+      "Open Dependabot PRs bump dev-only sharp and undici.",
+      ".gitignore lacks generic .env*, *.pem, *.key, *.p8 patterns.",
+      "Local cftoken.md is mode 0644 while other secret files are 0600."
+    ],
+    "_uncovered": []
+  },
+  {
+    "coverage_id": "src%2F%2A.ts%23D1%20prepared%20statements::src%2Fdata.ts%23vocab::src::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "src/*.ts#D1 prepared statements",
+      "boundary": "src/data.ts#vocab",
+      "subsystem": "src",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "D1 prepared statements",
+    "boundary": "vocab",
+    "subsystem": "src",
+    "attack_class": "Injection",
+    "starting_paths": [
+      "src/data.ts",
+      "src/teacher.ts",
+      "src/admin.ts",
+      "src/index.ts",
+      "src/signin.ts",
+      "src/account.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-authz",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/admin.ts",
+      "src/data.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/signin.ts",
+      "src/teacher.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/data.ts",
+          "src/index.ts",
+          "src/teacher.ts"
+        ],
+        "invariant": "vocab CTE interpolates only code-chosen placeholder indexes and callers bind ids",
+        "method": "source",
+        "result": "All vocab() calls use literal integers; ids bound via .bind().",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/teacher.ts",
+          "src/admin.ts",
+          "src/signin.ts",
+          "src/account.ts",
+          "src/index.ts",
+          "src/http.ts"
+        ],
+        "invariant": "Other dynamic SQL is constants or generated '?' lists with bound values",
+        "method": "source",
+        "result": "IN lists and multi-row VALUES emit only placeholders; constants elsewhere; no request data concatenated into SQL.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/account.ts",
+          "src/admin.ts"
+        ],
+        "invariant": "Stored values reused in email HTML/headers/JSON cannot inject",
+        "method": "source",
+        "result": "sendEmail escapes & < >; recipient matches EMAIL_RE (no CR/LF); constant subject; JSON stored bound.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-authz",
+    "_hardening": [
+      "src/log.ts EMAIL regex vs EMAIL_RE mismatch on quotes/angle brackets in local part.",
+      "src/security.ts cspReport logs line-number unvalidated; coerce to integer.",
+      "checkUsernames allows 200 names but D1 caps 100 bound params (functional).",
+      "listUsers LIKE without escaping % and _ (admin-only).",
+      "Join screen could state that the teacher sees history from before joining."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/admin.ts#DELETE /api/admin/lists/:id",
+        "boundary": "src/admin.ts#deleteList",
+        "subsystem": "src/admin.ts",
+        "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+        "starting_paths": [
+          "src/admin.ts",
+          "migrations/0006_admin_and_word_lists.sql",
+          "migrations/0009_independent_students.sql",
+          "src/http.ts"
+        ],
+        "reason": "deleteList ignores users.list_id (no ON DELETE action) and list_words cascades; separate lifecycle boundary."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Faccount.ts%23GET%20%2Fapi%2Femail%2Fverify::src%2Faccount.ts%23verifyEmail::src%2Faccount.ts::WEB-PROTOCOL-AND-AUTH.md%23Account%20linking%20and%20identity%20collision",
+    "canonical_refs": {
+      "surface": "src/account.ts#GET /api/email/verify",
+      "boundary": "src/account.ts#verifyEmail",
+      "subsystem": "src/account.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision"
+    },
+    "surface": "GET /api/email/verify",
+    "boundary": "verifyEmail",
+    "subsystem": "src/account.ts",
+    "attack_class": "Account linking and identity collision",
+    "starting_paths": [
+      "src/account.ts",
+      "src/signin.ts",
+      "src/index.ts",
+      "src/admin.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+      "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter-w2-identity",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/index.ts",
+      "src/signin.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/account.ts"
+        ],
+        "invariant": "Verify token random, single-use, expiring, bound to user and address",
+        "method": "source",
+        "result": "Holds (24 bytes, hashed, 72h, WHERE id AND email).",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/index.ts"
+        ],
+        "invariant": "Confirming an address requires a deliberate act by its owner",
+        "method": "source",
+        "result": "Not enforced: confirmation is a state-changing GET a mail scanner can trigger; confirmed address then routes the owner's sign-in into the attacker's account.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/account.ts"
+        ],
+        "invariant": "Reset/recovery uses only confirmed addresses and revokes sessions",
+        "method": "source",
+        "result": "Holds.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/account.ts:verifyEmail:state-changing-get-confirms-email"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-w2-identity",
+    "_critic_reason": "post-wave critic wave 1",
+    "_hardening": [
+      "Login 409 reveals shared confirmed emails; missing row skips PBKDF2 (timing).",
+      "Logout does not bump token_version.",
+      "chooseAccount lacks used_at guard.",
+      "Email-link page should show the target email."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/teacher.ts#POST /api/teacher/usernames",
+        "boundary": "src/teacher.ts#username existence query",
+        "subsystem": "src/teacher.ts",
+        "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Enumeration and aggregate oracles",
+        "starting_paths": [
+          "src/teacher.ts",
+          "src/index.ts"
+        ],
+        "reason": "Any self-registered teacher can test 200 usernames (teacher usernames are emails) per call."
+      },
+      {
+        "surface": "src/index.ts#POST /api/logout",
+        "boundary": "src/http.ts#requireUser token_version",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+        "starting_paths": [
+          "src/index.ts",
+          "src/http.ts",
+          "src/auth.ts"
+        ],
+        "reason": "Logout does not revoke the copied session on shared computers."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Faccount.ts%23GET%7CPOST%20%2Fapi%2Fclasses%2Fjoin%2C%20%2Fapi%2Fclasses%2Fleave%2C%20%2Fapi%2Faccount%2Flist::src%2Faccount.ts%23joinClass::src%2Faccount.ts::ATTACK-CLASSES.md%23Business%20logic",
+    "canonical_refs": {
+      "surface": "src/account.ts#GET|POST /api/classes/join, /api/classes/leave, /api/account/list",
+      "boundary": "src/account.ts#joinClass",
+      "subsystem": "src/account.ts",
+      "attack_class": "ATTACK-CLASSES.md#Business logic"
+    },
+    "surface": "GET|POST /api/classes/join, /api/classes/leave, /api/account/list",
+    "boundary": "joinClass",
+    "subsystem": "src/account.ts",
+    "attack_class": "Business logic",
+    "starting_paths": [
+      "src/account.ts",
+      "src/teacher.ts",
+      "src/data.ts",
+      "src/http.ts",
+      "src/security.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Business logic",
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Stale authorization and derived copy use",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Enumeration and aggregate oracles",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules",
+      "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter-w2-logic",
+    "reviewed_paths": [
+      "migrations/0006_admin_and_word_lists.sql",
+      "src/account.ts",
+      "src/auth.ts",
+      "src/data.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/security.ts",
+      "src/teacher.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-w2-logic",
+        "reviewed_paths": [
+          "src/account.ts",
+          "src/security.ts",
+          "src/index.ts",
+          "migrations/0006_admin_and_word_lists.sql"
+        ],
+        "invariant": "Join-code failure cap holds under concurrency with no other limiter",
+        "method": "source",
+        "result": "joinAttemptsLeft read-modify-writes an absolute JSON counter; concurrent requests collapse; no rate limiter on /api/classes/join.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-logic",
+        "reviewed_paths": [
+          "src/account.ts",
+          "src/teacher.ts",
+          "src/data.ts",
+          "src/http.ts"
+        ],
+        "invariant": "Join/leave/list stay in the student's scope and leaving ends teacher view",
+        "method": "source",
+        "result": "Holds: own-account only, code relooked on confirm, admin classes excluded, published lists only, teacher reads scoped by current teacher_id/class_id.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-logic",
+        "reviewed_paths": [
+          "src/index.ts",
+          "src/security.ts",
+          "src/http.ts",
+          "src/auth.ts",
+          "src/account.ts"
+        ],
+        "invariant": "Join/leave/list mutations reject cross-site requests",
+        "method": "source",
+        "result": "Holds via SameSite=Lax and checkOrigin; GET join counter burn is nuisance (hardening).",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/account.ts:joinAttemptsLeft:non-atomic-join-failure-counter"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-w2-logic",
+    "_critic_reason": "post-wave critic wave 1",
+    "_hardening": [
+      "GET /api/classes/join increments the failure counter; count only on POST.",
+      "POST /api/classes/leave reads no JSON body; require the JSON content type.",
+      "join-fails rows in app_state never purged.",
+      "CODES_PER_HOUR is a shared unauthenticated per-email quota."
+    ],
+    "_uncovered": []
+  },
+  {
+    "coverage_id": "src%2Faccount.ts%23POST%20%2Fapi%2Faccount%2Femail%20and%20%2Fauth%2Fstart%3Fintent%3Dlink::src%2Fhttp.ts%23requireUser::src%2Faccount.ts::WEB-PROTOCOL-AND-AUTH.md%23Session%20fixation%20and%20invalidation",
+    "canonical_refs": {
+      "surface": "src/account.ts#POST /api/account/email and /auth/start?intent=link",
+      "boundary": "src/http.ts#requireUser",
+      "subsystem": "src/account.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation"
+    },
+    "surface": "POST /api/account/email and /auth/start?intent=link",
+    "boundary": "requireUser",
+    "subsystem": "src/account.ts",
+    "attack_class": "Session fixation and invalidation",
+    "starting_paths": [
+      "src/account.ts",
+      "src/signin.ts",
+      "src/http.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+      "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-auth",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/admin.ts",
+      "src/auth.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/signin.ts",
+      "src/teacher.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/http.ts"
+        ],
+        "invariant": "Adding a sign-in method requires the same re-authentication as changing the password",
+        "method": "source",
+        "result": "setEmail and oauthStart intent=link require only requireUser; changePassword and deleteAccount require current password or signedInRecently.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/http.ts",
+          "src/auth.ts",
+          "src/index.ts",
+          "src/account.ts",
+          "src/teacher.ts",
+          "src/admin.ts",
+          "src/signin.ts"
+        ],
+        "invariant": "Sessions revalidated per request, rotated on login, revoked on credential changes",
+        "method": "source",
+        "result": "requireUser rereads row and token_version; fresh token on every login; password change/reset/teacher reset/teacher email change bump token_version; logout/email change/unlink do not (hardening).",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "gcse-greek/add-sign-in-method-without-reauthentication"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-auth",
+    "_hardening": [
+      "verifyToken treats missing exp as unexpired and has no aud/iss.",
+      "Logout, own email change, unlink and admin setUserEmail do not bump token_version.",
+      "Link callback does not recheck the current session.",
+      "Session cookie lacks __Host- prefix; readCookie takes first match.",
+      "Email sign-in links and handoff tokens not bound to the requesting browser (magic-link login CSRF).",
+      "Email-code guessing ~25/hour per address; consider a daily cap.",
+      "resetPassword does not invalidate other outstanding reset tokens.",
+      "Body-less mutation routes rely on SameSite + Origin (missing Origin passes).",
+      "PBKDF2 100k is below current OWASP guidance (Workers maximum)."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/account.ts#GET /api/email/verify",
+        "boundary": "src/account.ts#verifyEmail",
+        "subsystem": "src/account.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/index.ts"
+        ],
+        "reason": "Email confirmation on a plain GET; mail scanners can confirm an attacker-set address on the attacker's account."
+      },
+      {
+        "surface": "src/index.ts#POST /api/login (email as login name)",
+        "boundary": "src/index.ts#login username/email resolution",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/index.ts",
+          "src/signin.ts"
+        ],
+        "reason": "Username squatting as someone's email breaks their email+password login."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fadmin.ts%23POST%20%2Fapi%2Fadmin%2Flists%2Fimport%20and%20cron%20checkOcr::src%2Fadmin.ts%23download::src%2Fadmin.ts::ATTACK-CLASSES.md%23Resource%20and%20file%20handling",
+    "canonical_refs": {
+      "surface": "src/admin.ts#POST /api/admin/lists/import and cron checkOcr",
+      "boundary": "src/admin.ts#download",
+      "subsystem": "src/admin.ts",
+      "attack_class": "ATTACK-CLASSES.md#Resource and file handling"
+    },
+    "surface": "POST /api/admin/lists/import and cron checkOcr",
+    "boundary": "download",
+    "subsystem": "src/admin.ts",
+    "attack_class": "Resource and file handling",
+    "starting_paths": [
+      "src/admin.ts",
+      "src/xlsx.ts",
+      "src/vocabImport.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Resource and file handling",
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Decompression and representation amplification",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-resource",
+    "reviewed_paths": [
+      "src/admin.ts",
+      "src/vocabImport.ts",
+      "src/xlsx.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/admin.ts"
+        ],
+        "invariant": "Only an admin can make the Worker fetch an arbitrary URL, with no cross-boundary reach",
+        "method": "source",
+        "result": "importList requires admin before download; https only; Workers fetch cannot reach private networks; cron follows OCR-hosted links (third party, not an app principal). No SSRF across a boundary.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/xlsx.ts",
+          "src/vocabImport.ts"
+        ],
+        "invariant": "Archive parser cannot traverse paths or deserialize unsafely",
+        "method": "source",
+        "result": "In-memory map only; names are lookup keys; no filesystem; regex XML text extraction only.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/admin.ts",
+          "src/xlsx.ts"
+        ],
+        "invariant": "Decompression amplification not reachable below admin with shared effect",
+        "method": "source",
+        "result": "Inflate and column index unbounded, but inputs are admin or OCR-hosted only; recorded as hardening.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-resource",
+    "_hardening": [
+      "src/xlsx.ts inflate has no output cap; stream through a byte counter.",
+      "src/xlsx.ts colIndex accepts unbounded column letters; reject above 16384.",
+      "src/admin.ts download reads arrayBuffer before checking MAX_FILE; check Content-Length and cap streamed bytes.",
+      "src/admin.ts checkOcr follows any absolute .xlsx href; restrict to ocr.org.uk.",
+      "src/index.ts ADMIN_CODE honoured whenever set; gate on LOCAL_DEV.",
+      "Rate limiters and Turnstile fail open silently when binding/secret missing; warn.",
+      "OAuth start uses RL_LOGIN_USER 10/min per IP, below a class signing in at once; use a separate larger per-IP binding.",
+      "Username and confirmed email are separate per-username buckets for one account; also key on resolved account id."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/index.ts#POST /api/login",
+        "boundary": "src/index.ts#login verifyPassword short-circuit",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "starting_paths": [
+          "src/index.ts",
+          "src/auth.ts"
+        ],
+        "reason": "Timing difference reveals whether a username/confirmed email exists (enumeration); unowned."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fadmin.ts%23POST%20%2Fapi%2Fadmin%2Fusers%2F%3Aid%2Fdelete::src%2Fadmin.ts%23deleteUser::src%2Fadmin.ts::DATA-ISOLATION-AND-LIFECYCLE.md%23Retention%20and%20queued-work%20overrun",
+    "canonical_refs": {
+      "surface": "src/admin.ts#POST /api/admin/users/:id/delete",
+      "boundary": "src/admin.ts#deleteUser",
+      "subsystem": "src/admin.ts",
+      "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun"
+    },
+    "surface": "POST /api/admin/users/:id/delete",
+    "boundary": "deleteUser",
+    "subsystem": "src/admin.ts",
+    "attack_class": "Retention and queued-work overrun",
+    "starting_paths": [
+      "src/admin.ts",
+      "src/account.ts",
+      "migrations"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Soft-delete and tombstone bypass",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-authz",
+    "reviewed_paths": [
+      "migrations/0001_schema.sql",
+      "migrations/0005_classes.sql",
+      "public/privacy.html",
+      "src/account.ts",
+      "src/admin.ts",
+      "src/data.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/signin.ts",
+      "src/teacher.ts",
+      "test/students.test.js"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/admin.ts",
+          "migrations/0001_schema.sql",
+          "migrations/0005_classes.sql"
+        ],
+        "invariant": "Admin deletion removes every dependent row and nothing blocks the cascade",
+        "method": "source",
+        "result": "Cascades declared broadly, but round_questions.word_id/chosen_word_id and word_stats.word_id reference words(id) with no ON DELETE action; surviving own-account students' rows can block the cascaded delete of a teacher's own words.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/admin.ts",
+          "src/signin.ts",
+          "src/http.ts"
+        ],
+        "invariant": "No session/job/token can act for or recreate a deleted account",
+        "method": "source",
+        "result": "requireUser re-reads the row; AUTOINCREMENT ids not reused; no queues; email-keyed rows purged daily.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/account.ts",
+          "src/teacher.ts",
+          "src/index.ts",
+          "src/data.ts",
+          "test/students.test.js",
+          "public/privacy.html"
+        ],
+        "invariant": "Released own-account students cannot hold references that stop deletion",
+        "method": "source",
+        "result": "Own-account students practise the teacher's own words after joining and keep history after leaving; the existing test never covers practice on a teacher word.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/admin.ts:deleteUser:teacher-owned-words-fk-block"
+    ],
+    "unresolved": [
+      "Whether D1 rejects the cascaded DELETE at runtime (FK enforcement) is not observable without a sandbox."
+    ],
+    "_planned_owner": "hunter-authz",
+    "_hardening": [
+      "src/log.ts EMAIL regex vs EMAIL_RE mismatch on quotes/angle brackets in local part.",
+      "src/security.ts cspReport logs line-number unvalidated; coerce to integer.",
+      "checkUsernames allows 200 names but D1 caps 100 bound params (functional).",
+      "listUsers LIKE without escaping % and _ (admin-only).",
+      "Join screen could state that the teacher sees history from before joining."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/admin.ts#DELETE /api/admin/lists/:id",
+        "boundary": "src/admin.ts#deleteList",
+        "subsystem": "src/admin.ts",
+        "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+        "starting_paths": [
+          "src/admin.ts",
+          "migrations/0006_admin_and_word_lists.sql",
+          "migrations/0009_independent_students.sql",
+          "src/http.ts"
+        ],
+        "reason": "deleteList ignores users.list_id (no ON DELETE action) and list_words cascades; separate lifecycle boundary."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fadmin.ts%23POST%20%2Fapi%2Fadmin%2Fusers%2F%3Aid%2Fpassword%7Cemail%7Cdelete%20and%20%2Fapi%2Fadmin%2Fadmins::src%2Fadmin.ts%23account%20target%20lookup::src%2Fadmin.ts::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "src/admin.ts#POST /api/admin/users/:id/password|email|delete and /api/admin/admins",
+      "boundary": "src/admin.ts#account target lookup",
+      "subsystem": "src/admin.ts",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "POST /api/admin/users/:id/password|email|delete and /api/admin/admins",
+    "boundary": "account target lookup",
+    "subsystem": "src/admin.ts",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "src/admin.ts",
+      "src/http.ts",
+      "src/account.ts",
+      "src/signin.ts",
+      "src/index.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Stale authorization and derived copy use",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter-w2-admin",
+    "reviewed_paths": [
+      "migrations/0006_admin_and_word_lists.sql",
+      "public/app.js",
+      "src/account.ts",
+      "src/admin.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/signin.ts",
+      "src/teacher.ts",
+      "test/students.test.js"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-w2-admin",
+        "reviewed_paths": [
+          "src/admin.ts",
+          "src/http.ts",
+          "src/index.ts"
+        ],
+        "invariant": "Admin user routes require fresh is_admin before body read or state change",
+        "method": "source",
+        "result": "Every handler starts with requireAdmin (re-reads is_admin and token_version); checkOrigin and JSON type first; no weaker path.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-admin",
+        "reviewed_paths": [
+          "src/admin.ts",
+          "migrations/0006_admin_and_word_lists.sql"
+        ],
+        "invariant": "Target lookup binds path id to one existing row; body cannot redirect target",
+        "method": "source",
+        "result": "id from path capture only; 404 if missing; self-delete blocked; typed confirmation; admins act on other admins by equal trust.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-admin",
+        "reviewed_paths": [
+          "src/admin.ts",
+          "src/teacher.ts",
+          "src/signin.ts",
+          "src/account.ts",
+          "src/http.ts",
+          "test/students.test.js",
+          "public/app.js"
+        ],
+        "invariant": "Every path changing a teacher-made student's email ends identity links and sessions from the old address",
+        "method": "source",
+        "result": "Teacher path deletes user_identities and bumps token_version; admin setUserEmail does neither; linked identity keeps signing in and sessions stay valid.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-admin",
+        "reviewed_paths": [
+          "src/admin.ts",
+          "src/account.ts"
+        ],
+        "invariant": "Admin password set revokes the target's sessions",
+        "method": "source",
+        "result": "Bumps token_version; identities kept consistent with other password paths.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/admin.ts:setUserEmail:teacher-made-student-identities-and-sessions-kept"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-w2-admin",
+    "_critic_reason": "post-wave critic wave 1",
+    "_hardening": [
+      "setUserEmail comment and admin UI text claim admin-set email needs owner confirmation, but for teacher-made students accountsForEmail makes it usable immediately.",
+      "addAdmin and setUserPassword on other admins need no step-up or audit record.",
+      "No admin route lists or unlinks a user's Google/Apple identities."
+    ],
+    "_uncovered": []
+  },
+  {
+    "coverage_id": "src%2Fauth.ts%23session%20cookie::src%2Fauth.ts%23verifyToken::src%2Fauth.ts::ATTACK-CLASSES.md%23Cryptography%20and%20secrets",
+    "canonical_refs": {
+      "surface": "src/auth.ts#session cookie",
+      "boundary": "src/auth.ts#verifyToken",
+      "subsystem": "src/auth.ts",
+      "attack_class": "ATTACK-CLASSES.md#Cryptography and secrets"
+    },
+    "surface": "session cookie",
+    "boundary": "verifyToken",
+    "subsystem": "src/auth.ts",
+    "attack_class": "Cryptography and secrets",
+    "starting_paths": [
+      "src/auth.ts",
+      "src/http.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Cryptography and secrets",
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#JWT verification and claim binding",
+      "WEB-PROTOCOL-AND-AUTH.md#Cookie scope and transport",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-auth",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/auth.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/signin.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/auth.ts",
+          "src/http.ts",
+          "src/index.ts"
+        ],
+        "invariant": "Session JWT pinned HS256, verified before use, exp and sub checked",
+        "method": "source",
+        "result": "verifyToken rejects non-HS256, verifies HMAC before parsing, checks sub and exp; secret length enforced; no kid/jku.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/auth.ts",
+          "src/http.ts",
+          "src/signin.ts",
+          "src/account.ts"
+        ],
+        "invariant": "CSPRNG, timing-safe comparisons, cookie scope and transport",
+        "method": "source",
+        "result": "getRandomValues for tokens and codes; timingSafeEqual; PBKDF2 with salt; host-only HttpOnly SameSite=Lax Secure cookie.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-auth",
+    "_hardening": [
+      "verifyToken treats missing exp as unexpired and has no aud/iss.",
+      "Logout, own email change, unlink and admin setUserEmail do not bump token_version.",
+      "Link callback does not recheck the current session.",
+      "Session cookie lacks __Host- prefix; readCookie takes first match.",
+      "Email sign-in links and handoff tokens not bound to the requesting browser (magic-link login CSRF).",
+      "Email-code guessing ~25/hour per address; consider a daily cap.",
+      "resetPassword does not invalidate other outstanding reset tokens.",
+      "Body-less mutation routes rely on SameSite + Origin (missing Origin passes).",
+      "PBKDF2 100k is below current OWASP guidance (Workers maximum)."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/account.ts#GET /api/email/verify",
+        "boundary": "src/account.ts#verifyEmail",
+        "subsystem": "src/account.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/index.ts"
+        ],
+        "reason": "Email confirmation on a plain GET; mail scanners can confirm an attacker-set address on the attacker's account."
+      },
+      {
+        "surface": "src/index.ts#POST /api/login (email as login name)",
+        "boundary": "src/index.ts#login username/email resolution",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/index.ts",
+          "src/signin.ts"
+        ],
+        "reason": "Username squatting as someone's email breaks their email+password login."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fhttp.ts%23readJson%20request%20bodies::src%2Fhttp.ts%23readJson::src%2Fhttp.ts::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Unbounded%20buffering%20and%20cardinality",
+    "canonical_refs": {
+      "surface": "src/http.ts#readJson request bodies",
+      "boundary": "src/http.ts#readJson",
+      "subsystem": "src/http.ts",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unbounded buffering and cardinality"
+    },
+    "surface": "readJson request bodies",
+    "boundary": "readJson",
+    "subsystem": "src/http.ts",
+    "attack_class": "Unbounded buffering and cardinality",
+    "starting_paths": [
+      "src/http.ts",
+      "src/index.ts",
+      "src/security.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unbounded buffering and cardinality",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-resource",
+    "reviewed_paths": [
+      "src/http.ts",
+      "src/index.ts",
+      "src/security.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/http.ts",
+          "src/index.ts",
+          "src/security.ts"
+        ],
+        "invariant": "Unauthenticated JSON bodies are size-limited before buffering or behind a rate limit",
+        "method": "source",
+        "result": "readJson checks only Content-Type then request.json(); runs before limitLogin/limitSignup/limitEmail on unauthenticated routes; bound is the platform body cap and isolate memory.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/http.ts:readJson:unbounded-request-body"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-resource",
+    "_hardening": [
+      "src/xlsx.ts inflate has no output cap; stream through a byte counter.",
+      "src/xlsx.ts colIndex accepts unbounded column letters; reject above 16384.",
+      "src/admin.ts download reads arrayBuffer before checking MAX_FILE; check Content-Length and cap streamed bytes.",
+      "src/admin.ts checkOcr follows any absolute .xlsx href; restrict to ocr.org.uk.",
+      "src/index.ts ADMIN_CODE honoured whenever set; gate on LOCAL_DEV.",
+      "Rate limiters and Turnstile fail open silently when binding/secret missing; warn.",
+      "OAuth start uses RL_LOGIN_USER 10/min per IP, below a class signing in at once; use a separate larger per-IP binding.",
+      "Username and confirmed email are separate per-username buckets for one account; also key on resolved account id."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/index.ts#POST /api/login",
+        "boundary": "src/index.ts#login verifyPassword short-circuit",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "starting_paths": [
+          "src/index.ts",
+          "src/auth.ts"
+        ],
+        "reason": "Timing difference reveals whether a username/confirmed email exists (enumeration); unowned."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Findex.ts%23%2Fapi%2Frounds%2F%3Aid%2C%20%2Fanswer%2C%20%2Foverride%2C%20%2Fapi%2Fstats::src%2Fdata.ts%23roundDetail::src%2Findex.ts::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "src/index.ts#/api/rounds/:id, /answer, /override, /api/stats",
+      "boundary": "src/data.ts#roundDetail",
+      "subsystem": "src/index.ts",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "/api/rounds/:id, /answer, /override, /api/stats",
+    "boundary": "roundDetail",
+    "subsystem": "src/index.ts",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "src/index.ts",
+      "src/data.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-authz",
+    "reviewed_paths": [
+      "src/data.ts",
+      "src/http.ts",
+      "src/index.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/index.ts",
+          "src/data.ts"
+        ],
+        "invariant": "GET /api/rounds/:id returns only the caller's round",
+        "method": "source",
+        "result": "roundDetail predicate with teacherId null matches only own rounds; edits view bound to caller's context.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/index.ts"
+        ],
+        "invariant": "answer/override mutate only questions in caller-owned rounds",
+        "method": "source",
+        "result": "Lookups join rounds with r.user_id = caller; double answer blocked; override is by design.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/index.ts",
+          "src/data.ts",
+          "src/http.ts"
+        ],
+        "invariant": "stats/rounds read and write only caller data and words in caller's view",
+        "method": "source",
+        "result": "All queries bind user.id; listContext from DB row; include ids filtered through caller's active words.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-authz",
+    "_hardening": [
+      "src/log.ts EMAIL regex vs EMAIL_RE mismatch on quotes/angle brackets in local part.",
+      "src/security.ts cspReport logs line-number unvalidated; coerce to integer.",
+      "checkUsernames allows 200 names but D1 caps 100 bound params (functional).",
+      "listUsers LIKE without escaping % and _ (admin-only).",
+      "Join screen could state that the teacher sees history from before joining."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/admin.ts#DELETE /api/admin/lists/:id",
+        "boundary": "src/admin.ts#deleteList",
+        "subsystem": "src/admin.ts",
+        "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+        "starting_paths": [
+          "src/admin.ts",
+          "migrations/0006_admin_and_word_lists.sql",
+          "migrations/0009_independent_students.sql",
+          "src/http.ts"
+        ],
+        "reason": "deleteList ignores users.list_id (no ON DELETE action) and list_words cascades; separate lifecycle boundary."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Findex.ts%23GET%20%2Fp%2Fscript.js::src%2Fsecurity.ts%23withSecurityHeaders::src%2Findex.ts::ATTACK-CLASSES.md%23Chained%20vulnerabilities%20and%20trust%20boundaries",
+    "canonical_refs": {
+      "surface": "src/index.ts#GET /p/script.js",
+      "boundary": "src/security.ts#withSecurityHeaders",
+      "subsystem": "src/index.ts",
+      "attack_class": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries"
+    },
+    "surface": "GET /p/script.js",
+    "boundary": "withSecurityHeaders",
+    "subsystem": "src/index.ts",
+    "attack_class": "Chained vulnerabilities and trust boundaries",
+    "starting_paths": [
+      "src/index.ts",
+      "src/security.ts",
+      "public/app.html"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Chained vulnerabilities and trust boundaries",
+    "selected_companion_blocks": [
+      "SUPPLY-CHAIN-AND-RELEASE.md#Core discipline",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Mutable and unbound build inputs",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Universal moves",
+      "SUPPLY-CHAIN-AND-RELEASE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-client",
+    "reviewed_paths": [
+      "public/analytics.js",
+      "public/app.html",
+      "src/index.ts",
+      "src/pages.ts",
+      "src/security.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/index.ts",
+          "public/app.html",
+          "src/pages.ts"
+        ],
+        "invariant": "Script executed in the origin on authenticated pages is first-party reviewed code or integrity-pinned.",
+        "method": "source",
+        "result": "/p/script.js re-serves https://analytics.riffology.co/t.js same-origin with no digest/SRI; loaded on /app (admin and teacher views).",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/security.ts"
+        ],
+        "invariant": "Planned CSP restricts script origins to repo-controlled code.",
+        "method": "source",
+        "result": "Proxied script counts as 'self', so enforcing the report-only CSP would not restrict it.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/index.ts",
+          "src/security.ts",
+          "public/analytics.js"
+        ],
+        "invariant": "Authority of same-origin script.",
+        "method": "source",
+        "result": "Same-origin script can call every /api/* route as the signed-in user (checkOrigin passes same-origin) and read fragment tokens.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/index.ts:analyticsScript:unpinned-remote-script-served-same-origin"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-client",
+    "_hardening": [
+      "public/app.js: HTML-taking helper params (authCard sub, formSheet body, showLoginDetails intro, mountHeatmap intro, account banner) make a future XSS regression easy; escape inside or rename *Html.",
+      "public/app.js:639 and 2096-2100: route-derived keys looked up on plain objects resolve prototype members (harmless text today); use Object.hasOwn or Map.",
+      "public/app.js:734: prefs.size from localStorage interpolated unescaped (self-only); coerce with Number().",
+      "src/pages.ts:52: decodeURIComponent on admin-supplied sourceUrl throws on malformed escapes, 500 on /vocabulary pages (admin-only input); wrap in try/catch.",
+      "public/privacy.html:14 loads /p/script.js with data-domain and without data-manual unlike other pages."
+    ],
+    "_uncovered": [
+      {
+        "surface": "public/app.js#fragment bearer-token routes (#/email-link/:token, #/complete-signup/:token, #/choose-account/:token)",
+        "boundary": "src/signin.ts#handoff and email-link tokens not bound to initiating browser",
+        "subsystem": "public",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "starting_paths": [
+          "public/app.js",
+          "src/signin.ts"
+        ],
+        "reason": "Login CSRF / session swapping via attacker-supplied bearer links; not owned by assigned units."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Findex.ts%23POST%20%2Fapi%2Flogin%20and%20sign-up::src%2Fsecurity.ts%23limitLogin::src%2Fsecurity.ts::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Pre-authentication%20work%20imbalance",
+    "canonical_refs": {
+      "surface": "src/index.ts#POST /api/login and sign-up",
+      "boundary": "src/security.ts#limitLogin",
+      "subsystem": "src/security.ts",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Pre-authentication work imbalance"
+    },
+    "surface": "POST /api/login and sign-up",
+    "boundary": "limitLogin",
+    "subsystem": "src/security.ts",
+    "attack_class": "Pre-authentication work imbalance",
+    "starting_paths": [
+      "src/security.ts",
+      "src/index.ts",
+      "src/signin.ts",
+      "src/auth.ts",
+      "wrangler.jsonc"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Pre-authentication work imbalance",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-resource",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/auth.ts",
+      "src/index.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "wrangler.jsonc"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/index.ts",
+          "src/auth.ts",
+          "src/account.ts",
+          "src/security.ts",
+          "wrangler.jsonc"
+        ],
+        "invariant": "PBKDF2 runs only after rate-limit and bot gates",
+        "method": "source",
+        "result": "limitLogin before lookup and verifyPassword; PBKDF2 only for existing accounts; sign-up hashes after limitSignup and Turnstile; reset hashes after token validation.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/security.ts",
+          "src/index.ts",
+          "src/signin.ts",
+          "wrangler.jsonc"
+        ],
+        "invariant": "Each rate-limit key dimension is owned by one principal or dimension",
+        "method": "source",
+        "result": "Fails: RL_LOGIN_USER key 'login:'+raw username shares namespace with 'oauth:'+IP (oauthStart) and 'code:'+email (emailVerify); username 'oauth:<victimIP>' spends the victim IP's OAuth start budget.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/security.ts:limitLogin:shared-rl-login-user-key-namespace"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-resource",
+    "_hardening": [
+      "src/xlsx.ts inflate has no output cap; stream through a byte counter.",
+      "src/xlsx.ts colIndex accepts unbounded column letters; reject above 16384.",
+      "src/admin.ts download reads arrayBuffer before checking MAX_FILE; check Content-Length and cap streamed bytes.",
+      "src/admin.ts checkOcr follows any absolute .xlsx href; restrict to ocr.org.uk.",
+      "src/index.ts ADMIN_CODE honoured whenever set; gate on LOCAL_DEV.",
+      "Rate limiters and Turnstile fail open silently when binding/secret missing; warn.",
+      "OAuth start uses RL_LOGIN_USER 10/min per IP, below a class signing in at once; use a separate larger per-IP binding.",
+      "Username and confirmed email are separate per-username buckets for one account; also key on resolved account id."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/index.ts#POST /api/login",
+        "boundary": "src/index.ts#login verifyPassword short-circuit",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "starting_paths": [
+          "src/index.ts",
+          "src/auth.ts"
+        ],
+        "reason": "Timing difference reveals whether a username/confirmed email exists (enumeration); unowned."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Findex.ts%23POST%20%2Fapi%2Flogin%20username-or-email%20resolution::src%2Findex.ts%23login%20byUsername%20preference::src%2Findex.ts::WEB-PROTOCOL-AND-AUTH.md%23Account%20linking%20and%20identity%20collision",
+    "canonical_refs": {
+      "surface": "src/index.ts#POST /api/login username-or-email resolution",
+      "boundary": "src/index.ts#login byUsername preference",
+      "subsystem": "src/index.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision"
+    },
+    "surface": "POST /api/login username-or-email resolution",
+    "boundary": "login byUsername preference",
+    "subsystem": "src/index.ts",
+    "attack_class": "Account linking and identity collision",
+    "starting_paths": [
+      "src/index.ts",
+      "src/http.ts",
+      "src/auth.ts",
+      "src/teacher.ts",
+      "src/account.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Enumeration and aggregate oracles"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter-w2-identity",
+    "reviewed_paths": [
+      "migrations/0001_schema.sql",
+      "src/auth.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/teacher.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/index.ts",
+          "migrations/0001_schema.sql"
+        ],
+        "invariant": "Login never authenticates against the wrong account",
+        "method": "source",
+        "result": "Password always verified against the selected row; usernames unique NOCASE.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/index.ts",
+          "src/http.ts",
+          "src/teacher.ts"
+        ],
+        "invariant": "Usernames cannot claim another person's email to outrank their confirmed email",
+        "method": "source",
+        "result": "Not enforced: USERNAME allows '@'; register accepts explicit username without email proof; login prefers username.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-identity",
+        "reviewed_paths": [
+          "src/index.ts",
+          "src/auth.ts"
+        ],
+        "invariant": "Login gives no confidential account-state oracle",
+        "method": "source",
+        "result": "409 shared-email message and PBKDF2 skip on miss are weak distinctions; recorded as hardening.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/index.ts:login:username-email-namespace-squat"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-w2-identity",
+    "_critic_reason": "post-wave critic wave 1",
+    "_hardening": [
+      "Login 409 reveals shared confirmed emails; missing row skips PBKDF2 (timing).",
+      "Logout does not bump token_version.",
+      "chooseAccount lacks used_at guard.",
+      "Email-link page should show the target email."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/teacher.ts#POST /api/teacher/usernames",
+        "boundary": "src/teacher.ts#username existence query",
+        "subsystem": "src/teacher.ts",
+        "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Enumeration and aggregate oracles",
+        "starting_paths": [
+          "src/teacher.ts",
+          "src/index.ts"
+        ],
+        "reason": "Any self-registered teacher can test 200 usernames (teacher usernames are emails) per call."
+      },
+      {
+        "surface": "src/index.ts#POST /api/logout",
+        "boundary": "src/http.ts#requireUser token_version",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Session fixation and invalidation",
+        "starting_paths": [
+          "src/index.ts",
+          "src/http.ts",
+          "src/auth.ts"
+        ],
+        "reason": "Logout does not revoke the copied session on shared computers."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Findex.ts%23POST%20%2Fp%2Fevent::src%2Findex.ts%23analyticsEvent::src%2Findex.ts::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Unbounded%20buffering%20and%20cardinality",
+    "canonical_refs": {
+      "surface": "src/index.ts#POST /p/event",
+      "boundary": "src/index.ts#analyticsEvent",
+      "subsystem": "src/index.ts",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unbounded buffering and cardinality"
+    },
+    "surface": "POST /p/event",
+    "boundary": "analyticsEvent",
+    "subsystem": "src/index.ts",
+    "attack_class": "Unbounded buffering and cardinality",
+    "starting_paths": [
+      "src/index.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unbounded buffering and cardinality",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-resource",
+    "reviewed_paths": [
+      "src/index.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/index.ts"
+        ],
+        "invariant": "Unauthenticated analytics relay limits body size and rate before buffering and forwarding",
+        "method": "source",
+        "result": "No auth, Origin check, rate limit or size check; request.text() then subrequest to analytics.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/index.ts:analyticsEvent:unbounded-body-relay"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-resource",
+    "_hardening": [
+      "src/xlsx.ts inflate has no output cap; stream through a byte counter.",
+      "src/xlsx.ts colIndex accepts unbounded column letters; reject above 16384.",
+      "src/admin.ts download reads arrayBuffer before checking MAX_FILE; check Content-Length and cap streamed bytes.",
+      "src/admin.ts checkOcr follows any absolute .xlsx href; restrict to ocr.org.uk.",
+      "src/index.ts ADMIN_CODE honoured whenever set; gate on LOCAL_DEV.",
+      "Rate limiters and Turnstile fail open silently when binding/secret missing; warn.",
+      "OAuth start uses RL_LOGIN_USER 10/min per IP, below a class signing in at once; use a separate larger per-IP binding.",
+      "Username and confirmed email are separate per-username buckets for one account; also key on resolved account id."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/index.ts#POST /api/login",
+        "boundary": "src/index.ts#login verifyPassword short-circuit",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "starting_paths": [
+          "src/index.ts",
+          "src/auth.ts"
+        ],
+        "reason": "Timing difference reveals whether a username/confirmed email exists (enumeration); unowned."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Findex.ts%23cookie-authenticated%20POST%2FPATCH%2FPUT%2FDELETE%20%2Fapi%2F%2A::src%2Fsecurity.ts%23checkOrigin::src%2Findex.ts::WEB-PROTOCOL-AND-AUTH.md%23Ordinary%20CSRF",
+    "canonical_refs": {
+      "surface": "src/index.ts#cookie-authenticated POST/PATCH/PUT/DELETE /api/*",
+      "boundary": "src/security.ts#checkOrigin",
+      "subsystem": "src/index.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF"
+    },
+    "surface": "cookie-authenticated POST/PATCH/PUT/DELETE /api/*",
+    "boundary": "checkOrigin",
+    "subsystem": "src/index.ts",
+    "attack_class": "Ordinary CSRF",
+    "starting_paths": [
+      "src/index.ts",
+      "src/security.ts",
+      "src/http.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-auth",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/admin.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "src/teacher.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/index.ts",
+          "src/security.ts",
+          "src/http.ts",
+          "src/account.ts",
+          "src/teacher.ts",
+          "src/admin.ts",
+          "src/signin.ts"
+        ],
+        "invariant": "Every cookie-authenticated mutation rejects cross-site requests",
+        "method": "source",
+        "result": "checkOrigin on all /api/* non-GET rejects foreign Origin incl. null; SameSite=Lax; body-less mutations rely on these two layers; no accepted cross-site shape.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/signin.ts"
+        ],
+        "invariant": "/auth/start and OAuth login CSRF cannot bind a victim to an attacker identity",
+        "method": "source",
+        "result": "Cross-site link start needs the victim's own IdP account; callback requires state cookie equality.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-auth",
+    "_hardening": [
+      "verifyToken treats missing exp as unexpired and has no aud/iss.",
+      "Logout, own email change, unlink and admin setUserEmail do not bump token_version.",
+      "Link callback does not recheck the current session.",
+      "Session cookie lacks __Host- prefix; readCookie takes first match.",
+      "Email sign-in links and handoff tokens not bound to the requesting browser (magic-link login CSRF).",
+      "Email-code guessing ~25/hour per address; consider a daily cap.",
+      "resetPassword does not invalidate other outstanding reset tokens.",
+      "Body-less mutation routes rely on SameSite + Origin (missing Origin passes).",
+      "PBKDF2 100k is below current OWASP guidance (Workers maximum)."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/account.ts#GET /api/email/verify",
+        "boundary": "src/account.ts#verifyEmail",
+        "subsystem": "src/account.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/index.ts"
+        ],
+        "reason": "Email confirmation on a plain GET; mail scanners can confirm an attacker-set address on the attacker's account."
+      },
+      {
+        "surface": "src/index.ts#POST /api/login (email as login name)",
+        "boundary": "src/index.ts#login username/email resolution",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/index.ts",
+          "src/signin.ts"
+        ],
+        "reason": "Username squatting as someone's email breaks their email+password login."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Findex.ts%23response%20caching::src%2Fhttp.ts%23json::src%2Findex.ts::WEB-PROTOCOL-AND-AUTH.md%23Cache%20deception%20and%20private-response%20caching",
+    "canonical_refs": {
+      "surface": "src/index.ts#response caching",
+      "boundary": "src/http.ts#json",
+      "subsystem": "src/index.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Cache deception and private-response caching"
+    },
+    "surface": "response caching",
+    "boundary": "json",
+    "subsystem": "src/index.ts",
+    "attack_class": "Cache deception and private-response caching",
+    "starting_paths": [
+      "src/index.ts",
+      "src/http.ts",
+      "src/pages.ts",
+      "src/security.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Cache deception and private-response caching",
+      "WEB-PROTOCOL-AND-AUTH.md#Host and forwarded-header trust",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-client",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/pages.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "wrangler.jsonc"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/http.ts",
+          "src/index.ts"
+        ],
+        "invariant": "Every per-user or authenticated response is non-cacheable.",
+        "method": "source",
+        "result": "All /api/* via json() with no-store (incl. errors); signed-in / redirect no-store + Vary: Cookie; /p/event no-store; OAuth and HTTPS redirects no-store.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/pages.ts",
+          "src/index.ts",
+          "wrangler.jsonc"
+        ],
+        "invariant": "Public-cached responses carry no identity-dependent content; no private path cached as static.",
+        "method": "source",
+        "result": "Public-cached responses (/vocabulary, sitemap, /p/script.js) read no cookie/user and show only official words; /api/* never routed to ASSETS.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/security.ts",
+          "src/index.ts"
+        ],
+        "invariant": "Host/forwarded headers do not decide absolute URLs in emails, callbacks or cache keys.",
+        "method": "source",
+        "result": "Email links and OAuth redirect_uri use constant SITE (except LOCAL_DEV); client IP from CF-Connecting-IP.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-client",
+    "_hardening": [
+      "public/app.js: HTML-taking helper params (authCard sub, formSheet body, showLoginDetails intro, mountHeatmap intro, account banner) make a future XSS regression easy; escape inside or rename *Html.",
+      "public/app.js:639 and 2096-2100: route-derived keys looked up on plain objects resolve prototype members (harmless text today); use Object.hasOwn or Map.",
+      "public/app.js:734: prefs.size from localStorage interpolated unescaped (self-only); coerce with Number().",
+      "src/pages.ts:52: decodeURIComponent on admin-supplied sourceUrl throws on malformed escapes, 500 on /vocabulary pages (admin-only input); wrap in try/catch.",
+      "public/privacy.html:14 loads /p/script.js with data-domain and without data-manual unlike other pages."
+    ],
+    "_uncovered": [
+      {
+        "surface": "public/app.js#fragment bearer-token routes (#/email-link/:token, #/complete-signup/:token, #/choose-account/:token)",
+        "boundary": "src/signin.ts#handoff and email-link tokens not bound to initiating browser",
+        "subsystem": "public",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "starting_paths": [
+          "public/app.js",
+          "src/signin.ts"
+        ],
+        "reason": "Login CSRF / session swapping via attacker-supplied bearer links; not owned by assigned units."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Flog.ts%23Workers%20Logs%20and%20console%20output::src%2Flog.ts%23clean::src%2Flog.ts::DATA-ISOLATION-AND-LIFECYCLE.md%23Analytics%2C%20logs%2C%20traces%2C%20and%20diagnostics%20as%20alternate%20readers",
+    "canonical_refs": {
+      "surface": "src/log.ts#Workers Logs and console output",
+      "boundary": "src/log.ts#clean",
+      "subsystem": "src/log.ts",
+      "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Analytics, logs, traces, and diagnostics as alternate readers"
+    },
+    "surface": "Workers Logs and console output",
+    "boundary": "clean",
+    "subsystem": "src/log.ts",
+    "attack_class": "Analytics, logs, traces, and diagnostics as alternate readers",
+    "starting_paths": [
+      "src/log.ts",
+      "src/security.ts",
+      "src/index.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Analytics, logs, traces, and diagnostics as alternate readers",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-authz",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/http.ts",
+      "src/index.ts",
+      "src/log.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "wrangler.jsonc"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/log.ts",
+          "src/index.ts",
+          "src/account.ts",
+          "src/http.ts",
+          "src/signin.ts",
+          "src/security.ts"
+        ],
+        "invariant": "Console sinks write only labels and cleaned messages",
+        "method": "source",
+        "result": "Only logError and two console.warn; fixed labels; emails and long tokens stripped; no bodies/headers/cookies/IPs.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/security.ts",
+          "wrangler.jsonc"
+        ],
+        "invariant": "CSP/Turnstile logs nothing personal; invocation logs off",
+        "method": "source",
+        "result": "cspReport logs path and cleaned fields; Turnstile logs codes and hostname; invocation_logs false.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-authz",
+    "_hardening": [
+      "src/log.ts EMAIL regex vs EMAIL_RE mismatch on quotes/angle brackets in local part.",
+      "src/security.ts cspReport logs line-number unvalidated; coerce to integer.",
+      "checkUsernames allows 200 names but D1 caps 100 bound params (functional).",
+      "listUsers LIKE without escaping % and _ (admin-only).",
+      "Join screen could state that the teacher sees history from before joining."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/admin.ts#DELETE /api/admin/lists/:id",
+        "boundary": "src/admin.ts#deleteList",
+        "subsystem": "src/admin.ts",
+        "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+        "starting_paths": [
+          "src/admin.ts",
+          "migrations/0006_admin_and_word_lists.sql",
+          "migrations/0009_independent_students.sql",
+          "src/http.ts"
+        ],
+        "reason": "deleteList ignores users.list_id (no ON DELETE action) and list_words cascades; separate lifecycle boundary."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fpages.ts%23GET%20%2Fvocabulary%2C%20%2Fsitemap.xml::src%2Fpages.ts%23esc::src%2Fpages.ts::ATTACK-CLASSES.md%23Injection",
+    "canonical_refs": {
+      "surface": "src/pages.ts#GET /vocabulary, /sitemap.xml",
+      "boundary": "src/pages.ts#esc",
+      "subsystem": "src/pages.ts",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "GET /vocabulary, /sitemap.xml",
+    "boundary": "esc",
+    "subsystem": "src/pages.ts",
+    "attack_class": "Injection",
+    "starting_paths": [
+      "src/pages.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-client",
+    "reviewed_paths": [
+      "src/admin.ts",
+      "src/pages.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/pages.ts"
+        ],
+        "invariant": "Word-list data is HTML-escaped in every text and attribute context.",
+        "method": "source",
+        "result": "Every DB string passes through esc(); raw interpolations are integers and constants.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/pages.ts"
+        ],
+        "invariant": "JSON-LD cannot break out of the script context.",
+        "method": "source",
+        "result": "json() replaces '<' with \\u003c; inline search script is static.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-client",
+        "reviewed_paths": [
+          "src/pages.ts",
+          "src/admin.ts"
+        ],
+        "invariant": "Sitemap XML and href sinks cannot be injected through slugs or source URLs.",
+        "method": "source",
+        "result": "slugify limits to [a-z0-9-]; sourceUrl escaped and https-only.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-client",
+    "_hardening": [
+      "public/app.js: HTML-taking helper params (authCard sub, formSheet body, showLoginDetails intro, mountHeatmap intro, account banner) make a future XSS regression easy; escape inside or rename *Html.",
+      "public/app.js:639 and 2096-2100: route-derived keys looked up on plain objects resolve prototype members (harmless text today); use Object.hasOwn or Map.",
+      "public/app.js:734: prefs.size from localStorage interpolated unescaped (self-only); coerce with Number().",
+      "src/pages.ts:52: decodeURIComponent on admin-supplied sourceUrl throws on malformed escapes, 500 on /vocabulary pages (admin-only input); wrap in try/catch.",
+      "public/privacy.html:14 loads /p/script.js with data-domain and without data-manual unlike other pages."
+    ],
+    "_uncovered": [
+      {
+        "surface": "public/app.js#fragment bearer-token routes (#/email-link/:token, #/complete-signup/:token, #/choose-account/:token)",
+        "boundary": "src/signin.ts#handoff and email-link tokens not bound to initiating browser",
+        "subsystem": "public",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+        "starting_paths": [
+          "public/app.js",
+          "src/signin.ts"
+        ],
+        "reason": "Login CSRF / session swapping via attacker-supplied bearer links; not owned by assigned units."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fsignin.ts%23GET%7CPOST%20%2Fauth%2Fcallback%2F%7Bprovider%7D::src%2Fsignin.ts%23oauthCallback::src%2Fsignin.ts::WEB-PROTOCOL-AND-AUTH.md%23OAuth%2FOIDC%20request%20and%20callback%20binding",
+    "canonical_refs": {
+      "surface": "src/signin.ts#GET|POST /auth/callback/{provider}",
+      "boundary": "src/signin.ts#oauthCallback",
+      "subsystem": "src/signin.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#OAuth/OIDC request and callback binding"
+    },
+    "surface": "GET|POST /auth/callback/{provider}",
+    "boundary": "oauthCallback",
+    "subsystem": "src/signin.ts",
+    "attack_class": "OAuth/OIDC request and callback binding",
+    "starting_paths": [
+      "src/signin.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#OAuth/OIDC request and callback binding",
+      "WEB-PROTOCOL-AND-AUTH.md#JWT verification and claim binding",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-auth",
+    "reviewed_paths": [
+      "migrations/0010_sign_in_methods.sql",
+      "src/signin.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "migrations/0010_sign_in_methods.sql"
+        ],
+        "invariant": "Callback accepts only single-use, unexpired, browser-bound state; fixed redirect_uri; PKCE/nonce; iss/aud verified; link bound to initiating user",
+        "method": "source",
+        "result": "State deleted-and-returned atomically, provider/expiry/cookie checked; fixed redirect_uri; S256 PKCE for Google; nonce after jose verification for both; link refuses identities owned by others.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-auth",
+    "_hardening": [
+      "verifyToken treats missing exp as unexpired and has no aud/iss.",
+      "Logout, own email change, unlink and admin setUserEmail do not bump token_version.",
+      "Link callback does not recheck the current session.",
+      "Session cookie lacks __Host- prefix; readCookie takes first match.",
+      "Email sign-in links and handoff tokens not bound to the requesting browser (magic-link login CSRF).",
+      "Email-code guessing ~25/hour per address; consider a daily cap.",
+      "resetPassword does not invalidate other outstanding reset tokens.",
+      "Body-less mutation routes rely on SameSite + Origin (missing Origin passes).",
+      "PBKDF2 100k is below current OWASP guidance (Workers maximum)."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/account.ts#GET /api/email/verify",
+        "boundary": "src/account.ts#verifyEmail",
+        "subsystem": "src/account.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/index.ts"
+        ],
+        "reason": "Email confirmation on a plain GET; mail scanners can confirm an attacker-set address on the attacker's account."
+      },
+      {
+        "surface": "src/index.ts#POST /api/login (email as login name)",
+        "boundary": "src/index.ts#login username/email resolution",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/index.ts",
+          "src/signin.ts"
+        ],
+        "reason": "Username squatting as someone's email breaks their email+password login."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fsignin.ts%23POST%20%2Fapi%2Fauth%2Femail%2Fstart%20and%20sendVerification%20callers::wrangler.jsonc%23send_email%20EMAIL%20binding::src%2Fsignin.ts::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Quota-accounting%20scope%20and%20reset%20gaps",
+    "canonical_refs": {
+      "surface": "src/signin.ts#POST /api/auth/email/start and sendVerification callers",
+      "boundary": "wrangler.jsonc#send_email EMAIL binding",
+      "subsystem": "src/signin.ts",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps"
+    },
+    "surface": "POST /api/auth/email/start and sendVerification callers",
+    "boundary": "send_email EMAIL binding",
+    "subsystem": "src/signin.ts",
+    "attack_class": "Quota-accounting scope and reset gaps",
+    "starting_paths": [
+      "src/signin.ts",
+      "src/account.ts",
+      "src/index.ts",
+      "src/security.ts",
+      "wrangler.jsonc"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 3,
+    "status": "candidate",
+    "agent_id": "hunter-w3-resource",
+    "reviewed_paths": [
+      "migrations/0010_sign_in_methods.sql",
+      "src/account.ts",
+      "src/admin.ts",
+      "src/index.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "wrangler.jsonc"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-w3-resource",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "migrations/0010_sign_in_methods.sql"
+        ],
+        "invariant": "POST /api/auth/email/start limits outbound sign-in emails per recipient mailbox (CODES_PER_HOUR=5) and cannot be escaped by varying the address string",
+        "method": "source",
+        "result": "The per-recipient cap is SELECT COUNT(*) FROM login_codes WHERE email = ? over the trimmed literal address (signin.ts:144-147). login_codes.email is COLLATE NOCASE (0010:19), so ASCII case variants are counted together, but plus-tags (victim+1@, victim+2@...), Gmail dot variants and similar provider aliases are distinct strings that EMAIL_RE (account.ts:30) accepts and that all deliver to one mailbox. Each variant gets its own 5/hour. The COUNT and the INSERT (signin.ts:150) are separate statements, so a concurrent burst to one exact address can also pass the check more than 5 times. No Turnstile on this route.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w3-resource",
+        "reviewed_paths": [
+          "src/security.ts",
+          "wrangler.jsonc"
+        ],
+        "invariant": "An aggregate bound on outbound email exists that the requester cannot escape",
+        "method": "source",
+        "result": "The only other bound is limitEmail: RL_EMAIL 20/60s keyed email:<CF-Connecting-IP> (security.ts:132-134, wrangler.jsonc:48). The key is per client IP, counted per Cloudflare location, and fails open if the binding is missing or faults (security.ts:103-111). There is no site-wide or per-mailbox daily cap before env.EMAIL.send (account.ts:71). Whether CF-Connecting-IP rotation (for example across an IPv6 /64) gives fresh keys, and what sending quota or reputation controls apply to the account, are deployment facts.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w3-resource",
+        "reviewed_paths": [
+          "src/account.ts",
+          "src/index.ts",
+          "src/admin.ts"
+        ],
+        "invariant": "sendVerification callers cap confirmation emails per recipient",
+        "method": "source",
+        "result": "checkVerifyAllowance counts email_tokens by user_id only (account.ts:88-93), so the cap belongs to the sending account, not the recipient. setEmail (account.ts:263-277) lets any self-managed account send 5 confirmations/hour to any address. Accounts can be created through POST /api/auth/complete-signup with only the per-IP limitSignup and no Turnstile (signin.ts:258-261), using plus-variants of the attacker's own mailbox. N accounts therefore give 5N/hour to one victim. Callers at sign-up (index.ts:75, account.ts:201) are Turnstile-gated. The admin caller (admin.ts:192) is admin-only. Same root cause: quotas keyed on dimensions the attacker chooses.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w3-resource",
+        "reviewed_paths": [
+          "src/signin.ts"
+        ],
+        "invariant": "Quota windows are not reset early by purge or retries",
+        "method": "source",
+        "result": "purgeExpired deletes login_codes only a day after expiry (signin.ts:506-515), so the 1-hour window is not reset early. Failed sends after the INSERT still count. No reset gap found.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/signin.ts:emailStart:send-quota-keyed-on-literal-address-and-ip"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-w3-resource",
+    "_critic_reason": "final-clean critic after wave 2",
+    "_hardening": [
+      "RL_EMAIL uses one key per IP (email:<IP>) at 20/min, shared by email/start, email/verify, password/forgot, password/reset and account/email. A whole school class behind one NAT address (the reason RL_LOGIN_IP is 120) can therefore complete only about 10 email-code sign-ins per minute. One pupil sending 20 requests a minute can block email-code sign-in and password resets for everyone on the school network until they stop. Password and Google/Apple sign-in still work. Consider a higher per-IP limit plus a per-mailbox key for email/start and email/verify.",
+      "cspReport reuses the RL_EMAIL binding but with a distinct csp:<IP> key, so CSP reports do not use up the email allowance. No change needed, but a dedicated binding would make the separation explicit.",
+      "oauthCallback's 303 Location can carry 4 values of up to 4000 characters, percent-encoded (up to about 36 KB each for multibyte input). This only affects the requester's own response, but capping user at about 1 KB and code/state at about 512 bytes would keep headers small."
+    ],
+    "_uncovered": [
+      {
+        "surface": "POST /api/auth/complete-signup (account creation after an emailed code or Google/Apple handoff)",
+        "boundary": "src/signin.ts#completeSignup limitSignup without checkTurnstile",
+        "subsystem": "src/signin.ts",
+        "attack_class": "Bot-control parity: automated account creation that skips Turnstile",
+        "starting_paths": [
+          "src/signin.ts",
+          "src/account.ts",
+          "src/index.ts",
+          "src/security.ts"
+        ],
+        "reason": "POST /api/register and /api/register/student require Turnstile, but the passwordless sign-up path creates teacher and own-account student accounts with only a per-IP limit. Whether this is an intended gap, and what bulk throwaway accounts enable (teacher accounts, join-code guessing budget, setEmail sends), needs its own unit. Accounts are only touched here as an enabler of the setEmail email variant."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fsignin.ts%23POST%20%2Fapi%2Fauth%2Femail%2Fverify%20code%20attempts::src%2Fsignin.ts%23emailVerify%20attempts%20counter::src%2Fsignin.ts::ATTACK-CLASSES.md%23Business%20logic",
+    "canonical_refs": {
+      "surface": "src/signin.ts#POST /api/auth/email/verify code attempts",
+      "boundary": "src/signin.ts#emailVerify attempts counter",
+      "subsystem": "src/signin.ts",
+      "attack_class": "ATTACK-CLASSES.md#Business logic"
+    },
+    "surface": "POST /api/auth/email/verify code attempts",
+    "boundary": "emailVerify attempts counter",
+    "subsystem": "src/signin.ts",
+    "attack_class": "Business logic",
+    "starting_paths": [
+      "src/signin.ts",
+      "src/account.ts",
+      "src/security.ts",
+      "wrangler.jsonc",
+      "migrations/0010_sign_in_methods.sql"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Business logic",
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules",
+      "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 2,
+    "status": "candidate",
+    "agent_id": "hunter-w2-logic",
+    "reviewed_paths": [
+      "migrations/0010_sign_in_methods.sql",
+      "src/security.ts",
+      "src/signin.ts",
+      "wrangler.jsonc"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-w2-logic",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "migrations/0010_sign_in_methods.sql"
+        ],
+        "invariant": "Each emailed code allows at most 5 guesses, atomically",
+        "method": "source",
+        "result": "SELECT attempts, gate, compare, separate UPDATE: concurrent guesses all pass the gate.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w2-logic",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "src/security.ts",
+          "wrangler.jsonc"
+        ],
+        "invariant": "Supporting quotas, single use and expiry",
+        "method": "source",
+        "result": "5 codes/hour per email (NOCASE), per-IP and per-email limiters (per location, approximate, fail-open), single use atomic, expiry consistent.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/signin.ts:emailVerify:non-atomic-code-attempts-check"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-w2-logic",
+    "_critic_reason": "post-wave critic wave 1",
+    "_hardening": [
+      "GET /api/classes/join increments the failure counter; count only on POST.",
+      "POST /api/classes/leave reads no JSON body; require the JSON content type.",
+      "join-fails rows in app_state never purged.",
+      "CODES_PER_HOUR is a shared unauthenticated per-email quota."
+    ],
+    "_uncovered": []
+  },
+  {
+    "coverage_id": "src%2Fsignin.ts%23POST%20%2Fapi%2Fauth%2Femail%2Fverify::src%2Fsignin.ts%23emailVerify::src%2Fsignin.ts::WEB-PROTOCOL-AND-AUTH.md%23Password%20reset%20and%20broader%20recovery",
+    "canonical_refs": {
+      "surface": "src/signin.ts#POST /api/auth/email/verify",
+      "boundary": "src/signin.ts#emailVerify",
+      "subsystem": "src/signin.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery"
+    },
+    "surface": "POST /api/auth/email/verify",
+    "boundary": "emailVerify",
+    "subsystem": "src/signin.ts",
+    "attack_class": "Password reset and broader recovery",
+    "starting_paths": [
+      "src/signin.ts",
+      "migrations/0010_sign_in_methods.sql"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-auth",
+    "reviewed_paths": [
+      "migrations/0010_sign_in_methods.sql",
+      "src/account.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "wrangler.jsonc"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "migrations/0010_sign_in_methods.sql",
+          "src/security.ts",
+          "wrangler.jsonc"
+        ],
+        "invariant": "Codes/links random, hashed, email-bound, expiring, single-use, guess-limited; no normalisation bypass",
+        "method": "source",
+        "result": "Uniform 6-digit codes, 192-bit links, SHA-256 only, 15-min expiry, atomic link use, 5 attempts per newest code, per-email and IP rate limits; login_codes.email COLLATE NOCASE so case variants share the cap.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/account.ts"
+        ],
+        "invariant": "Password reset tokens bound to user, purpose and current email, single-use, revoke sessions",
+        "method": "source",
+        "result": "resetPassword binds purpose/unused/unexpired/current email and bumps token_version atomically.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-auth",
+    "_hardening": [
+      "verifyToken treats missing exp as unexpired and has no aud/iss.",
+      "Logout, own email change, unlink and admin setUserEmail do not bump token_version.",
+      "Link callback does not recheck the current session.",
+      "Session cookie lacks __Host- prefix; readCookie takes first match.",
+      "Email sign-in links and handoff tokens not bound to the requesting browser (magic-link login CSRF).",
+      "Email-code guessing ~25/hour per address; consider a daily cap.",
+      "resetPassword does not invalidate other outstanding reset tokens.",
+      "Body-less mutation routes rely on SameSite + Origin (missing Origin passes).",
+      "PBKDF2 100k is below current OWASP guidance (Workers maximum)."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/account.ts#GET /api/email/verify",
+        "boundary": "src/account.ts#verifyEmail",
+        "subsystem": "src/account.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/index.ts"
+        ],
+        "reason": "Email confirmation on a plain GET; mail scanners can confirm an attacker-set address on the attacker's account."
+      },
+      {
+        "surface": "src/index.ts#POST /api/login (email as login name)",
+        "boundary": "src/index.ts#login username/email resolution",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/index.ts",
+          "src/signin.ts"
+        ],
+        "reason": "Username squatting as someone's email breaks their email+password login."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fsignin.ts%23POST%20%2Fauth%2Fcallback%2F%7Bprovider%7D%20form%20body::src%2Fsignin.ts%23oauthCallback%20request.formData::src%2Fsignin.ts::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Unbounded%20buffering%20and%20cardinality",
+    "canonical_refs": {
+      "surface": "src/signin.ts#POST /auth/callback/{provider} form body",
+      "boundary": "src/signin.ts#oauthCallback request.formData",
+      "subsystem": "src/signin.ts",
+      "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unbounded buffering and cardinality"
+    },
+    "surface": "POST /auth/callback/{provider} form body",
+    "boundary": "oauthCallback request.formData",
+    "subsystem": "src/signin.ts",
+    "attack_class": "Unbounded buffering and cardinality",
+    "starting_paths": [
+      "src/signin.ts",
+      "src/index.ts",
+      "src/security.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Unbounded buffering and cardinality",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+      "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 3,
+    "status": "candidate",
+    "agent_id": "hunter-w3-resource",
+    "reviewed_paths": [
+      "src/http.ts",
+      "src/index.ts",
+      "src/signin.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-w3-resource",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "src/index.ts",
+          "src/http.ts"
+        ],
+        "invariant": "The unauthenticated POST /auth/callback/{provider} body is size- and field-count-bounded before it is buffered and parsed",
+        "method": "source",
+        "result": "oauthCallback calls await request.formData() first (signin.ts:440), before any Content-Type, Content-Length, rate-limit or state check. Only 4 fields are read and each is sliced to 4000 chars after the full parse (signin.ts:442-445). The route is a worker page outside /api (index.ts:392-394), so checkOrigin and readJson's content-type gate do not apply, and the route has no rate limit (oauthStart has limitLogin; the callback has none). The request reaches the sink for both providers and whether or not that provider is configured. Multipart file parts and any number of fields are buffered. The only bound is Cloudflare's platform request-body limit for the plan, which is outside source. This is a separate code path from readJson, so a readJson size cap would not fix it.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-w3-resource",
+        "reviewed_paths": [
+          "src/signin.ts"
+        ],
+        "invariant": "The GET callback branch and the redirect it builds stay bounded",
+        "method": "source",
+        "result": "The GET branch does one DELETE ... RETURNING per request. The 303 Location is built from at most 4 values of 4000 chars each, so its size is bounded and only the requester's own response is affected. Not a finding.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "src/signin.ts:oauthCallback:unbounded-formdata-body"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-w3-resource",
+    "_critic_reason": "final-clean critic after wave 2",
+    "_hardening": [
+      "RL_EMAIL uses one key per IP (email:<IP>) at 20/min, shared by email/start, email/verify, password/forgot, password/reset and account/email. A whole school class behind one NAT address (the reason RL_LOGIN_IP is 120) can therefore complete only about 10 email-code sign-ins per minute. One pupil sending 20 requests a minute can block email-code sign-in and password resets for everyone on the school network until they stop. Password and Google/Apple sign-in still work. Consider a higher per-IP limit plus a per-mailbox key for email/start and email/verify.",
+      "cspReport reuses the RL_EMAIL binding but with a distinct csp:<IP> key, so CSP reports do not use up the email allowance. No change needed, but a dedicated binding would make the separation explicit.",
+      "oauthCallback's 303 Location can carry 4 values of up to 4000 characters, percent-encoded (up to about 36 KB each for multibyte input). This only affects the requester's own response, but capping user at about 1 KB and code/state at about 512 bytes would keep headers small."
+    ],
+    "_uncovered": [
+      {
+        "surface": "POST /api/auth/complete-signup (account creation after an emailed code or Google/Apple handoff)",
+        "boundary": "src/signin.ts#completeSignup limitSignup without checkTurnstile",
+        "subsystem": "src/signin.ts",
+        "attack_class": "Bot-control parity: automated account creation that skips Turnstile",
+        "starting_paths": [
+          "src/signin.ts",
+          "src/account.ts",
+          "src/index.ts",
+          "src/security.ts"
+        ],
+        "reason": "POST /api/register and /api/register/student require Turnstile, but the passwordless sign-up path creates teacher and own-account student accounts with only a per-IP limit. Whether this is an intended gap, and what bulk throwaway accounts enable (teacher accounts, join-code guessing budget, setEmail sends), needs its own unit. Accounts are only touched here as an enabler of the setEmail email variant."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fsignin.ts%23resolve%20email%20proof%20to%20account::src%2Fsignin.ts%23accountsForEmail::src%2Fsignin.ts::WEB-PROTOCOL-AND-AUTH.md%23Account%20linking%20and%20identity%20collision",
+    "canonical_refs": {
+      "surface": "src/signin.ts#resolve email proof to account",
+      "boundary": "src/signin.ts#accountsForEmail",
+      "subsystem": "src/signin.ts",
+      "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision"
+    },
+    "surface": "resolve email proof to account",
+    "boundary": "accountsForEmail",
+    "subsystem": "src/signin.ts",
+    "attack_class": "Account linking and identity collision",
+    "starting_paths": [
+      "src/signin.ts",
+      "src/teacher.ts",
+      "src/index.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+      "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+      "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+      "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "candidate",
+    "agent_id": "hunter-auth",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/index.ts",
+      "src/signin.ts",
+      "src/teacher.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "src/teacher.ts",
+          "src/index.ts"
+        ],
+        "invariant": "Email proofs resolve only to accounts whose ownership of the address was proven",
+        "method": "source",
+        "result": "accountsForEmail also matches teacher-made students with unconfirmed teacher-typed emails; open teacher sign-up lets anyone pre-claim an address; resolve signs in and links IdP.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-auth",
+        "reviewed_paths": [
+          "src/signin.ts",
+          "src/account.ts"
+        ],
+        "invariant": "Choose-account and complete-signup reach only accounts covered by the proof",
+        "method": "source",
+        "result": "chooseAccount rechecks membership; completeSignup consumes handoff atomically.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [
+      "gcse-greek/teacher-given-email-account-prehijack"
+    ],
+    "unresolved": [],
+    "_planned_owner": "hunter-auth",
+    "_hardening": [
+      "verifyToken treats missing exp as unexpired and has no aud/iss.",
+      "Logout, own email change, unlink and admin setUserEmail do not bump token_version.",
+      "Link callback does not recheck the current session.",
+      "Session cookie lacks __Host- prefix; readCookie takes first match.",
+      "Email sign-in links and handoff tokens not bound to the requesting browser (magic-link login CSRF).",
+      "Email-code guessing ~25/hour per address; consider a daily cap.",
+      "resetPassword does not invalidate other outstanding reset tokens.",
+      "Body-less mutation routes rely on SameSite + Origin (missing Origin passes).",
+      "PBKDF2 100k is below current OWASP guidance (Workers maximum)."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/account.ts#GET /api/email/verify",
+        "boundary": "src/account.ts#verifyEmail",
+        "subsystem": "src/account.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/account.ts",
+          "src/signin.ts",
+          "src/index.ts"
+        ],
+        "reason": "Email confirmation on a plain GET; mail scanners can confirm an attacker-set address on the attacker's account."
+      },
+      {
+        "surface": "src/index.ts#POST /api/login (email as login name)",
+        "boundary": "src/index.ts#login username/email resolution",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Account linking and identity collision",
+        "starting_paths": [
+          "src/index.ts",
+          "src/signin.ts"
+        ],
+        "reason": "Username squatting as someone's email breaks their email+password login."
+      }
+    ]
+  },
+  {
+    "coverage_id": "src%2Fteacher.ts%23%2Fapi%2Fteacher%2F%2A::src%2Fteacher.ts%23ownClass::src%2Fteacher.ts::ATTACK-CLASSES.md%23Access%20control",
+    "canonical_refs": {
+      "surface": "src/teacher.ts#/api/teacher/*",
+      "boundary": "src/teacher.ts#ownClass",
+      "subsystem": "src/teacher.ts",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "/api/teacher/*",
+    "boundary": "ownClass",
+    "subsystem": "src/teacher.ts",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "src/teacher.ts",
+      "src/data.ts",
+      "src/http.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Policy and query disagreement",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+      "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "covered",
+    "agent_id": "hunter-authz",
+    "reviewed_paths": [
+      "src/account.ts",
+      "src/admin.ts",
+      "src/data.ts",
+      "src/http.ts",
+      "src/pages.ts",
+      "src/teacher.ts"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/teacher.ts",
+          "src/http.ts"
+        ],
+        "invariant": "Every teacher route requires a teacher and binds selectors to teacher.id",
+        "method": "source",
+        "result": "All 21 routes call requireTeacher; ownClass/ownStudent; mutations repeat AND teacher_id = ?.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/teacher.ts",
+          "src/data.ts",
+          "src/pages.ts",
+          "src/admin.ts"
+        ],
+        "invariant": "A teacher's words never reach other teachers/public and cannot be edited by others",
+        "method": "source",
+        "result": "ownWord via vocab bound to teacher; UPDATE adds teacher_id; public/admin filter teacher_id IS NULL.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-authz",
+        "reviewed_paths": [
+          "src/teacher.ts",
+          "src/account.ts"
+        ],
+        "invariant": "Own-account students' self-managed fields cannot be changed by their teacher",
+        "method": "source",
+        "result": "403 on name/username/email/password changes; SQL carries own_account = 0; remove only unlinks.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "_planned_owner": "hunter-authz",
+    "_hardening": [
+      "src/log.ts EMAIL regex vs EMAIL_RE mismatch on quotes/angle brackets in local part.",
+      "src/security.ts cspReport logs line-number unvalidated; coerce to integer.",
+      "checkUsernames allows 200 names but D1 caps 100 bound params (functional).",
+      "listUsers LIKE without escaping % and _ (admin-only).",
+      "Join screen could state that the teacher sees history from before joining."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/admin.ts#DELETE /api/admin/lists/:id",
+        "boundary": "src/admin.ts#deleteList",
+        "subsystem": "src/admin.ts",
+        "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Retention and queued-work overrun",
+        "starting_paths": [
+          "src/admin.ts",
+          "migrations/0006_admin_and_word_lists.sql",
+          "migrations/0009_independent_students.sql",
+          "src/http.ts"
+        ],
+        "reason": "deleteList ignores users.list_id (no ON DELETE action) and list_words cascades; separate lifecycle boundary."
+      }
+    ]
+  },
+  {
+    "coverage_id": "wrangler.jsonc%23vars%20and%20Worker%20secrets::src%2Fsecurity.ts%23isLocal::wrangler.jsonc::CLOUD-AND-DEPLOYMENT.md%23Security-control%20precedence%20drift",
+    "canonical_refs": {
+      "surface": "wrangler.jsonc#vars and Worker secrets",
+      "boundary": "src/security.ts#isLocal",
+      "subsystem": "wrangler.jsonc",
+      "attack_class": "CLOUD-AND-DEPLOYMENT.md#Security-control precedence drift"
+    },
+    "surface": "vars and Worker secrets",
+    "boundary": "isLocal",
+    "subsystem": "wrangler.jsonc",
+    "attack_class": "Security-control precedence drift",
+    "starting_paths": [
+      "wrangler.jsonc",
+      "src/http.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "src/index.ts"
+    ],
+    "ordinary_attack_class_block": null,
+    "selected_companion_blocks": [
+      "CLOUD-AND-DEPLOYMENT.md#Core discipline",
+      "CLOUD-AND-DEPLOYMENT.md#Security-control precedence drift",
+      "CLOUD-AND-DEPLOYMENT.md#Secret exposure across workload boundaries",
+      "CLOUD-AND-DEPLOYMENT.md#Universal moves",
+      "CLOUD-AND-DEPLOYMENT.md#Validation rules"
+    ],
+    "excluded_blocks": [
+      {
+        "block": "AI-AND-LLM.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no model, prompt or tool-calling code"
+      },
+      {
+        "block": "MEMORY-SAFETY-AND-BINARY.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): TypeScript on a managed runtime, no native code"
+      },
+      {
+        "block": "DESKTOP-MOBILE-AND-LOCAL-IPC.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no native app, deep link or local IPC"
+      },
+      {
+        "block": "PROTOCOLS-RPC-AND-MESSAGING.md#Core discipline",
+        "reason": "no such surface in source (Phase 1 recon): no RPC, queues, brokers or webhooks"
+      }
+    ],
+    "prior_status": "none",
+    "attempts": [],
+    "wave": 1,
+    "status": "blocked",
+    "agent_id": "hunter-resource",
+    "reviewed_paths": [
+      ".github/workflows/deploy.yml",
+      "docs/DEVELOPMENT.md",
+      "src/http.ts",
+      "src/index.ts",
+      "src/log.ts",
+      "src/security.ts",
+      "src/signin.ts",
+      "wrangler.jsonc"
+    ],
+    "local_checks": [
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "wrangler.jsonc",
+          ".github/workflows/deploy.yml",
+          "docs/DEVELOPMENT.md"
+        ],
+        "invariant": "No maintained deployment path sets LOCAL_DEV, MOCK_OIDC or ADMIN_CODE in production",
+        "method": "source",
+        "result": "Single environment; only var TURNSTILE_SITE_KEY; CI writes dev flags only to the local test server's .dev.vars; deploy job does not upload it.",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/security.ts",
+          "src/http.ts",
+          "src/signin.ts",
+          "src/index.ts"
+        ],
+        "invariant": "Dev-only gates cannot be switched on by request-controlled input in production",
+        "method": "source",
+        "result": "Security-relevant bypasses gated on env.LOCAL_DEV, never hostname; ADMIN_CODE not gated on LOCAL_DEV (depends on secret absence).",
+        "artifact": null
+      },
+      {
+        "agent_id": "hunter-resource",
+        "reviewed_paths": [
+          "src/log.ts",
+          "src/security.ts"
+        ],
+        "invariant": "Worker secrets do not reach logs or responses",
+        "method": "source",
+        "result": "No path echoes JWT_SECRET, Apple/Google secrets or ADMIN_CODE into responses or logs.",
+        "artifact": null
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Owner must confirm LOCAL_DEV, MOCK_OIDC and ADMIN_CODE are not set in production and TURNSTILE_SECRET is set (Turnstile fails open without it)."
+    ],
+    "_planned_owner": "hunter-resource",
+    "_hardening": [
+      "src/xlsx.ts inflate has no output cap; stream through a byte counter.",
+      "src/xlsx.ts colIndex accepts unbounded column letters; reject above 16384.",
+      "src/admin.ts download reads arrayBuffer before checking MAX_FILE; check Content-Length and cap streamed bytes.",
+      "src/admin.ts checkOcr follows any absolute .xlsx href; restrict to ocr.org.uk.",
+      "src/index.ts ADMIN_CODE honoured whenever set; gate on LOCAL_DEV.",
+      "Rate limiters and Turnstile fail open silently when binding/secret missing; warn.",
+      "OAuth start uses RL_LOGIN_USER 10/min per IP, below a class signing in at once; use a separate larger per-IP binding.",
+      "Username and confirmed email are separate per-username buckets for one account; also key on resolved account id."
+    ],
+    "_uncovered": [
+      {
+        "surface": "src/index.ts#POST /api/login",
+        "boundary": "src/index.ts#login verifyPassword short-circuit",
+        "subsystem": "src/index.ts",
+        "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Password reset and broader recovery",
+        "starting_paths": [
+          "src/index.ts",
+          "src/auth.ts"
+        ],
+        "reason": "Timing difference reveals whether a username/confirmed email exists (enumeration); unowned."
+      }
+    ]
+  }
+]

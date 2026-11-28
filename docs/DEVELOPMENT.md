@@ -146,8 +146,8 @@ add further admins from the Accounts page. `ADMIN_CODE` in `.dev.vars` lets test
 locally; never set it in production.
 
 A demo student with ~3 weeks of synthetic practice can be (re)created in a teacher's class with
-`DEMO_TEACHER=eleni DEMO_CLASS="Demo class" node scripts/seed_demo.mjs > demo.sql && npx wrangler d1 execute greek-vocab --remote --file demo.sql`
-(username `demo.student`; see the script header for options).
+`DEMO_TEACHER=eleni DEMO_CLASS="Demo class" node scripts/seed_demo.mjs > demo.sql && npx wrangler d1 execute greek-vocab --local --file demo.sql`
+(username `demo.student`, with a random password printed when the script runs; see the script header for options).
 
 ## Layout
 
@@ -210,9 +210,12 @@ automatically (no goals to set up).
 
 - **A username and password**, as before. Existing passwords are never cleared or forced to change.
 - **An emailed code** (6 digits, plus a link with the same effect): `POST /api/auth/email/start`, then
-  `/api/auth/email/verify` with the code or the link token. Codes last 15 minutes, work once, allow 5 wrong guesses, and
-  only their hashes are stored; at most 5 per address per hour. The link opens `/app#/email-link/<token>`, which needs
-  a click, so mail scanners that open links can't use it up.
+  `/api/auth/email/verify` with the code or the link token. Codes last 15 minutes, work once, allow 5 wrong guesses
+  (each guess uses up a try before the code is compared, in one statement, so guesses sent together can't get more),
+  and only their hashes are stored. At most 5 codes an hour go to one inbox, counted per mailbox (`login_codes.mailbox`:
+  lower case, no `+tag`, no dots for Gmail) in the same statement that adds the code. The link opens
+  `/app#/email-link/<token>`, which shows the address it signs in as and needs a click, so mail scanners that open
+  links can't use it up.
 - **Google or Apple** (`/auth/start/<provider>` → `/auth/callback/<provider>`): authorization code flow with state
   tied to the browser by a cookie, a nonce, and PKCE for Google. Apple posts its answer, which the Worker turns into a
   GET on this site so the `SameSite=Lax` cookies come with it. Only the provider's account ID and email are kept
@@ -221,9 +224,19 @@ automatically (no goals to set up).
 **Which account an email signs in to:** one whose owner confirmed that address, or a student made by their teacher
 whose teacher gave them that address (`users.email`, set when adding students or on the student's page). An address
 someone typed but never confirmed never matches, so nobody can sign up with another person's email and wait for them.
-When several accounts share an address (a parent's, for two children) the person picks one. Google/Apple also link
-themselves to that account the first time; anyone can link or remove them on the account page (removing needs another
-way in). A teacher changing a student's email removes linked Google/Apple accounts and signs the student out.
+A teacher-given address doesn't sign straight in the first time: the person sees the account, with its teacher and
+class, and chooses it, or makes their own account instead (`/api/auth/choose-new`), because anyone can sign up as a
+teacher and type any address. After that the address is confirmed and signs straight in. When several accounts share
+an address (a parent's, for two children) the person picks one. Google/Apple also link themselves to that account the
+first time. On the account page people can link or remove them (removing needs another way in). A teacher or an admin
+changing a teacher-made student's email removes linked Google/Apple accounts and signs the student out.
+
+**Changes that need a recent sign-in** (15 minutes): adding, changing or removing the email, connecting or removing
+Google/Apple, setting a first password and deleting an account. With a password, typing it again counts
+(`POST /api/account/reauth` issues a fresh session); without one, the person signs out and back in.
+
+**Confirming an email** (`/app#/email/confirm/<token>`, from the email) needs a button press, which posts the token
+to `/api/email/verify`. Links in older emails (`GET /api/email/verify?token=…`) only forward to that page.
 
 **New people** prove an email (code, Google or Apple), then `/app#/complete-signup/<token>` asks teacher or student
 (13+, word list) and their name. These accounts have no password (`password_hash = ''`, which never matches); they can
@@ -243,7 +256,8 @@ the email-code answer includes the code, for the tests; that never happens on Cl
 
 ## Security
 
-`src/security.ts`, wired in by `src/index.ts`. Reviewed 28 November 2026.
+`src/security.ts`, wired in by `src/index.ts`. Audited on 28 November 2026 with Cloudflare's security-audit skill:
+see [security-audit/2026-11-28/](../security-audit/2026-11-28/README.md).
 
 - **HTTPS only.** Cloudflare's *Always Use HTTPS* and a TLS 1.2 minimum are on for the zone, and the Worker also
   redirects any plain-http request (301 for page loads, 308 otherwise) and always sets `Secure` on the session cookie.
@@ -252,9 +266,16 @@ the email-code answer includes the code, for the tests; that never happens on Cl
   on https only for a while). Pages also get a full Content-Security-Policy in **report-only** mode: browsers post
   what it would block to `/p/csp`, which logs it as `csp-report` in Workers Logs. The inline scripts on `/`, `/404`,
   `/privacy` and the `/vocabulary` pages are the known reports; move them into files before enforcing it.
-- **Rate limits** (Workers Rate Limiting, `ratelimits` in `wrangler.jsonc`): sign-in per username (10 a minute) and
-  per IP address (120 a minute, so a school class on one address is fine), sign-ups per IP (20 a minute), and
-  emails and one-time links per IP (20 a minute). Each account can also send at most 5 confirmation emails an hour.
+- **Rate limits** (Workers Rate Limiting, `ratelimits` in `wrangler.jsonc`): sign-in per account tried (10 a minute;
+  passwords and emailed codes have separate key prefixes, so a typed username can't spend another kind's allowance)
+  and per IP address (120 a minute, so a school class on one address is fine, and also used for starting Google/Apple
+  sign-in and checking codes), sign-ups per IP (20 a minute), and emails per IP (20 a minute). At most 5 confirmation
+  emails an hour per account and per address, at most 5 sign-in codes an hour per inbox, and at most 2,000 emails a
+  day for the whole site (`app_state` key `emails-sent`), so nobody can use the site to send mail by the thousand.
+  Wrong class join codes: 10 an hour per student, counted atomically (`bumpCounter`).
+- **Request sizes:** JSON bodies up to 64 KB (256 KB for a pasted class list, about 7 MB for an admin's spreadsheet
+  upload), the Apple sign-in form up to 16 KB, CSP reports 16 KB and analytics events 4 KB. Larger requests get a 413
+  before they are read into memory (`readBodyText`).
 - **Turnstile** on teacher and student sign-up (widget "GCSE Greek sign-up"; `TURNSTILE_SITE_KEY` in `wrangler.jsonc`,
   `TURNSTILE_SECRET` as a Worker secret). It is off unless both are set, so local development and the tests run without it.
 - **Requests that change something** must send `Content-Type: application/json` exactly, and if a browser sends an

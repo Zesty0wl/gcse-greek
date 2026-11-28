@@ -1,0 +1,41 @@
+{
+  "run_id": "gcse-greek-run-1-2026-11-28",
+  "repo": "Zesty0wl/gcse-greek",
+  "source_ref": "ec8f57fd307d2d234c0f6b2dfe04f1804bd719ab",
+  "worktree_dirty": false,
+  "profile": "standard",
+  "scope_paths": [
+    "."
+  ],
+  "budget": 64,
+  "budget_note": "Budget set by parent (no user-set budget): 3 pre-pass + 4 recon + 5 hunters + critics + 2 verifiers per candidate (standard profile).",
+  "agents_spent": 53,
+  "agents_breakdown": {
+    "pre_pass": 3,
+    "reconnaissance": 4,
+    "hunters": 9,
+    "coverage_critics": 5,
+    "candidate_verifiers": 17,
+    "record_verifiers": 15
+  },
+  "execution_policy": "sandboxed-source-and-local-only",
+  "sandbox_capability": {
+    "available": false,
+    "blocker": "No container runtime on this host (docker/podman/colima absent) and macOS rejects OS-enforced memory limits (RLIMIT_AS / ulimit -v return EINVAL). The skill requires CPU, memory, process, file-size, disk and wall-clock limits before running target-controlled code, so no target code is executed during this audit; source review only."
+  },
+  "companion_files": [
+    "WEB-PROTOCOL-AND-AUTH.md",
+    "DATA-ISOLATION-AND-LIFECYCLE.md",
+    "CLIENT-SIDE.md",
+    "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+    "CLOUD-AND-DEPLOYMENT.md",
+    "SUPPLY-CHAIN-AND-RELEASE.md"
+  ],
+  "prior_runs": [],
+  "critics": "Post-wave critics after waves 1, 2 and 3; final-clean critic after wave 2 added 2 units (wave 3); a second, distinct final-clean critic after wave 3 returned stop:true with no missing units.",
+  "phase5": "14 needs_validation records each re-checked by a fresh verifier: 9 verified; 4 non-material replacements applied (line numbers, a blocker correction, a safer owner plan, a sharper validation criterion); 1 material replacement (lockfile -> rejected after the parent's owner check that all 114 locked hashes match registry.npmjs.org) verified by a second fresh verifier before it was applied.",
+  "ordering_note": "Phase 3 validation of the 15 wave-1/2 candidates was started in parallel with hunter wave 3 and its critics (wall-clock only; each verifier is fresh and independent, and any wave-3 candidates get their own verifiers).",
+  "run_status": "complete",
+  "completed_at": "2026-11-28",
+  "method": "https://github.com/cloudflare/security-audit-skill"
+}

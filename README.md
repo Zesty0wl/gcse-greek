@@ -50,6 +50,9 @@ Because the code is open, you can check any of this for yourself. Good places to
 - [`test/privacy.test.js`](test/privacy.test.js): tests that try to reach another teacher’s data
 - [`migrations/`](migrations): the complete database structure
 
+The code was audited on 28 November 2026 with Cloudflare's open-source security-audit method. What we checked, what we
+found and what we fixed is in [security-audit/2026-11-28](security-audit/2026-11-28/README.md).
+
 Found a security problem? Please report it privately: see [SECURITY.md](SECURITY.md).
 
 ## How it’s built

@@ -2,7 +2,10 @@
 // teacher can see what the dashboard looks like before real students use it.
 //
 //   node scripts/seed_demo.mjs > demo.sql
-//   npx wrangler d1 execute greek-vocab --local --file demo.sql      (or --remote)
+//   npx wrangler d1 execute greek-vocab --local --file demo.sql
+//
+// The demo password is DEMO_PASSWORD, or a random one printed to stderr (never a fixed one: this
+// repository is public, so a fixed password would be everyone's).
 //
 // Re-running replaces the demo student's history. Env: DEMO_USERNAME,
 // DEMO_NAME, DEMO_PASSWORD, DEMO_SEED, DEMO_DAYS, and DEMO_TEACHER (the teacher's
@@ -14,7 +17,8 @@ import { isTypeable, senses as accepted } from "../src/answers.ts";
 
 const USERNAME = process.env.DEMO_USERNAME ?? "demo.student";
 const NAME = process.env.DEMO_NAME ?? "Demo Student";
-const PASSWORD = process.env.DEMO_PASSWORD ?? "greek2027";
+const PASSWORD = process.env.DEMO_PASSWORD ?? randomBytes(12).toString("base64url");
+if (!process.env.DEMO_PASSWORD) console.error(`Demo password for ${USERNAME}: ${PASSWORD}`);
 const DAYS = Number(process.env.DEMO_DAYS ?? 21);
 const TEACHER = process.env.DEMO_TEACHER ?? "eleni";
 const CLASS = process.env.DEMO_CLASS ?? "Demo class";
