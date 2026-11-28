@@ -38,6 +38,7 @@ person in the [privacy notice](https://gcsegreek.co.uk/privacy). In summary:
 | **Passwords** | Never stored: only a salted PBKDF2-SHA256 hash. Google, Apple and emailed codes are optional. |
 | **Who sees what** | Teachers see only their own classes. Students see only their own practice. Checked on every request and by automated tests. |
 | **Where** | Cloudflare (hosting, database in Western Europe, email). Google or Apple only if a person chooses to sign in with them. |
+| **Analytics** | Usage is counted with [Quick Web Analytics](https://github.com/Zesty0wl/quick-web-analytics), our own open-source, cookieless analytics on Cloudflare, purely to see how the site is used. No names, usernames or IP addresses are kept, and it isn't used for anything else. |
 | **No** | Adverts, tracking cookies, selling or sharing data, or profiling of children. |
 | **Contact** | [neil@bzwrd.co.uk](mailto:neil@bzwrd.co.uk), including for a data processing agreement or help with a DPIA. |
 

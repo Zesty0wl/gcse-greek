@@ -45,7 +45,8 @@
           choose, an email address. No dates of birth, addresses, photos or school names.</li>
         <li><b>Teachers see only their own students</b>, checked on every request and by automated tests on every change.</li>
         <li><b>No Google account needed.</b> Teachers can give students a username and password; signing in with Google or Apple is optional.</li>
-        <li><b>No adverts, no tracking cookies, no selling or sharing data</b>, and no profiling of children.</li>
+        <li><b>No adverts, no tracking cookies, no selling or sharing data</b>, and no profiling of children. Site usage is counted with
+          our own cookieless analytics (Quick Web Analytics), purely to see how the site is used.</li>
       </ul>
     </div>
 
@@ -154,7 +155,10 @@
         <tr><td><b>Cloudflare</b></td><td>Hosting, database, sending email, bot protection (Turnstile), security</td><td>Everything above, as our processor</td></tr>
         <tr><td><b>Google</b></td><td>“Continue with Google”, only if a person chooses it</td><td>Google confirms who the person is</td></tr>
         <tr><td><b>Apple</b></td><td>“Continue with Apple”, only if a person chooses it</td><td>Apple confirms who the person is</td></tr>
-        <tr><td><b>Quick Web Analytics</b> (our own, on Cloudflare)</td><td>Counting visits</td><td>None: no cookies, no names or usernames, and IP addresses are never stored</td></tr>
+        <tr><td><b>Quick Web Analytics</b> (our own, open source, on Cloudflare)</td><td>Usage tracking: counting visits and which pages and
+          features are used, purely to see how the site is used and improve it. Not used for any other purpose, and never shared.</td>
+          <td>None: no cookies, no names or usernames, pages counted by type (never which class or student), and IP addresses are never
+          stored</td></tr>
       </tbody>
     </table></div>
 
