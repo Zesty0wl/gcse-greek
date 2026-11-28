@@ -176,19 +176,26 @@ async function setUserPassword(request: Request, env: Env, id: number): Promise<
 
 /**
  * Set someone's email (or remove it). It's only used once its owner follows the confirmation link we send,
- * so an admin can't attach an address that isn't theirs to control.
+ * so an admin can't attach an address that isn't theirs to control. (A student made by their teacher can
+ * also sign in with it, as with an address their teacher gives them, after choosing the account the first time.)
+ * As when a teacher changes it: a new (or no) email on a student made by their teacher stops the Google/Apple
+ * accounts linked through the old one, and ends sessions started with it.
  */
 async function setUserEmail(request: Request, env: Env, id: number): Promise<Response> {
   await requireAdmin(request, env);
   const u = await account(env, id);
   const email = String((await readJson<{ email?: string }>(request)).email ?? "").trim();
-  if (!email) {
-    await env.DB.prepare("UPDATE users SET email = NULL, email_verified_at = NULL WHERE id = ?").bind(id).run();
-    return json({ ok: true });
+  if (email) {
+    if (!env.EMAIL) throw new HttpError(503, "Email isn’t available yet");
+    if (!EMAIL_RE.test(email)) throw new HttpError(400, "That email address doesn’t look right");
   }
-  if (!env.EMAIL) throw new HttpError(503, "Email isn’t available yet");
-  if (!EMAIL_RE.test(email)) throw new HttpError(400, "That email address doesn’t look right");
-  await env.DB.prepare("UPDATE users SET email = ?, email_verified_at = NULL WHERE id = ?").bind(email, id).run();
+  const teacherMade = "AND role = 'student' AND own_account = 0 AND teacher_id IS NOT NULL";
+  await batchWithRetry(env.DB, [
+    env.DB.prepare("UPDATE users SET email = ?, email_verified_at = NULL WHERE id = ?").bind(email || null, id),
+    env.DB.prepare(`UPDATE users SET token_version = token_version + 1 WHERE id = ? ${teacherMade}`).bind(id),
+    env.DB.prepare(`DELETE FROM user_identities WHERE user_id = ? AND EXISTS (SELECT 1 FROM users WHERE id = ? ${teacherMade})`).bind(id, id),
+  ]);
+  if (!email) return json({ ok: true });
   await sendVerification(env, u, email);
   return json({ ok: true, sent: true });
 }
@@ -225,7 +232,13 @@ async function deleteUser(request: Request, env: Env, id: number): Promise<Respo
   const { confirm } = await readJson<{ confirm?: string }>(request);
   if ((confirm ?? "").trim().toLowerCase() !== u.username.toLowerCase()) throw new HttpError(400, "Type the username to confirm");
   // Students who made their own account keep it (and their history); they just lose their teacher.
+  // The teacher's own words go with them, so first remove those students' answers to those words
+  // (otherwise the words can't be deleted, and nor can the account).
+  const ownWords = "SELECT id FROM words WHERE teacher_id = ?";
   await batchWithRetry(env.DB, [
+    env.DB.prepare(`UPDATE round_questions SET chosen_word_id = NULL WHERE chosen_word_id IN (${ownWords})`).bind(id),
+    env.DB.prepare(`DELETE FROM round_questions WHERE word_id IN (${ownWords})`).bind(id),
+    env.DB.prepare(`DELETE FROM word_stats WHERE word_id IN (${ownWords})`).bind(id),
     env.DB.prepare("UPDATE users SET teacher_id = NULL, class_id = NULL WHERE teacher_id = ? AND own_account = 1").bind(id),
     env.DB.prepare("DELETE FROM users WHERE teacher_id = ?").bind(id),
     env.DB.prepare("DELETE FROM users WHERE id = ?").bind(id),
@@ -289,7 +302,8 @@ async function download(url: string): Promise<Uint8Array> {
 /** Import a spreadsheet (from a link or an upload) as a draft list for review. Nothing is published yet. */
 async function importList(request: Request, env: Env): Promise<Response> {
   const admin = await requireAdmin(request, env);
-  const body = await readJson<{ url?: string; file?: string }>(request);
+  // An uploaded spreadsheet arrives base64-encoded: a third bigger than the file.
+  const body = await readJson<{ url?: string; file?: string }>(request, Math.ceil(MAX_FILE / 3) * 4 + 4096);
   let bytes: Uint8Array;
   if (body.file) {
     const raw = atob(body.file);

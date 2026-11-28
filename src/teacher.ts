@@ -344,7 +344,8 @@ async function checkUsernames(request: Request, env: Env): Promise<Response> {
 async function addStudents(request: Request, env: Env, classId: number): Promise<Response> {
   const teacher = await requireTeacher(request, env);
   await ownClass(env, teacher, classId);
-  const body = await readJson<{ students?: { displayName?: string; username?: string; password?: string; email?: string }[] }>(request);
+  // A pasted class list can be a few hundred rows.
+  const body = await readJson<{ students?: { displayName?: string; username?: string; password?: string; email?: string }[] }>(request, 256 * 1024);
   const list = body.students;
   if (!Array.isArray(list) || !list.length) throw new HttpError(400, "Add at least one student");
   if (list.length > MAX_NEW_STUDENTS) throw new HttpError(400, `Add up to ${MAX_NEW_STUDENTS} students at a time`);

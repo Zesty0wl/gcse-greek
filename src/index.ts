@@ -9,6 +9,7 @@ import {
   isSecure,
   json,
   listContext,
+  readBodyText,
   readJson,
   requireUser,
   verifySession,
@@ -83,7 +84,7 @@ async function register(request: Request, env: Env): Promise<Response> {
 async function login(request: Request, env: Env): Promise<Response> {
   const body = await readJson<{ username?: string; password?: string }>(request);
   const login = (body.username ?? "").trim();
-  await limitLogin(request, env, login);
+  await limitLogin(request, env, "password", login);
   // A username, or an email its owner has confirmed. An email can belong to more than one account
   // (a parent's, for two children): then the username is needed.
   const { results } = await env.DB.prepare(
@@ -93,10 +94,20 @@ async function login(request: Request, env: Env): Promise<Response> {
   )
     .bind(login)
     .all<{ id: number; username: string; displayName: string; role: string; isAdmin: number; ownAccount: number; classId: number | null; emailConfirmed: number; tokenVersion: number; password_hash: string; password_salt: string }>();
+  const password = body.password ?? "";
   const byUsername = results.find((u) => u.username.toLowerCase() === login.toLowerCase());
-  if (!byUsername && results.length > 1) throw new HttpError(409, "That email is used by more than one account — sign in with your username");
-  const user = byUsername ?? results[0];
-  if (!user || !(await verifyPassword(body.password ?? "", user.password_hash, user.password_salt))) {
+  const byEmail = results.filter((u) => u !== byUsername);
+  if (!byUsername && byEmail.length > 1) throw new HttpError(409, "That email is used by more than one account — sign in with your username");
+  // Usernames may look like emails, and anyone can pick one, so a username that happens to be someone
+  // else's email must not lock that person out: if its password doesn't match, try the account whose
+  // owner confirmed that email.
+  let user = null;
+  for (const candidate of [byUsername, byEmail.length === 1 ? byEmail[0] : undefined]) {
+    if (candidate && (await verifyPassword(password, candidate.password_hash, candidate.password_salt))) { user = candidate; break; }
+  }
+  if (!user) {
+    // Take as long as a real check, so the answer's timing doesn't say whether the account exists.
+    if (!byUsername && !byEmail.length) await hashPassword(password);
     throw new HttpError(401, "Wrong username, email or password");
   }
   const token = await signToken(user.id, user.displayName, user.tokenVersion, env.JWT_SECRET);
@@ -296,9 +307,12 @@ async function analyticsScript(): Promise<Response> {
 }
 
 async function analyticsEvent(request: Request): Promise<Response> {
+  // A page-view event is a few hundred bytes.
+  const body = await readBodyText(request, 4 * 1024).catch(() => null);
+  if (body === null) return new Response(null, { status: 413 });
   const res = await fetch(`${QWA}/e`, {
     method: "POST",
-    body: await request.text(),
+    body,
     headers: {
       "Content-Type": "text/plain",
       "User-Agent": request.headers.get("User-Agent") ?? "",

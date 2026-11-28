@@ -115,9 +115,15 @@ test("a teacher can give a student a school email instead of a password", { skip
   assert.equal(r.status, 201, JSON.stringify(r.data));
   const id = r.data.students[0].id;
   assert.equal((await t(`/teacher/classes/${cls.id}/students`, { method: "POST", body: { students: [{ displayName: "No way in", username: uname() }] } })).status, 422, "a password or an email");
-  // The student signs in with a code sent to that address, straight into their teacher's class.
+  // The student signs in with a code sent to that address. The first time, they confirm the account is
+  // theirs (it shows whose class it's in); then they're in their teacher's class.
   const s = client();
-  assert.equal((await withCode(s, address)).status, "signed_in");
+  const first = await withCode(s, address);
+  assert.equal(first.status, "choose_account");
+  const h = (await s("/auth/handoff", { method: "POST", body: { token: first.token } })).data;
+  assert.deepEqual(h.accounts.map((a) => a.id), [id]);
+  assert.equal((await s("/auth/choose", { method: "POST", body: { token: first.token, userId: id } })).status, 200);
+  assert.equal((await withCode(client(), address)).status, "signed_in", "after that, straight in");
   const me = (await s("/me")).data.user;
   assert.equal(me.id, id);
   assert.equal(me.inClass, true);

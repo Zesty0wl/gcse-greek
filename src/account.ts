@@ -9,6 +9,7 @@ import {
   MIN_PASSWORD,
   USERNAME,
   USERNAME_RULE,
+  bumpCounter,
   isSecure,
   json,
   readJson,
@@ -17,22 +18,33 @@ import {
   type User,
 } from "./http";
 import { logError } from "./log";
-import { checkTurnstile, limitEmail, limitSignup } from "./security";
+import { checkTurnstile, limitEmail, limitLogin, limitSignup } from "./security";
 import { signInMethods } from "./signin";
 
 /** Changes that need a recent sign-in when there's no password to ask for (seconds). */
 const RECENT_SIGN_IN = 15 * 60;
-const signedInRecently = (u: User) => Date.now() / 1000 - u.signedInAt < RECENT_SIGN_IN;
+export const signedInRecently = (u: User) => Date.now() / 1000 - u.signedInAt < RECENT_SIGN_IN;
+
+/**
+ * Adding, changing or removing a way to sign in needs a recent sign-in (or the password typed again,
+ * see reauth), so someone using a computer left signed in can't give themselves a lasting way in.
+ */
+export function requireRecentSignIn(u: User) {
+  if (!signedInRecently(u)) throw new HttpError(403, "For your security, please confirm it’s you first", { reauth: true });
+}
 
 export const SITE = "https://gcsegreek.co.uk";
 const FROM = { email: "hello@gcsegreek.co.uk", name: "GCSE Greek" };
 const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
+/** Every email the site sends in a day, all kinds together (normally a handful). */
+const MAX_EMAILS_PER_DAY = 2_000;
 export const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 /** Join codes: no 0/O, 1/I/L, so they're easy to read off a board. */
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 /** Failed join attempts allowed per student per hour (codes are 31^6 ≈ 900 million). */
 const MAX_JOIN_FAILS = 10;
-/** Confirmation emails per account per hour (each "send the link again" press sends one). */
+/** Confirmation emails per account per hour (each "send the link again" press sends one), and to one address. */
 const MAX_VERIFY_EMAILS = 5;
 
 export const emailEnabled = (env: Env) => Boolean(env.EMAIL);
@@ -67,6 +79,12 @@ export async function sendEmail(env: Env, to: string, subject: string, lines: st
     <p style="margin:24px 0"><a href="${link.url}" style="background:#1c5cab;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600">${link.label}</a></p>
     <p style="color:#6f6e69;font-size:13px;margin:0">If the button doesn’t work, copy this link into your browser:<br>${link.url}</p>
   </div>`;
+  // A ceiling on everything the site sends in a day, so nobody can use it to send mail by the
+  // thousand (which would also stop real sign-in and reset emails arriving).
+  if ((await bumpCounter(env, "emails-sent", DAY)) > MAX_EMAILS_PER_DAY) {
+    logError("email", new Error("daily email limit reached"));
+    throw new HttpError(503, "We can’t send email just now — please try again tomorrow, or sign in another way");
+  }
   try {
     await env.EMAIL.send({ to, from: FROM, subject, text, html } as unknown as EmailMessageBuilder);
   } catch (err) {
@@ -92,19 +110,38 @@ async function checkVerifyAllowance(env: Env, userId: number) {
   if ((row?.n ?? 0) >= MAX_VERIFY_EMAILS) throw new HttpError(429, "We’ve sent several emails already — please wait an hour and try again");
 }
 
+/** The same limit per address, so many accounts can't between them flood one person's inbox. */
+async function checkAddressAllowance(env: Env, email: string) {
+  const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM email_tokens WHERE email = ? COLLATE NOCASE AND purpose = 'verify' AND created_at > ?")
+    .bind(email, new Date(Date.now() - HOUR).toISOString())
+    .first<{ n: number }>();
+  if ((row?.n ?? 0) >= MAX_VERIFY_EMAILS) throw new HttpError(429, "We’ve sent several emails to that address already — please wait an hour and try again");
+}
+
 export async function sendVerification(env: Env, user: { id: number; displayName: string }, email: string) {
   await checkVerifyAllowance(env, user.id);
+  await checkAddressAllowance(env, email);
   const token = await emailToken(env, user.id, "verify", email, 72);
   await sendEmail(env, email, "Confirm your email for GCSE Greek", [
     `Hello ${user.displayName},`,
     "Please confirm this email address so it can be used to reset your GCSE Greek password if you ever forget it.",
     "If you didn’t ask for this, you can ignore this email.",
-  ], { url: `${SITE}/api/email/verify?token=${token}`, label: "Confirm my email" });
+  ], { url: `${SITE}/app#/email/confirm/${token}`, label: "Confirm my email" });
+  return token;
 }
 
-/** Link from the verification email: mark the address as confirmed, then go to the account page. */
+/**
+ * Links in older confirmation emails pointed here. Opening a link must not confirm anything by itself
+ * (mail scanners open links too), so this only passes the token on to the page with the button.
+ */
+function verifyEmailLink(request: Request): Response {
+  const token = (new URL(request.url).searchParams.get("token") ?? "").replace(/[^0-9a-f]/gi, "");
+  return new Response(null, { status: 302, headers: { Location: `/app#/email/confirm/${token}`, "Cache-Control": "no-store" } });
+}
+
+/** The "Confirm my email" button on the page the email links to: mark the address as confirmed. */
 async function verifyEmail(request: Request, env: Env): Promise<Response> {
-  const token = new URL(request.url).searchParams.get("token") ?? "";
+  const token = String((await readJson<{ token?: string }>(request)).token ?? "");
   const row = await env.DB.prepare(
     "SELECT user_id AS userId, email FROM email_tokens WHERE token_hash = ? AND purpose = 'verify' AND used_at IS NULL AND expires_at > ?",
   )
@@ -117,8 +154,8 @@ async function verifyEmail(request: Request, env: Env): Promise<Response> {
       env.DB.prepare("UPDATE users SET email_verified_at = ? WHERE id = ? AND email = ?").bind(now, row.userId, row.email),
     ]);
   }
-  // A page that works signed out too: people often open the email on another device.
-  return Response.redirect(`${new URL(request.url).origin}/app#/email/${row ? "confirmed" : "expired"}`, 302);
+  // The page works signed out too: people often open the email on another device.
+  return json({ confirmed: Boolean(row) });
 }
 
 /** "Forgot password": always the same answer, so it never reveals whether an account or email exists. */
@@ -263,6 +300,7 @@ async function changePassword(request: Request, env: Env): Promise<Response> {
 async function setEmail(request: Request, env: Env): Promise<Response> {
   const user = await requireUser(request, env);
   if (!managesOwnAccount(user)) throw new HttpError(403, "Your teacher manages this account");
+  requireRecentSignIn(user);
   const email = String((await readJson<{ email?: string }>(request)).email ?? "").trim();
   if (!email) {
     await env.DB.prepare("UPDATE users SET email = NULL, email_verified_at = NULL WHERE id = ?").bind(user.id).run();
@@ -273,8 +311,23 @@ async function setEmail(request: Request, env: Env): Promise<Response> {
   await limitEmail(request, env);
   await checkVerifyAllowance(env, user.id);
   await env.DB.prepare("UPDATE users SET email = ?, email_verified_at = NULL WHERE id = ?").bind(email, user.id).run();
-  await sendVerification(env, user, email);
-  return json({ ok: true, sent: true });
+  const token = await sendVerification(env, user, email);
+  // Local development only (never set on Cloudflare): the tests read the link from the answer.
+  return json({ ok: true, sent: true, ...(env.LOCAL_DEV === "1" ? { devToken: token } : {}) });
+}
+
+/** Typing the password again counts as a fresh sign-in (for the changes that need one). */
+async function reauth(request: Request, env: Env): Promise<Response> {
+  const user = await requireUser(request, env);
+  const { password = "" } = await readJson<{ password?: string }>(request);
+  await limitLogin(request, env, "password", user.username);
+  const row = await env.DB.prepare("SELECT password_hash, password_salt, token_version FROM users WHERE id = ?")
+    .bind(user.id)
+    .first<{ password_hash: string; password_salt: string; token_version: number }>();
+  if (!row || row.password_hash === "") throw new HttpError(403, "You sign in without a password, so sign out and back in instead");
+  if (!(await verifyPassword(password, row.password_hash, row.password_salt))) throw new HttpError(403, "That password isn’t right");
+  const token = await signToken(user.id, user.displayName, row.token_version, env.JWT_SECRET);
+  return json({ ok: true }, { headers: { "Set-Cookie": sessionCookie(token, isSecure(request, env)) } });
 }
 
 /** An independent student chooses their word list (a class's list takes priority while they're in one). */
@@ -303,19 +356,9 @@ async function deleteAccount(request: Request, env: Env): Promise<Response> {
 
 // ---------- Joining a class ----------
 
-async function joinAttemptsLeft(env: Env, userId: number, failed: boolean) {
-  const key = `join-fails:${userId}`;
-  const row = await env.DB.prepare("SELECT value FROM app_state WHERE key = ?").bind(key).first<{ value: string }>();
-  let state = row ? (JSON.parse(row.value) as { n: number; since: number }) : { n: 0, since: Date.now() };
-  if (Date.now() - state.since > HOUR) state = { n: 0, since: Date.now() };
-  if (failed) {
-    state.n++;
-    await env.DB.prepare("INSERT INTO app_state (key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value = ?2")
-      .bind(key, JSON.stringify(state))
-      .run();
-  }
-  return MAX_JOIN_FAILS - state.n;
-}
+// Each look-up uses one of MAX_JOIN_FAILS tries an hour before the code is checked (so tries sent
+// together can't all get in under the limit), and a code that matches gives its try back.
+const joinTries = (env: Env, userId: number, by: number) => bumpCounter(env, `join-fails:${userId}`, HOUR, by);
 
 /** Look a code up (to show "Year 11 Greek — Ms Hart" before joining), or join with it. */
 async function joinClass(request: Request, env: Env, confirm: boolean): Promise<Response> {
@@ -323,7 +366,7 @@ async function joinClass(request: Request, env: Env, confirm: boolean): Promise<
   if (user.role !== "student") throw new HttpError(403, "Only students can join a class");
   if (!user.ownAccount) throw new HttpError(403, "Your teacher manages your account, so you’re already in their class");
   const code = normaliseCode(confirm ? (await readJson<{ code?: string }>(request)).code : new URL(request.url).searchParams.get("code"));
-  if ((await joinAttemptsLeft(env, user.id, false)) <= 0) throw new HttpError(429, "Too many wrong codes — try again in an hour");
+  if ((await joinTries(env, user.id, 1)) > MAX_JOIN_FAILS) throw new HttpError(429, "Too many wrong codes — try again in an hour");
   const cls = code
     ? await env.DB.prepare(
         "SELECT c.id, c.name, c.teacher_id AS teacherId, t.display_name AS teacherName FROM classes c JOIN users t ON t.id = c.teacher_id " +
@@ -333,9 +376,9 @@ async function joinClass(request: Request, env: Env, confirm: boolean): Promise<
         .first<{ id: number; name: string; teacherId: number; teacherName: string }>()
     : null;
   if (!cls) {
-    await joinAttemptsLeft(env, user.id, true);
     throw new HttpError(404, "That code doesn’t match a class — check it with your teacher");
   }
+  await joinTries(env, user.id, -1);
   const current = user.teacherId
     ? await env.DB.prepare("SELECT c.name AS className, t.display_name AS teacherName FROM users t LEFT JOIN classes c ON c.id = ? WHERE t.id = ?")
         .bind(user.classId, user.teacherId)
@@ -363,7 +406,9 @@ export function accountRoute(request: Request, env: Env, path: string): Promise<
   if (m === "POST" && path === "/api/account/email") return setEmail(request, env);
   if (m === "POST" && path === "/api/account/list") return setList(request, env);
   if (m === "POST" && path === "/api/account/delete") return deleteAccount(request, env);
-  if (m === "GET" && path === "/api/email/verify") return verifyEmail(request, env);
+  if (m === "GET" && path === "/api/email/verify") return Promise.resolve(verifyEmailLink(request));
+  if (m === "POST" && path === "/api/email/verify") return verifyEmail(request, env);
+  if (m === "POST" && path === "/api/account/reauth") return reauth(request, env);
   if (m === "POST" && path === "/api/password/forgot") return forgotPassword(request, env);
   if (m === "POST" && path === "/api/password/reset") return resetPassword(request, env);
   if (m === "GET" && path === "/api/classes/join") return joinClass(request, env, false);

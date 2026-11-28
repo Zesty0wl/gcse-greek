@@ -487,6 +487,9 @@ td.row-act { text-align: right; width: 1%; white-space: nowrap; }
 textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
 .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .auth-foot { color: var(--ink-2); font-size: 0.92rem; padding-top: 16px; border-top: 1px solid var(--line); }
+/* A button that reads as a link (an action, not a page). */
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-btn:disabled { opacity: 0.6; cursor: default; }
 .logins-wrap { max-height: 50vh; border: 1px solid var(--line); border-radius: 12px; }
 .logins { margin: 0; }
 .logins th { position: sticky; background: var(--surface); }

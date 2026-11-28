@@ -1,6 +1,6 @@
 // Transport and browser security: HTTPS only, security headers, request origin checks,
 // rate limits and Turnstile (the bot check on the sign-up forms).
-import { HttpError, type Env } from "./http";
+import { HttpError, readBodyText, type Env } from "./http";
 import { clean, logError } from "./log";
 
 /**
@@ -74,7 +74,7 @@ export async function cspReport(request: Request, env: Env): Promise<Response> {
   if (await limited(env.RL_EMAIL, `csp:${clientIp(request)}`)) return new Response(null, { status: 204 });
   // Only what was blocked and where (no page addresses beyond the path, nothing personal).
   let report: Record<string, unknown> = {};
-  try { report = ((await request.json()) as { "csp-report"?: Record<string, unknown> })["csp-report"] ?? {}; } catch { /* not JSON */ }
+  try { report = (JSON.parse(await readBodyText(request, 16 * 1024)) as { "csp-report"?: Record<string, unknown> })["csp-report"] ?? {}; } catch { /* too big, or not JSON */ }
   const path = (u: unknown) => { try { return new URL(String(u)).pathname; } catch { return clean(u); } };
   console.warn("csp-report", JSON.stringify({
     page: path(report["document-uri"]), directive: clean(report["violated-directive"]), blocked: clean(report["blocked-uri"]),
@@ -114,12 +114,18 @@ async function limited(binding: RateLimit | undefined, key: string): Promise<boo
 const SLOW_DOWN = "Too many attempts — please wait a minute and try again";
 
 /**
- * Signing in: per username (stops guessing one account's password) and, more generously, per IP
- * address. A whole school class signs in from one address, so the IP limit must stay well above
- * a class signing in at once.
+ * Signing in: per account being tried (stops guessing one account's password or emailed code) and,
+ * more generously, per IP address. A whole school class signs in from one address, so the IP limit
+ * must stay well above a class signing in at once. Each kind of key has its own prefix, so a typed
+ * username can never use up another kind's allowance.
  */
-export async function limitLogin(request: Request, env: Env, username: string) {
-  if (await limited(env.RL_LOGIN_USER, `login:${username.trim().toLowerCase()}`)) throw new HttpError(429, SLOW_DOWN);
+export async function limitLogin(request: Request, env: Env, kind: "password" | "code", who: string) {
+  if (await limited(env.RL_LOGIN_USER, `${kind}:${who.trim().toLowerCase()}`)) throw new HttpError(429, SLOW_DOWN);
+  await limitSignInIp(request, env);
+}
+
+/** Starting or finishing any sign-in, per IP address (the generous, class-sized limit). */
+export async function limitSignInIp(request: Request, env: Env) {
   if (await limited(env.RL_LOGIN_IP, `login:${clientIp(request)}`)) throw new HttpError(429, SLOW_DOWN);
 }
 

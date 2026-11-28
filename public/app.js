@@ -505,8 +505,11 @@ async function renderEmailSignin() {
 }
 
 /** The button in the sign-in email. A click (not just opening the page) uses the link, so mail scanners can't. */
-function renderEmailLink(token) {
-  authCard("Sign in to GCSE Greek", "You opened the sign-in link from your email.", `
+async function renderEmailLink(token) {
+  // Say which address this signs in as, so nobody is signed in to someone else's account by a forwarded link.
+  const { email } = await api("/auth/email/link-info", { method: "POST", body: { token } }).catch(() => ({ email: null }));
+  authCard("Sign in to GCSE Greek", email ? `You’re signing in as <b>${esc(email)}</b>. If that isn’t your email, don’t continue.`
+    : "This sign-in link has expired or was already used.", `
     <p class="error" id="el-err" role="alert"></p>
     <div class="row"><button class="btn lg" id="el-go">Continue</button></div>
     <p class="auth-foot"><a href="#/email-signin">Get a new code</a> · <a href="#/login">Other ways to sign in</a></p>`);
@@ -576,14 +579,25 @@ async function renderChooseAccount(token) {
   let h;
   try { h = await api("/auth/handoff", { method: "POST", body: { token } }); }
   catch (x) { return authCard("Let’s start again", esc(x.message), `<a class="btn lg" href="#/login">Back to sign in</a>`); }
-  authCard("Which account?", `<b>${esc(h.email)}</b> is used by more than one account. Choose the one to sign in to.`, `
-    <div class="stack choose">${h.accounts.map((a) => `<button class="btn secondary lg" data-id="${a.id}">${esc(a.displayName)} <span class="muted mono">${esc(a.username)}</span></button>`).join("")}</div>
+  const one = h.accounts.length === 1;
+  const whose = (a) => a.teacherName ? `<br><span class="muted">${a.className ? `${esc(a.className)}, ` : ""}${esc(a.teacherName)}’s class</span>` : "";
+  authCard(one ? "Is this your account?" : "Which account?", one
+    ? `Your teacher added <b>${esc(h.email)}</b> to this account. If it’s yours, choose it to sign in.`
+    : `<b>${esc(h.email)}</b> is used by more than one account. Choose the one to sign in to.`, `
+    <div class="stack choose">${h.accounts.map((a) => `<button class="btn secondary lg" data-id="${a.id}">${esc(a.displayName)} <span class="muted mono">${esc(a.username)}</span>${whose(a)}</button>`).join("")}</div>
+    <p class="auth-foot">${one ? "Not you?" : "None of these?"} <button class="link-btn" type="button" data-new>Make a new account instead</button></p>
     <p class="error" id="ch-err" role="alert"></p>`);
+  const fail = (x, b) => { document.getElementById("ch-err").textContent = x.message; if (b) b.disabled = false; };
   app.querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;
     try { await afterProof(await api("/auth/choose", { method: "POST", body: { token, userId: Number(b.dataset.id) } })); }
-    catch (x) { document.getElementById("ch-err").textContent = x.message; b.disabled = false; }
+    catch (x) { fail(x, b); }
   }));
+  app.querySelector("[data-new]").addEventListener("click", async (e) => {
+    e.target.disabled = true;
+    try { await afterProof(await api("/auth/choose-new", { method: "POST", body: { token } })); }
+    catch (x) { fail(x, e.target); }
+  });
 }
 
 /** mode: login | register (teacher) | student (student sign-up) | forgot | reset (token from the email link) */
@@ -2068,6 +2082,26 @@ function openEditor(w, list) {
 }
 
 // ---------- After clicking an email link (signed in or not) ----------
+/** The link in a confirmation email. A click (not just opening the page) confirms, so mail scanners can't. */
+function renderEmailConfirm(token) {
+  app.innerHTML = `
+    <div class="card narrow center email-result fade-in">
+      <h1>Confirm your email</h1>
+      <p class="sub">Press the button to confirm this email address for your GCSE Greek account. If you didn’t ask for this, just close this page.</p>
+      <p class="error" id="ec-err" role="alert"></p>
+      <div class="row" style="justify-content:center;margin-top:20px"><button class="btn" id="ec-go">Confirm my email</button></div>
+    </div>`;
+  document.getElementById("ec-go").addEventListener("click", async (e) => {
+    e.target.disabled = true;
+    try {
+      const r = await fetch("/api/email/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.error || "Something went wrong — please try again");
+      renderEmailResult(data.confirmed ? "confirmed" : "expired");
+    } catch (x) { document.getElementById("ec-err").textContent = x.message; e.target.disabled = false; }
+  });
+}
+
 function renderEmailResult(result) {
   const ok = result === "confirmed";
   app.innerHTML = `
@@ -2085,6 +2119,36 @@ function renderEmailResult(result) {
 }
 
 // ---------- Your account (everyone) ----------
+
+/**
+ * Adding or removing a way to sign in needs a recent sign-in. With a password, typing it again counts;
+ * without one, signing out and back in does. Resolves true once it's done (false if cancelled).
+ */
+function confirmItsYou(hasPassword) {
+  return new Promise((resolve) => {
+    sheet.addEventListener("close", () => resolve(false), { once: true });
+    if (!hasPassword) {
+      formSheet({ title: "Confirm it’s you", submit: "Sign out",
+        body: `<p class="sub" style="margin:0">For your security, sign out and sign back in, then try again within 15 minutes.</p>`,
+        onSubmit: async () => { await api("/logout", { method: "POST" }).catch(() => {}); user = null; sheet.close(); location.hash = "#/login"; } });
+      return;
+    }
+    formSheet({ title: "Confirm it’s you", submit: "Continue",
+      body: `<p class="sub" style="margin:0">For your security, type your password to carry on.</p>
+        <div><label class="field" for="ra-pw">Password</label><input id="ra-pw" type="password" autocomplete="current-password"></div>`,
+      onSubmit: async (f) => { await api("/account/reauth", { method: "POST", body: { password: f.querySelector("#ra-pw").value } }); resolve(true); sheet.close(); } });
+  });
+}
+/** Run fn; if the server asks for a recent sign-in first, ask for it and run fn again. */
+async function withReauth(hasPassword, fn) {
+  try { return await fn(); }
+  catch (x) {
+    if (!x.data?.reauth) throw x;
+    if (!(await confirmItsYou(hasPassword))) return undefined;
+    return fn();
+  }
+}
+
 async function renderAccount(notice = "") {
   const a = await api("/account");
   const me = a.user;
@@ -2092,7 +2156,8 @@ async function renderAccount(notice = "") {
   const own = me.role === "teacher" || me.ownAccount; // manages their own sign-in
   const LINK_ERRORS = { link_conflict: "That account is already linked to a different GCSE Greek account.",
     already_linked: "You already have one of those linked. Remove it first to link a different one.",
-    cancelled: "Linking was cancelled.", expired: "That took too long — please try again.", failed: "Something went wrong — please try again." };
+    cancelled: "Linking was cancelled.", expired: "That took too long — please try again.", failed: "Something went wrong — please try again.",
+    reauth: "For your security, confirm it’s you first, then connect it again." };
   const banner = { "email-confirmed": ["ok", "✓ Your email address is confirmed. You can use it to sign in and to reset your password."],
     "link-expired": ["err", "That link has expired or was already used. Ask for a new one below."],
     "linked-google": ["ok", "✓ Google is linked. You can now sign in with it."],
@@ -2140,7 +2205,7 @@ async function renderAccount(notice = "") {
             const name = { google: "Google", apple: "Apple" }[p];
             const l = linked(p);
             return `<li><span>${name}</span>${l ? `<b>✓ ${esc(l.email ?? "Linked")}</b><button class="btn ghost sm" data-unlink="${p}">Remove</button>`
-              : `<a class="btn secondary sm" href="/auth/start/${p}?intent=link">Connect ${name}</a>`}</li>`;
+              : `<a class="btn secondary sm" href="/auth/start/${p}?intent=link" data-connect>Connect ${name}</a>`}</li>`;
           }).join("")}
         </ul>
         <p class="error" data-unlink-err role="alert"></p>
@@ -2214,8 +2279,14 @@ async function renderAccount(notice = "") {
   }));
   app.querySelectorAll("[data-unlink]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;
-    try { await api(`/account/identities/${b.dataset.unlink}`, { method: "DELETE" }); await renderAccount(); }
+    try { await withReauth(si.hasPassword, () => api(`/account/identities/${b.dataset.unlink}`, { method: "DELETE" })); await renderAccount(); }
     catch (x) { app.querySelector("[data-unlink-err]").textContent = x.message; b.disabled = false; }
+  }));
+  // Connecting Google or Apple goes off to their site, so confirm it's you before leaving.
+  app.querySelectorAll("[data-connect]").forEach((link) => link.addEventListener("click", async (e) => {
+    if (a.recentSignIn) return;
+    e.preventDefault();
+    if (await confirmItsYou(si.hasPassword)) location.href = link.href;
   }));
   const listForm = app.querySelector("[data-list]");
   listForm?.addEventListener("submit", async (e) => {
@@ -2229,13 +2300,14 @@ async function renderAccount(notice = "") {
     const err = app.querySelector("[data-email-err]"), ok = app.querySelector("[data-email-ok]");
     err.textContent = ""; ok.textContent = "";
     try {
-      await api("/account/email", { method: "POST", body: { email: emailForm.querySelector("#em").value } });
-      ok.textContent = "✓ We’ve sent a link to confirm it — check your inbox (and spam folder).";
+      const done = await withReauth(si.hasPassword, () => api("/account/email", { method: "POST", body: { email: emailForm.querySelector("#em").value } }));
+      if (done) ok.textContent = "✓ We’ve sent a link to confirm it — check your inbox (and spam folder).";
     } catch (x) { err.textContent = x.message; }
   });
   app.querySelector("[data-email-remove]")?.addEventListener("click", async () => {
-    await api("/account/email", { method: "POST", body: { email: "" } });
-    await renderAccount();
+    try {
+      if (await withReauth(si.hasPassword, () => api("/account/email", { method: "POST", body: { email: "" } }))) await renderAccount();
+    } catch (x) { app.querySelector("[data-email-err]").textContent = x.message; }
   });
   app.querySelector("[data-delete]")?.addEventListener("click", () => formSheet({
     title: "Delete your account?",
@@ -2828,7 +2900,7 @@ async function router() {
     if (route === "login") return await renderLogin("login");
     if (route === "signin-error") return await renderLogin("login", "", a ?? "failed");
     if (route === "email-signin") return await renderEmailSignin();
-    if (route === "email-link" && a) return renderEmailLink(a);
+    if (route === "email-link" && a) return await renderEmailLink(a);
     if (route === "complete-signup" && a) return await renderCompleteSignup(a);
     if (route === "choose-account" && a) return await renderChooseAccount(a);
     if (route === "register") return await renderLogin("register");
@@ -2839,6 +2911,7 @@ async function router() {
     if (route === "email") {
       // A plain request: api() would send a signed-out visitor to the login page.
       if (!user) { user = (await fetch("/api/me").then((r) => (r.ok ? r.json() : null)).catch(() => null))?.user ?? null; setChrome(route, a); }
+      if (a === "confirm" && b) return renderEmailConfirm(b);
       return renderEmailResult(a);
     }
     if (!isAdmin() && route === "quiz") return renderQuiz();

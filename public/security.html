@@ -106,13 +106,15 @@
         or an email address. Teachers can instead add a student’s school email, so the student can use “Continue with Google” or a code
         emailed to them.</li>
       <li><b>Emailed sign-in codes and links</b> work once, expire after 15 minutes and are stored only as hashes. After five wrong codes,
-        the code stops working.</li>
+        the code stops working. A sign-in link shows which address it’s for before it’s used.</li>
       <li><b>Google and Apple sign-in</b> use the standard OAuth/OpenID Connect flow with checks that stop a sign-in started in one browser
         being finished in another. We don’t store any Google or Apple access tokens.</li>
       <li><b>Sessions</b> are a signed cookie that scripts on the page can’t read and that is only sent over HTTPS. Changing a password signs
         out every other device.</li>
-      <li>An email address only signs in to an account once its owner has confirmed it (or the teacher added it for their student), so
-        nobody can claim someone else’s address.</li>
+      <li>An email address only signs in to an account once its owner has confirmed it (by pressing a button, not just opening a link),
+        or once a student has chosen the account their teacher added that address to. So nobody can claim someone else’s address.</li>
+      <li><b>Adding or removing a way to sign in</b> (an email, Google or Apple) needs the password again, or a recent sign-in, so someone
+        using a computer left signed in can’t give themselves a lasting way in.</li>
     </ul>
 
     <h2>Who can see the data</h2>
@@ -134,7 +136,11 @@
       <li>Cloudflare Turnstile on the sign-up forms to keep out bots, without puzzles or tracking cookies.</li>
       <li>Security headers on every page: the site can’t be framed by other sites (clickjacking), browsers won’t guess file types, and a
         content security policy that we are tightening step by step reports any script from somewhere unexpected.</li>
+      <li>Limits on the size of every request, and on how many emails the site sends to one inbox and in a day.</li>
       <li>Every change to the code is tested automatically (including the privacy checks above) before it goes live.</li>
+      <li><b>A published audit.</b> The code was audited on 28 November 2026 using Cloudflare’s open-source security-audit method. What we checked,
+        what we found and what we fixed is published in full:
+        <a href="https://github.com/Zesty0wl/gcse-greek/tree/main/security-audit/2026-11-28">security audit, 28 November 2026</a>.</li>
     </ul>
 
     <h2>How long we keep data</h2>

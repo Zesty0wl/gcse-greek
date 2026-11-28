@@ -57,17 +57,65 @@ export function json(data: unknown, init: ResponseInit = {}): Response {
   return new Response(JSON.stringify(data), { ...init, headers });
 }
 
-export async function readJson<T>(request: Request): Promise<T> {
+/** Most JSON bodies are a few hundred bytes; 64 KB leaves room for a pasted class list. */
+export const MAX_JSON_BYTES = 64 * 1024;
+
+/**
+ * Read at most `limit` bytes of the body, refusing anything larger before it is buffered:
+ * by Content-Length when there is one, and by counting as it streams when there isn't.
+ */
+export async function readBodyText(request: Request, limit: number): Promise<string> {
+  const declared = Number(request.headers.get("Content-Length") ?? "");
+  if (Number.isFinite(declared) && declared > limit) throw new HttpError(413, "That's too much to send at once");
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel().catch(() => {});
+      throw new HttpError(413, "That's too much to send at once");
+    }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) { all.set(c, at); at += c.byteLength; }
+  return new TextDecoder().decode(all);
+}
+
+export async function readJson<T>(request: Request, limit = MAX_JSON_BYTES): Promise<T> {
   // Requiring a JSON body blocks cross-site form posts (CSRF) along with SameSite cookies.
   const type = (request.headers.get("Content-Type") ?? "").split(";")[0].trim().toLowerCase();
   if (type !== "application/json") {
     throw new HttpError(415, "Expected JSON");
   }
+  const text = await readBodyText(request, limit);
   try {
-    return (await request.json()) as T;
+    return JSON.parse(text) as T;
   } catch {
     throw new HttpError(400, "Invalid JSON");
   }
+}
+
+/**
+ * Add `by` to a counter in app_state that starts again `windowMs` after it was first counted, and return
+ * the new count. It's one statement, so requests arriving together each count (none are lost).
+ */
+export async function bumpCounter(env: Env, key: string, windowMs: number, by = 1): Promise<number> {
+  const now = Date.now();
+  const row = await env.DB.prepare(
+    "INSERT INTO app_state (key, value) VALUES (?1, json_object('n', ?3, 'since', ?2)) ON CONFLICT(key) DO UPDATE SET " +
+      "value = CASE WHEN json_extract(value, '$.since') < ?2 - ?4 THEN json_object('n', ?3, 'since', ?2) " +
+      "ELSE json_set(value, '$.n', json_extract(value, '$.n') + ?3) END, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') " +
+      "RETURNING json_extract(value, '$.n') AS n",
+  )
+    .bind(key, now, by, windowMs)
+    .first<{ n: number }>();
+  return row?.n ?? by;
 }
 
 export const USERNAME = /^[a-zA-Z0-9_.@+-]{3,64}$/;
