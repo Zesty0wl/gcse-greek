@@ -51,7 +51,8 @@ by another fresh reviewer before this report was written.
 | Requests of any size were read into memory | Every request now has a size limit |
 
 The build pipeline was also tidied up: packages now come straight from the public npm registry with strong checksums,
-and the deploy credentials are given only to the two steps that need them.
+and the deploy credentials are given only to the two steps that need them. Two packages used only by the local
+development server (never by the live site) were updated to versions without known vulnerabilities.
 
 ## How the fixes were checked
 

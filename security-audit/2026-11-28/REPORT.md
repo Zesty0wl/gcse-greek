@@ -122,7 +122,7 @@ Hardening notes from the hunters (not vulnerabilities), as they reported them:
 - src/xlsx.ts inflate has no output cap; stream through a byte counter.
 - verifyToken treats missing exp as unexpired and has no aud/iss.
 
-Done in the same change: request-size caps everywhere (including `/p/event` and CSP reports), the `chooseAccount` single-use guard, equal timing for unknown usernames, purging old join counters, a random demo password, a lockfile resolved from registry.npmjs.org with sha512 hashes and a project `.npmrc`, and the Cloudflare deploy token given only to the two steps that use it.
+Done in the same change: request-size caps everywhere (including `/p/event` and CSP reports), the `chooseAccount` single-use guard, equal timing for unknown usernames, purging old join counters, a random demo password, a lockfile resolved from registry.npmjs.org with sha512 hashes and a project `.npmrc`, the Cloudflare deploy token given only to the two steps that use it, and patched `undici` (7.30.2) and `sharp` (0.35.5), which Dependabot flagged. Both are used only by the local development server, never by the deployed Worker, whose only runtime dependency is `jose`; they are pinned with npm `overrides` so the deploy tool itself is unchanged.
 
 Not changed (deliberate): logging out ends only that browser's session (signing out everywhere is a password change); `/api/auth/complete-signup` relies on the per-IP sign-up limit and the emailed code or Google/Apple proof rather than Turnstile; the login message that an email is shared by several accounts stays, because it tells parents to use a username.
 
