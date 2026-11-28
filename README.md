@@ -66,4 +66,4 @@ The code is licensed under the [GNU Affero General Public License v3.0](LICENSE)
 you run a modified copy for other people, you must share your changes under the same licence. OCR’s vocabulary lists are
 © OCR and the fonts have their own licence; see [NOTICE.md](NOTICE.md). GCSE Greek is not affiliated with or endorsed by OCR.
 
-Built by [bzwrd](https://bzwrd.co.uk).
+Designed by [bzwrd](https://bzwrd.co.uk).
